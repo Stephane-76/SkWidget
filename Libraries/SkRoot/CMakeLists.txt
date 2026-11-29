@@ -1,0 +1,9 @@
+file(GLOB_RECURSE SK_ROOT_HEADERS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp")
+file(GLOB_RECURSE SK_ROOT_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp")
+
+add_library(SkRoot ${SK_ROOT_HEADERS} ${SK_ROOT_SOURCES})
+
+target_include_directories(SkRoot PUBLIC
+	"${CMAKE_CURRENT_SOURCE_DIR}/include"
+	"${SK_THIRD_PARTY}/rapidjson/include"
+	"${SK_THIRD_PARTY}/rapidxml")

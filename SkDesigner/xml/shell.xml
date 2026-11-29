@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Designer frame. Drag a palette row onto the page. The drop builds that
+     widget inside Design. Properties lists the fields of the selection. -->
+<Window version="1.0">
+<!-- Menu bar. Windows and macOS turn it into the system menu and hide this bar.
+     Linux and the browser draw it. -->
+<widget id="MenuBar" class="menubar" display="top" height="32px">
+    <button id="MenuFile" class="menutitle" display="left" width="72px" text="File">
+        <menu id="MenuFileList" class="menu" width="160px">
+            <item text="New" svg="new"/>
+            <item text="Open" svg="open"/>
+            <item text="Save" svg="save"/>
+        </menu>
+    </button>
+</widget>
+<widget id="Client"  display="client">
+    <widget id="Palette" class="pane" display="left" width="248px" min-width="180px" max-width="640px">
+        <!-- Four tabs: the widgets to drag, the pages, the document tree, and its XML. -->
+        <tabcontrol id="PaletteTabs" class="side_tabs" display="client">
+            <tab id="WidgetsTab" class="side_page" text="Widgets" selected="true">
+                <listbox id="PaletteList" class="palette" display="client">
+                    <item text="widget" svg="group"/>
+                    <item text="label" svg="font"/>
+                    <item text="button" svg="button"/>
+                    <item text="togglebutton" svg="togglebutton"/>
+                    <item text="editor" svg="input"/>
+                    <item text="check" svg="check"/>
+                    <item text="radio" svg="check-circle"/>
+                    <item text="switch" svg="switch-on"/>
+                    <item text="listbox" svg="list-ol"/>
+                    <item text="combobox" svg="combobox"/>
+                    <item text="slider" svg="slider"/>
+                    <item text="scrollview" svg="arrows"/>
+                    <item text="splitter" svg="splitter"/>
+                    <item text="tabcontrol" svg="tabs"/>
+                    <item text="calendar" svg="calendar"/>
+                    <item text="group" svg="group"/>
+                    <item text="treeview" svg="list-ol"/>
+                    <item text="menu" svg="list-ol"/>
+                    <item text="fontcombobox" svg="font"/>
+                    <item text="color_picker" svg="calendar"/>
+                    <item text="clock" svg="calendar"/>
+                    <item text="popup" svg="group"/>
+                    <item text="modal" svg="group"/>
+                </listbox>
+            </tab>
+            <tab id="PagesTab" class="side_page" text="Pages">
+                <!-- Name of the current page: Return renames it. -->
+                <widget id="PageNameRow" class="inset" display="top" height="48px">
+                    <editor id="PageName" class="prop_field" display="client"/>
+                </widget>
+                <widget id="PageBar" class="toolbar" display="bottom" height="44px" layout="flex" align-items="center" gap="6px">
+                    <button id="PageAdd" class="button_tool" width="36px" height="32px" text="+"/>
+                    <button id="PageDelete" class="button_tool" width="36px" height="32px" text="-"/>
+                </widget>
+                <listbox id="PageList" class="palette" display="client"/>
+            </tab>
+            <!-- Every page, then the widgets that were placed on it.
+                 Under the tree: the box of the selection and its computed properties. -->
+            <tab id="TreeTab" class="side_page" text="Tree">
+                <widget id="BoxPane" class="boxpane" display="bottom" height="320px" min-height="180px">
+                    <widget id="BoxBar" class="boxbar" display="top" height="76px">
+                        <editor id="BoxFilter" class="prop_field" display="top" height="32px"/>
+                        <widget id="BoxFlags" display="top" height="36px" layout="flex" align-items="center" gap="8px">
+                            <check id="BoxShowAll" width="108px" height="18px" checked="false" text="Show all"/>
+                            <check id="BoxGroup" width="88px" height="18px" checked="false" text="Group"/>
+                        </widget>
+                    </widget>
+                    <listbox id="BoxProps" class="boxprops" display="client"/>
+                </widget>
+                <splitter id="BoxSplitter" class="splitter" display="bottom" height="6px" target="BoxPane"/>
+                <treeview id="DocTree" class="treeview" display="client"/>
+            </tab>
+            <!-- The file that Save writes. Refreshed when the tab is shown. -->
+            <tab id="XmlTab" class="side_page" text="XML">
+                <editor id="XmlView" class="style_editor" display="client" multiline="true" wrap="false"/>
+            </tab>
+        </tabcontrol>
+    </widget>
+    <splitter id="PaletteSplitter" class="splitter" display="left" width="6px"/>
+    <widget id="Inspector" class="pane" display="right" width="260px" min-width="180px" max-width="480px">
+        <label id="InspectorTitle" class="pane_title" display="top" height="40px" text="Properties"/>
+        <scrollview id="Properties" class="inspector" display="client"/>
+    </widget>
+    <splitter id="InspectorSplitter" class="splitter" display="right" width="6px"/>
+    <widget id="Surface" class="surface" display="client">
+        <widget id="tools" class="toolbar" display="top" height="44px" layout="flex" align-items="center" gap="4px">
+        <button id="Undo" class="button_tool"  svg-icon="undo" text=""/>
+            <button id="Redo" class="button_tool"  svg-icon="redo" text=""/>
+            <button id="New" class="button_tool"  svg-icon="new" text=""/>
+            
+            <button id="Open" class="button_tool" svg-icon="open" text=""/>
+            <button id="Save" class="button_tool" svg-icon="save" text=""/>
+            <widget class="tool_sep" width="1px" height="16px"/>
+            
+            <button id="Delete" class="button_tool"  svg-icon="trash" text=""/>
+            <widget class="tool_sep" width="1px" height="16px"/>
+            <togglebutton id="Run" class="button_tool"  svg-icon="play"/>
+            <togglebutton id="Styles" class="button_tool"  svg-icon="css"/>
+            <label id="SurfaceHint" class="hint" height="32px" text="The designed screen will appear here."/>
+        </widget>
+        <!-- CSS of the design. Hidden until the Styles toggle is pressed. -->
+        <widget id="StylePane" class="pane" display="bottom" height="0px">
+            <widget id="StyleBar" class="toolbar" display="top" height="44px" layout="flex" align-items="center" gap="6px">
+                <label id="StyleTitle" class="bar_title" height="32px" text="Styles of the design (Command+R)"/>
+                <togglebutton id="StylePageMode" class="button_tool" width="72px" height="32px" text="Page"/>
+                <togglebutton id="StyleRulesMode" class="button_tool" width="72px" height="32px" text="Rules"/>
+                <button id="StyleApply" class="button_tool" width="72px" height="32px" text="Apply"/>
+            </widget>
+            <editor id="StyleEditor" class="style_editor" display="client" tab="true" multiline="true"/>
+            <!-- CSS of the current page only (its <style> in <screen>). Shown by the Page toggle. -->
+            <editor id="PageStyleEditor" class="style_editor" display="client" tab="true" multiline="true"/>
+            <!-- Rules view, over the text view. Shown by the Rules toggle. -->
+            <widget id="StyleRules" class="pane" display="client">
+                <widget id="StyleRuleBar" class="toolbar" display="bottom" height="44px" layout="flex" align-items="center" gap="6px">
+                    <button id="RuleAdd" class="button_tool" width="84px" height="32px" text="+ Rule"/>
+                    <button id="RuleDelete" class="button_tool" width="84px" height="32px" text="- Rule"/>
+                    <!-- A rule for the selected selector in its next state (:hover, :focus, :active...). -->
+                    <button id="RuleAddState" class="button_tool" width="84px" height="32px" text="+ State"/>
+                </widget>
+                <treeview id="StyleRuleList" class="treeview" display="left" width="40%"/>
+                <scrollview id="StyleRuleProps" class="inspector" display="client"/>
+            </widget>
+        </widget>
+        <widget id="Design" class="design" display="client"/>
+    </widget>
+    <label id="Status" class="status" display="bottom" height="32px" text=""/>
+</widget>
+</Window>

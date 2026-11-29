@@ -1,0 +1,962 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window version="1.0">
+    <style>/* Shared palette, the same family as the designer chrome.
+   A page that wants another look redeclares the rules: var() is resolved
+   in each style sheet, so a page :root does not recolor this one. */
+:root {
+    --paper: #E6EBF2;
+    --ink: #1B2430;
+    --muted: #5C6B7C;
+    --card: #FFFFFF;
+    --line: #D5DCE6;
+    --accent: #2F6FED;
+    --accent-press: #245BD0;
+    --hover: #E7EDF5;
+    --pad: 12px;
+    --radius: 8px;
+    --title-size: 20pt;
+}
+#Root {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: "Helvetica";
+    font-size: 14pt;
+}
+.title {
+    font-weight: bold;
+    font-size: var(--title-size);
+    color: var(--accent);
+    text-align: left;
+    vertical-align: middle;
+    padding-left: 16px;
+}
+.note {
+    font-size: 12pt;
+    color: var(--muted);
+    text-align: left;
+    vertical-align: middle;
+}
+/* Page captions sit on the page, in line with the cards. Notes inside a card do not.
+   One selector per rule: the style parser has no comma groups. */
+#Intro { padding-left: 16px; }
+#Footer { padding-left: 16px; }
+#Version { padding-left: 16px; }
+#FlowNote { padding-left: 16px; }
+.card {
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--pad);
+    margin-top: 4px;
+    margin-right: 16px;
+    margin-bottom: 8px;
+    margin-left: 16px;
+}
+.button {
+    color: var(--ink);
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 4px;
+    text-align: center;
+    vertical-align: middle;
+}
+.button:hover { background-color: var(--hover); }
+.button:active { border: 6px solid var(--accent);
+    background-color: #2C1717;
+}
+.primary {
+    background-color: var(--accent);
+    color: #FFFFFF;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 4px;
+    text-align: center;
+    vertical-align: middle;
+}
+.primary:hover { background-color: var(--accent-press); }
+.field {
+    background-color: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 8px;
+    vertical-align: middle;
+}
+.check {
+    color: var(--ink);
+    border: 0px;
+    margin: 0px;
+    text-align: left;
+    vertical-align: middle;
+}
+.radio {
+    color: var(--ink);
+    border: 0px;
+    margin: 0px;
+    text-align: left;
+    vertical-align: middle;
+}
+.switch {
+    color: var(--ink);
+    border: 0px;
+    margin: 0px;
+    text-align: left;
+    vertical-align: middle;
+}
+.combobox {
+    color: var(--ink);
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin: 0px;
+    padding-left: 8px;
+    text-align: left;
+    vertical-align: middle;
+}
+.togglebutton {
+    color: var(--ink);
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin: 0px;
+    padding-left: 8px;
+    text-align: left;
+    vertical-align: middle;
+}
+#Header { padding-left: 16px; padding-right: 16px; }
+
+.listbox {
+    margin: 8px;
+    background-color: #C1EFC2;
+    color: #FFFFFF;
+}
+
+.panel {
+    margin: 10px;
+}
+</style>
+    <screen id="Home">
+        <style>/* Own palette: warm accent and a cream card. */
+:root {
+    --accent: #C2570C;
+    --accent-press: #9A4308;
+    --card: #FFF4E8;
+    --line: #F0C9A6;
+}
+.title { color: var(--accent); }
+.card { background-color: var(--card); border: 1px solid var(--line); }
+.primary { background-color: var(--accent); border: 1px solid var(--accent); color: #FFFFFF; }
+.primary:hover { background-color: var(--accent-press); }
+#Action { font-weight: bold; }
+</style>
+        <label id="Heading" display="top" height="44px" text="Home page" class="title"/>
+        <label id="Intro" display="top" height="32px" text="The colors come from variables." class="note"/>
+        <label id="Footer" display="bottom" height="32px" text="Home uses --accent: #C2570C" class="note"/>
+        <widget id="Card" display="top" height="auto" class="card">
+            <label id="NameLabel" display="top" height="28px" text="Your name"/>
+            <editor id="Name" display="top" height="32px" text="Stephane ALLEZ" class="field"/>
+            <label id="Level" display="top" height="28px" text="Volume"/>
+            <check id="News" display="top" height="32px" text="Send me the news"/>
+            <widget id="Buttons" display="top" height="auto" layout="flex" flex-wrap="true" align-items="flex-start" gap="8px" row-gap="8px" column-gap="8px" justify-items="flex-start" class="panel widget">
+                <switch id="switch10" width="160px" height="32px" text="switch" checked="true"/>
+                <button id="More" width="140px" height="32px" text="Learn more"/>
+                <button id="Action" width="140px" height="32px" text="Start" class="primary"/>
+                <radio id="radio1" width="160px" height="32px" text="radio" checked="true"/>
+                <check id="check2" width="160px" height="32px" text="check"/>
+                <combobox id="combobox3" width="160px" height="32px" text="combobox"/>
+                <switch id="switch5" width="160px" height="32px" text="switch"/>
+                <togglebutton id="togglebutton6" width="160px" height="32px" text="togglebutton"/>
+                <button id="button7" width="160px" height="32px" text="button"/>
+                <togglebutton id="togglebutton9" width="160px" height="32px" text="togglebutton"/>
+            </widget>
+            <slider id="Volume" display="top" width="auto" height="28px"/>
+        </widget>
+    </screen>
+    <screen id="Profile">
+        <style>/* Only a few rules: the palette is the shared one. */
+.field { border: 2px solid var(--line); }
+#Avatar { background-color: var(--accent); color: #FFFFFF; border-radius: 40px; font-weight: bold; text-align: center; vertical-align: middle; }
+</style>
+        <label id="Heading" display="top" height="44px" text="Profile" class="title"/>
+        <widget id="Header" display="top" height="96px" layout="flex" align-items="center" gap="12px" row-gap="12px" column-gap="12px">
+            <label id="Avatar" width="80px" height="80px" text="SA"/>
+            <widget id="Who" width="260px" height="64px">
+                <label id="Fullname" display="top" height="32px" text="Stephane Allez"/>
+                <label id="Role" display="top" height="28px" text="Maintainer" class="note"/>
+            </widget>
+        </widget>
+        <widget id="Form" display="top" height="196px" class="card">
+            <label id="EmailLabel" display="top" height="26px" text="Email" class="note"/>
+            <editor id="Email" display="top" height="32px" text="stephane@example.com" class="field"/>
+            <label id="CityLabel" display="top" height="26px" text="City" class="note"/>
+            <editor id="City" display="top" height="32px" text="Paris" class="field"/>
+            <widget id="Buttons" display="top" height="44px" layout="flex" align-items="center" gap="8px" row-gap="8px" column-gap="8px">
+                <button id="Action" width="120px" height="32px" text="Save" class="primary"/>
+                <button id="Back" width="120px" height="32px" text="Cancel"/>
+            </widget>
+        </widget>
+    </screen>
+    <screen id="Settings">
+        <style>/* Own palette: green. */
+:root {
+    --accent: #1E6B3A;
+    --accent-press: #164E2B;
+    --card: #EAF6EE;
+    --line: #B7DAC3;
+}
+.title { color: var(--accent); }
+.card { background-color: var(--card); border: 1px solid var(--line); }
+.primary { background-color: var(--accent); border: 1px solid var(--accent); color: #FFFFFF; }
+.primary:hover { background-color: var(--accent-press); }
+#Buttons { padding-left: 16px; }
+</style>
+        <label id="Heading" display="top" height="44px" text="Settings" class="title"/>
+        <widget id="Appearance" display="top" height="188px" class="card">
+            <label id="AppearanceTitle" display="top" height="28px" text="Appearance" class="note"/>
+            <check id="Dark" display="top" height="32px" text="Dark mode"/>
+            <switch id="Compact" display="top" height="32px" text="Compact lists"/>
+            <radio id="Small" display="top" height="32px" text="Small text" name="Size" checked="true"/>
+            <radio id="Medium" display="top" height="32px" text="Medium text" name="Size"/>
+        </widget>
+        <widget id="Buttons" display="bottom" height="52px" layout="flex" align-items="center" gap="8px" row-gap="8px" column-gap="8px">
+            <button id="Action" width="120px" height="32px" text="Apply" class="primary"/>
+            <button id="Back" width="120px" height="32px" text="Reset"/>
+        </widget>
+        <widget id="Sound" display="top" height="auto" layout="flex" flex-direction="column" class="card">
+            <label id="SoundTitle" display="top" height="28px" text="Sound" class="note"/>
+            <slider id="Volume" display="top" height="28px"/>
+            <switch id="Mute" display="bottom" height="32px" text="Mute"/>
+        </widget>
+    </screen>
+    <screen id="Night">
+        <style>/* A dark page: it redeclares the whole palette, then every rule that uses it. */
+:root {
+    --paper: #1E2530;
+    --ink: #E8EEF6;
+    --muted: #9AA7B8;
+    --card: #2B3442;
+    --line: #435063;
+    --accent: #7FB8FF;
+    --accent-press: #A9CEFF;
+}
+#Root { background-color: var(--paper); color: var(--ink); }
+/* Widgets without a class of the file keep the color of their kind: change it too. */
+.label { color: var(--ink); }
+.button { color: var(--ink); background-color: var(--card); border: 1px solid var(--line); }
+.button:hover { background-color: #364356; }
+.check { color: var(--ink); }
+.radio { color: var(--ink); }
+.switch { color: var(--ink); }
+.title { color: var(--accent); }
+.note { color: var(--muted); }
+.card { background-color: var(--card); border: 1px solid var(--line); }
+.field { background-color: var(--paper); border: 1px solid var(--line); color: var(--ink); }
+.primary { background-color: var(--accent); color: #10161F; border: 1px solid var(--accent); }
+.primary:hover { background-color: var(--accent-press); color: #10161F; }
+</style>
+        <label id="Heading" display="top" height="44px" text="Night" class="title"/>
+        <label id="Intro" display="top" height="32px" text="Same widgets, other variables." class="note"/>
+        <widget id="Card" display="top" height="auto" class="card">
+            <label id="SearchLabel" display="top" height="26px" text="Search" class="note"/>
+            <editor id="Search" display="top" height="32px" text="variables" class="field"/>
+            <switch id="Auto" display="top" height="32px" text="Follow the system"/>
+            <widget id="Buttons" display="top" height="auto" layout="flex" align-items="center" gap="8px" row-gap="8px" column-gap="8px">
+                <button id="Action" width="120px" height="32px" text="Go" class="primary"/>
+                <button id="Back" width="120px" height="32px" text="Back"/>
+                <listbox id="List" display="top" width="300px" height="100px" class="listbox"/>
+            </widget>
+        </widget>
+    </screen>
+    <screen id="Plain">
+        <style>/* The same dark look as Night, with literal colors and no variable at all.
+   The two pages must look the same: this is the reference to compare with. */
+#Root { background-color: #1E2530; color: #E8EEF6; }
+.label { color: #E8EEF6; }
+.button { color: #E8EEF6; background-color: #2B3442; border: 1px solid #435063; }
+.button:hover { background-color: #364356; }
+.check { color: #E8EEF6; }
+.radio { color: #E8EEF6; }
+.switch { color: #E8EEF6; }
+.title { color: #7FB8FF; }
+.note { color: #9AA7B8; }
+.card { background-color: #2B3442; border: 1px solid #435063; }
+.field { background-color: #1E2530; border: 1px solid #435063; color: #E8EEF6; }
+.primary { background-color: #7FB8FF; color: #10161F; border: 1px solid #7FB8FF; }
+.primary:hover { background-color: #A9CEFF; color: #10161F; }
+</style>
+        <label id="Heading" display="top" height="44px" text="Plain" class="title"/>
+        <label id="Intro" display="top" height="32px" text="Same look as Night, no variable." class="note"/>
+        <widget id="Card" display="top" height="168px" class="card">
+            <label id="SearchLabel" display="top" height="26px" text="Search" class="note"/>
+            <editor id="Search" display="top" height="32px" text="variables" class="field"/>
+            <switch id="Auto" display="top" height="32px" text="Follow the system" checked="true"/>
+            <widget id="Buttons" display="top" height="44px" layout="flex" align-items="center" gap="8px" row-gap="8px" column-gap="8px">
+                <button id="Action" width="120px" height="32px" text="Go" class="primary"/>
+                <button id="Back" width="120px" height="32px" text="Back"/>
+            </widget>
+        </widget>
+    </screen>
+    <screen id="Grid">
+        <label id="Heading" display="top" height="44px" text="Grid page" class="title"/>
+        <label id="Intro" display="top" height="32px" text="Columns 140px, 1fr, 160px. The name field spans two columns." class="note"/>
+        <widget id="Form" display="top" height="220px" layout="grid" align-items="center" row-gap="8px" column-gap="12px" grid-template-columns="140px 1fr 160px" grid-template-rows="36px 36px 36px 40px" class="card">
+            <label id="NameLabel" height="32px" grid-column="1" grid-row="1" text="Name"/>
+            <editor id="Name" height="32px" grid-column="2 / span 2" grid-row="1" text="Stephane" class="field"/>
+            <label id="CityLabel" height="32px" grid-column="1" grid-row="2" text="City"/>
+            <editor id="City" height="32px" grid-column="2" grid-row="2" text="Paris" class="field"/>
+            <button id="Lookup" height="32px" grid-column="3" grid-row="2" text="Lookup"/>
+            <label id="NewsLabel" height="32px" grid-column="1" grid-row="3" text="News"/>
+            <check id="News" height="32px" grid-column="2 / span 2" grid-row="3" text="Send me the news"/>
+            <button id="Action" height="32px" grid-column="3" grid-row="4" text="Save" class="primary"/>
+        </widget>
+        <label id="FlowNote" display="top" height="28px" text="No cell written: the six buttons fill three columns." class="note"/>
+        <widget id="Tiles" display="top" height="auto" layout="grid" gap="8px" row-gap="8px" column-gap="8px" grid-template-columns="1fr 1fr 1fr" grid-template-rows="36px 36px" class="card">
+            <button id="One" height="32px" text="One"/>
+            <button id="Two" height="32px" text="Two"/>
+            <button id="Three" height="32px" text="Three"/>
+            <button id="Four" height="32px" text="Four"/>
+            <button id="Five" height="32px" text="Five"/>
+            <button id="Six" height="32px" text="Six" class="primary"/>
+        </widget>
+    </screen>
+    <screen id="CssVars">
+        <style>:root {
+    --blue: #98BFF3;
+    --orange: #F6C177;
+    --box-border: 1px solid #555555;
+    --box-bg: var(--orange);
+    --gap: 8px;
+}
+#Root {
+    background-color: #F4F7FB;
+    color: #1A1A1A;
+    font-family: "Arial";
+    font-size: 14pt;
+}
+.caption {
+    color: #3C4A59;
+    font-size: 11pt;
+    text-align: left;
+    vertical-align: middle;
+}
+.row {
+    display: flex;
+    gap: var(--gap);
+    padding: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #C5CED9;
+}
+.a {
+    background-color: var(--blue);
+    border: var(--box-border);
+    text-align: center;
+    vertical-align: middle;
+}
+.b {
+    background-color: var(--box-bg);
+    border: var(--box-border);
+    text-align: center;
+    vertical-align: middle;
+}
+.c {
+    background-color: var(--missing, #A3D9A5);
+    border: var(--box-border);
+    text-align: center;
+    vertical-align: middle;
+}
+</style>
+        <label id="v1cap" left="10px" top="10px" width="560px" height="24px" text="Blue (var), orange (nested var), green (fallback), 8px gap (var)" class="caption"/>
+        <widget id="v1" left="10px" top="36px" width="400px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="row">
+            <label id="v1a" width="100px" text="A" class="a"/>
+            <label id="v1b" width="100px" text="B" class="b"/>
+            <label id="v1c" width="100px" text="C" class="c"/>
+        </widget>
+    </screen>
+    <screen id="DisplayModes">
+        <style>#Root {
+    background-color: #F4F7FB;
+    color: #1A1A1A;
+    font-family: "Arial";
+    font-size: 14pt;
+}
+.caption {
+    color: #3C4A59;
+    font-size: 11pt;
+    text-align: left;
+    vertical-align: middle;
+}
+.box {
+    padding: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #C5CED9;
+}
+.modeblock {
+    display: block;
+}
+.modeinline {
+    display: inline;
+}
+.modeinlineblock {
+    display: inline-block;
+}
+.modeflex {
+    display: flex;
+    gap: 8px;
+}
+.modegrid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6px;
+}
+.a {
+    background-color: #98BFF3;
+    border: 1px solid #1A73E8;
+    text-align: center;
+    vertical-align: middle;
+}
+.b {
+    background-color: #F6C177;
+    border: 1px solid #B26A00;
+    text-align: center;
+    vertical-align: middle;
+}
+.c {
+    background-color: #A3D9A5;
+    border: 1px solid #2E7D32;
+    text-align: center;
+    vertical-align: middle;
+}
+.d {
+    background-color: #E7B3E8;
+    border: 1px solid #8E24AA;
+    text-align: center;
+    vertical-align: middle;
+}
+</style>
+        <label id="m1cap" left="10px" top="10px" width="300px" height="24px" text="display:block" class="caption"/>
+        <widget id="m1" left="10px" top="36px" width="300px" height="190px" layout="block" class="box modeblock">
+            <label id="m1a" width="60px" height="32px" text="1" class="a"/>
+            <label id="m1b" width="100px" height="32px" text="2" class="b"/>
+            <label id="m1c" width="80px" height="32px" text="3" class="c"/>
+            <label id="m1d" width="120px" height="32px" text="4" class="d"/>
+        </widget>
+        <label id="m2cap" left="330px" top="10px" width="300px" height="24px" text="display:inline" class="caption"/>
+        <widget id="m2" left="330px" top="36px" width="300px" height="84px" layout="inline" class="box modeinline">
+            <label id="m2a" width="60px" height="32px" text="1" class="a"/>
+            <label id="m2b" width="100px" height="32px" text="2" class="b"/>
+            <label id="m2c" width="80px" height="32px" text="3" class="c"/>
+            <label id="m2d" width="120px" height="32px" text="4" class="d"/>
+        </widget>
+        <label id="m3cap" left="330px" top="136px" width="300px" height="24px" text="display:inline-block" class="caption"/>
+        <widget id="m3" left="330px" top="162px" width="300px" height="84px" layout="inline-block" class="box modeinlineblock">
+            <label id="m3a" width="60px" height="32px" text="1" class="a"/>
+            <label id="m3b" width="100px" height="32px" text="2" class="b"/>
+            <label id="m3c" width="80px" height="32px" text="3" class="c"/>
+            <label id="m3d" width="120px" height="32px" text="4" class="d"/>
+        </widget>
+        <label id="m4cap" left="10px" top="262px" width="300px" height="24px" text="display:flex" class="caption"/>
+        <widget id="m4" left="10px" top="288px" width="300px" height="60px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="box modeflex">
+            <label id="m4a" width="60px" height="32px" text="1" class="a"/>
+            <label id="m4b" width="100px" height="32px" text="2" class="b"/>
+            <label id="m4c" width="80px" height="32px" text="3" class="c"/>
+            <label id="m4d" width="120px" height="32px" text="4" class="d"/>
+        </widget>
+        <label id="m5cap" left="330px" top="262px" width="300px" height="24px" text="display:grid, columns 1fr 2fr" class="caption"/>
+        <widget id="m5" left="330px" top="288px" width="300px" height="100px" layout="grid" gap="6px" row-gap="6px" column-gap="6px" grid-template-columns="1fr 2fr" class="box modegrid">
+            <label id="m5a" height="32px" text="1" class="a"/>
+            <label id="m5b" height="32px" text="2" class="b"/>
+            <label id="m5c" height="32px" text="3" class="c"/>
+            <label id="m5d" height="32px" text="4" class="d"/>
+        </widget>
+    </screen>
+    <screen id="DisplayNone">
+        <style>#Root {
+    background-color: #F4F7FB;
+    color: #1A1A1A;
+    font-family: "Arial";
+    font-size: 14pt;
+}
+.caption {
+    color: #3C4A59;
+    font-size: 11pt;
+    text-align: left;
+    vertical-align: middle;
+}
+.flexrow {
+    display: flex;
+    gap: 8px;
+    padding: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #C5CED9;
+}
+.col {
+    display: block;
+    padding: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #C5CED9;
+}
+.group {
+    display: flex;
+    gap: 4px;
+    background-color: #E8EEF6;
+    border: 1px solid #98bff3;
+}
+.a {
+    background-color: #98BFF3;
+    border: 1px solid #1A73E8;
+    text-align: center;
+    vertical-align: middle;
+}
+.b {
+    background-color: #F6C177;
+    border: 1px solid #B26A00;
+    text-align: center;
+    vertical-align: middle;
+}
+.c {
+    background-color: #A3D9A5;
+    border: 1px solid #2E7D32;
+    text-align: center;
+    vertical-align: middle;
+}
+#n2b {
+    display: none;
+}
+#n3b {
+    display: none;
+}
+#n4group {
+    display: none;
+}
+</style>
+        <label id="n1cap" left="10px" top="10px" width="560px" height="24px" text="1. Reference: A B C, nothing hidden" class="caption"/>
+        <widget id="n1" left="10px" top="36px" width="400px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="n1a" width="100px" text="A" class="a"/>
+            <label id="n1b" width="100px" text="B" class="b"/>
+            <label id="n1c" width="100px" text="C" class="c"/>
+        </widget>
+        <label id="n2cap" left="10px" top="100px" width="560px" height="24px" text="2. B has display:none: A and C are side by side, B is gone" class="caption"/>
+        <widget id="n2" left="10px" top="126px" width="400px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="n2a" width="100px" text="A" class="a"/>
+            <label id="n2b" width="100px" text="B" class="b"/>
+            <label id="n2c" width="100px" text="C" class="c"/>
+        </widget>
+        <label id="n3cap" left="10px" top="190px" width="560px" height="24px" text="3. Block column, the middle one (B) is hidden: A then C, touching (no gap in block)" class="caption"/>
+        <widget id="n3" left="10px" top="216px" width="200px" height="110px" layout="block" class="col">
+            <label id="n3a" width="100%" height="28px" text="A" class="a"/>
+            <label id="n3b" width="100%" height="28px" text="B" class="b"/>
+            <label id="n3c" width="100%" height="28px" text="C" class="c"/>
+        </widget>
+        <label id="n4cap" left="10px" top="342px" width="560px" height="24px" text="4. A group (B1 B2) is hidden with its children: only A and C remain" class="caption"/>
+        <widget id="n4" left="10px" top="368px" width="400px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="n4a" width="100px" text="A" class="a"/>
+            <widget id="n4group" width="120px" gap="4px" row-gap="4px" column-gap="4px" class="group">
+                <label id="n4b1" width="50px" text="B1" class="b"/>
+                <label id="n4b2" width="50px" text="B2" class="b"/>
+            </widget>
+            <label id="n4c" width="100px" text="C" class="c"/>
+        </widget>
+    </screen>
+    <screen id="FlexBasis">
+        <style>#Root {
+    background-color: #F4F7FB;
+    color: #1A1A1A;
+    font-family: "Arial";
+    font-size: 14pt;
+}
+.caption {
+    color: #3C4A59;
+    font-size: 11pt;
+    text-align: left;
+    vertical-align: middle;
+}
+.flexrow {
+    display: flex;
+    gap: 8px;
+    padding: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #C5CED9;
+}
+.wraprow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #C5CED9;
+}
+.a {
+    background-color: #98BFF3;
+    border: 1px solid #1A73E8;
+    text-align: center;
+    vertical-align: middle;
+}
+.b {
+    background-color: #F6C177;
+    border: 1px solid #B26A00;
+    text-align: center;
+    vertical-align: middle;
+}
+.c {
+    background-color: #A3D9A5;
+    border: 1px solid #2E7D32;
+    text-align: center;
+    vertical-align: middle;
+}
+.fixed {
+    flex: none;
+}
+.flexauto {
+    flex: auto;
+}
+.basis150 {
+    flex-basis: 150px;
+}
+.basis50p {
+    flex-basis: 50%;
+}
+.grow1 {
+    flex-grow: 1;
+}
+.third {
+    flex: 1 1 30%;
+}
+</style>
+        <label id="b1cap" left="10px" top="10px" width="600px" height="24px" text="1. A: flex:none width 100px (stays 100). B: flex:auto width 100px (grows). C: width 100px (stays)" class="caption"/>
+        <widget id="b1" left="10px" top="36px" width="500px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="b1a" width="100px" text="A none" class="a fixed"/>
+            <label id="b1b" width="100px" text="B auto" class="b flexauto"/>
+            <label id="b1c" width="100px" text="C" class="c"/>
+        </widget>
+        <label id="b2cap" left="10px" top="100px" width="600px" height="24px" text="2. flex-basis 150px and 50%, no grow: A is 150px wide, B is about 240px (50% of the inner width)" class="caption"/>
+        <widget id="b2" left="10px" top="126px" width="500px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="b2a" text="A 150px" class="a basis150"/>
+            <label id="b2b" text="B 50%" class="b basis50p"/>
+        </widget>
+        <label id="b3cap" left="10px" top="190px" width="600px" height="24px" text="3. flex-basis 150px + flex-grow 1 on A only: A takes everything B leaves" class="caption"/>
+        <widget id="b3" left="10px" top="216px" width="500px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="b3a" text="A" class="a basis150 grow1"/>
+            <label id="b3b" width="100px" text="B" class="b"/>
+        </widget>
+        <label id="b4cap" left="10px" top="280px" width="600px" height="24px" text="4. flex-wrap with flex: 1 1 30% on 5 boxes: 3 on the first line, 2 on the second, each line stretched" class="caption"/>
+        <widget id="b4" left="10px" top="306px" width="500px" height="110px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="wraprow">
+            <label id="b4a" height="40px" text="1" class="a third"/>
+            <label id="b4b" height="40px" text="2" class="b third"/>
+            <label id="b4c" height="40px" text="3" class="c third"/>
+            <label id="b4d" height="40px" text="4" class="a third"/>
+            <label id="b4e" height="40px" text="5" class="b third"/>
+        </widget>
+    </screen>
+    <screen id="FlexColumn">
+        <style>#Root {
+    background-color: #F4F7FB;
+    color: #1A1A1A;
+    font-family: "Arial";
+    font-size: 14pt;
+}
+.caption {
+    color: #3C4A59;
+    font-size: 11pt;
+    text-align: left;
+    vertical-align: middle;
+}
+.flexcol {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #C5CED9;
+}
+.a {
+    background-color: #98BFF3;
+    border: 1px solid #1A73E8;
+    text-align: center;
+    vertical-align: middle;
+}
+.b {
+    background-color: #F6C177;
+    border: 1px solid #B26A00;
+    text-align: center;
+    vertical-align: middle;
+}
+.c {
+    background-color: #A3D9A5;
+    border: 1px solid #2E7D32;
+    text-align: center;
+    vertical-align: middle;
+}
+.one {
+    flex: 1;
+}
+.two {
+    flex: 2;
+}
+</style>
+        <label id="c1cap" left="10px" top="10px" width="170px" height="48px" text="1. flex 1 / 2 / 40px" class="caption"/>
+        <widget id="c1" left="10px" top="64px" width="160px" height="300px" layout="flex" flex-direction="column" gap="8px" row-gap="8px" column-gap="8px" class="flexcol">
+            <label id="c1a" text="A" class="a one"/>
+            <label id="c1b" text="B" class="b two"/>
+            <label id="c1c" height="40px" text="C 40px" class="c"/>
+        </widget>
+        <label id="c2cap" left="190px" top="10px" width="170px" height="48px" text="2. 3 x 150px shrink" class="caption"/>
+        <widget id="c2" left="190px" top="64px" width="160px" height="300px" layout="flex" flex-direction="column" gap="8px" row-gap="8px" column-gap="8px" class="flexcol">
+            <label id="c2a" height="150px" text="A" class="a"/>
+            <label id="c2b" height="150px" text="B" class="b"/>
+            <label id="c2c" height="150px" text="C" class="c"/>
+        </widget>
+        <label id="c3cap" left="370px" top="10px" width="170px" height="48px" text="3. Control 40px" class="caption"/>
+        <widget id="c3" left="370px" top="64px" width="160px" height="300px" layout="flex" flex-direction="column" gap="8px" row-gap="8px" column-gap="8px" class="flexcol">
+            <label id="c3a" height="40px" text="A" class="a"/>
+            <label id="c3b" height="40px" text="B" class="b"/>
+            <label id="c3c" height="40px" text="C" class="c"/>
+        </widget>
+    </screen>
+    <screen id="FlexGrow">
+        <style>#Root {
+    background-color: #F4F7FB;
+    color: #1A1A1A;
+    font-family: "Arial";
+    font-size: 14pt;
+}
+.caption {
+    color: #3C4A59;
+    font-size: 11pt;
+    text-align: left;
+    vertical-align: middle;
+}
+.flexrow {
+    display: flex;
+    gap: 8px;
+    padding: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #C5CED9;
+}
+.a {
+    background-color: #98BFF3;
+    border: 1px solid #1A73E8;
+    text-align: center;
+    vertical-align: middle;
+}
+.b {
+    background-color: #F6C177;
+    border: 1px solid #B26A00;
+    text-align: center;
+    vertical-align: middle;
+}
+.c {
+    background-color: #A3D9A5;
+    border: 1px solid #2E7D32;
+    text-align: center;
+    vertical-align: middle;
+}
+.one {
+    flex: 1;
+}
+.two {
+    flex: 2;
+}
+.g1 {
+    flex-grow: 1;
+}
+.g2 {
+    flex-grow: 2;
+}
+</style>
+        <label id="g1cap" left="10px" top="10px" width="600px" height="24px" text="1. flex:1 on A, B and C, no width: three equal boxes" class="caption"/>
+        <widget id="g1" left="10px" top="36px" width="500px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="g1a" text="A" class="a one"/>
+            <label id="g1b" text="B" class="b one"/>
+            <label id="g1c" text="C" class="c one"/>
+        </widget>
+        <label id="g2cap" left="10px" top="100px" width="600px" height="24px" text="2. width 60px, flex-grow 1 / 2 / 1: B gets twice the free space" class="caption"/>
+        <widget id="g2" left="10px" top="126px" width="500px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="g2a" width="60px" text="A" class="a g1"/>
+            <label id="g2b" width="60px" text="B" class="b g2"/>
+            <label id="g2c" width="60px" text="C" class="c g1"/>
+        </widget>
+        <label id="g3cap" left="10px" top="190px" width="600px" height="24px" text="3. A and C are 80px, B has flex:1: B takes the rest of the row" class="caption"/>
+        <widget id="g3" left="10px" top="216px" width="500px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="g3a" width="80px" text="A" class="a"/>
+            <label id="g3b" text="B" class="b one"/>
+            <label id="g3c" width="80px" text="C" class="c"/>
+        </widget>
+        <label id="g4cap" left="10px" top="280px" width="600px" height="24px" text="4. flex:1 / flex:2 / flex:1 (basis 0): widths in the ratio 1 : 2 : 1" class="caption"/>
+        <widget id="g4" left="10px" top="306px" width="500px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="g4a" text="A" class="a one"/>
+            <label id="g4b" text="B" class="b two"/>
+            <label id="g4c" text="C" class="c one"/>
+        </widget>
+        <label id="g5cap" left="10px" top="370px" width="600px" height="24px" text="5. Control: no flex at all, 100px each: the free space stays on the right" class="caption"/>
+        <widget id="g5" left="10px" top="396px" width="500px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="g5a" width="100px" text="A" class="a"/>
+            <label id="g5b" width="100px" text="B" class="b"/>
+            <label id="g5c" width="100px" text="C" class="c"/>
+        </widget>
+    </screen>
+    <screen id="FlexShrink">
+        <style>#Root {
+    background-color: #F4F7FB;
+    color: #1A1A1A;
+    font-family: "Arial";
+    font-size: 14pt;
+}
+.caption {
+    color: #3C4A59;
+    font-size: 11pt;
+    text-align: left;
+    vertical-align: middle;
+}
+.flexrow {
+    display: flex;
+    gap: 8px;
+    padding: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #C5CED9;
+}
+.wraprow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #C5CED9;
+}
+.a {
+    background-color: #98BFF3;
+    border: 1px solid #1A73E8;
+    text-align: center;
+    vertical-align: middle;
+}
+.b {
+    background-color: #F6C177;
+    border: 1px solid #B26A00;
+    text-align: center;
+    vertical-align: middle;
+}
+.c {
+    background-color: #A3D9A5;
+    border: 1px solid #2E7D32;
+    text-align: center;
+    vertical-align: middle;
+}
+.noshrink {
+    flex-shrink: 0;
+}
+.shrink2 {
+    flex-shrink: 2;
+}
+.minw {
+    min-width: 120px;
+}
+</style>
+        <label id="s1cap" left="10px" top="10px" width="600px" height="24px" text="1. Default (flex-shrink 1): the three boxes shrink by the same amount, each about 90px" class="caption"/>
+        <widget id="s1" left="10px" top="36px" width="300px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="s1a" width="150px" text="A" class="a"/>
+            <label id="s1b" width="150px" text="B" class="b"/>
+            <label id="s1c" width="150px" text="C" class="c"/>
+        </widget>
+        <label id="s2cap" left="10px" top="100px" width="600px" height="24px" text="2. A has flex-shrink:0: A stays 150px, B and C share the loss (about 60px each)" class="caption"/>
+        <widget id="s2" left="10px" top="126px" width="300px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="s2a" width="150px" text="A" class="a noshrink"/>
+            <label id="s2b" width="150px" text="B" class="b"/>
+            <label id="s2c" width="150px" text="C" class="c"/>
+        </widget>
+        <label id="s3cap" left="10px" top="190px" width="600px" height="24px" text="3. B has flex-shrink:2: B loses twice as much as A and C" class="caption"/>
+        <widget id="s3" left="10px" top="216px" width="300px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="s3a" width="150px" text="A" class="a"/>
+            <label id="s3b" width="150px" text="B" class="b shrink2"/>
+            <label id="s3c" width="150px" text="C" class="c"/>
+        </widget>
+        <label id="s4cap" left="10px" top="280px" width="600px" height="24px" text="4. C has min-width:120px: C stops at 120px, A and B give up the rest" class="caption"/>
+        <widget id="s4" left="10px" top="306px" width="300px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="s4a" width="150px" text="A" class="a"/>
+            <label id="s4b" width="150px" text="B" class="b"/>
+            <label id="s4c" width="150px" text="C" class="c minw"/>
+        </widget>
+        <label id="s5cap" left="10px" top="370px" width="600px" height="24px" text="5. The text sets the floor: a box never gets narrower than its text" class="caption"/>
+        <widget id="s5" left="10px" top="396px" width="300px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="flexrow">
+            <label id="s5a" width="150px" text="A very long label" class="a"/>
+            <label id="s5b" width="150px" text="B" class="b"/>
+            <label id="s5c" width="150px" text="C" class="c"/>
+        </widget>
+        <label id="s6cap" left="10px" top="460px" width="600px" height="24px" text="6. With flex-wrap the boxes wrap instead of shrinking: A and B on line 1, C on line 2" class="caption"/>
+        <widget id="s6" left="10px" top="486px" width="330px" height="110px" layout="flex" flex-wrap="true" gap="8px" row-gap="8px" column-gap="8px" class="wraprow">
+            <label id="s6a" width="150px" height="40px" text="A" class="a"/>
+            <label id="s6b" width="150px" height="40px" text="B" class="b"/>
+            <label id="s6c" width="150px" height="40px" text="C" class="c"/>
+        </widget>
+    </screen>
+    <screen id="UnknownValues">
+        <style>#Root {
+    background-color: #F4F7FB;
+    color: #1A1A1A;
+    font-family: "Arial";
+    font-size: 14pt;
+}
+.caption {
+    color: #3C4A59;
+    font-size: 11pt;
+    text-align: left;
+    vertical-align: middle;
+}
+.unknown {
+    display: table;
+    background-color: #FFE9A8;
+    border: 1px solid #B26A00;
+    padding: 4px;
+}
+.unknown2 {
+    display: inline-flex;
+    flex-direction: sideways;
+    justify-content: center;
+    background-color: #FFE9A8;
+    border: 1px solid #B26A00;
+    padding: 4px;
+}
+.valid {
+    display: flex;
+    gap: 8px;
+    background-color: #D6F0D8;
+    border: 1px solid #2E7D32;
+    padding: 4px;
+}
+.a {
+    background-color: #98BFF3;
+    border: 1px solid #1A73E8;
+    text-align: center;
+    vertical-align: middle;
+}
+.b {
+    background-color: #F6C177;
+    border: 1px solid #B26A00;
+    text-align: center;
+    vertical-align: middle;
+}
+</style>
+        <label id="u1cap" left="10px" top="10px" width="600px" height="24px" text="1. display:table is ignored: no flex row, the two boxes dock one under the other. Yellow stays." class="caption"/>
+        <widget id="u1" left="10px" top="36px" width="300px" height="90px" class="unknown">
+            <label id="u1a" display="top" height="32px" text="A" class="a"/>
+            <label id="u1b" display="top" height="32px" text="B" class="b"/>
+        </widget>
+        <label id="u2cap" left="10px" top="142px" width="600px" height="24px" text="2. inline-flex and sideways ignored, yellow stays" class="caption"/>
+        <widget id="u2" left="10px" top="168px" width="300px" height="90px" justify-content="center" class="unknown2">
+            <label id="u2a" display="top" height="32px" text="A" class="a"/>
+            <label id="u2b" display="top" height="32px" text="B" class="b"/>
+        </widget>
+        <label id="u3cap" left="10px" top="274px" width="600px" height="24px" text="3. Control: a valid display:flex on the same content. A and B side by side, green background." class="caption"/>
+        <widget id="u3" left="10px" top="300px" width="300px" height="48px" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="valid">
+            <label id="u3a" width="100px" text="A" class="a"/>
+            <label id="u3b" width="100px" text="B" class="b"/>
+        </widget>
+    </screen>
+    <screen id="About">
+        <label id="Heading" display="top" height="44px" text="About page" class="title"/>
+        <label id="Version" display="top" height="32px" text="Version 1.0 - shared look only" class="note"/>
+        <widget id="Credits" display="top" height="96px" class="card">
+            <label id="Line1" display="top" height="30px" text="Built with SkUI"/>
+            <label id="Line2" display="top" height="30px" text="Pages are screens of one XML file" class="note"/>
+        </widget>
+    </screen>
+</Window>

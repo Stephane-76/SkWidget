@@ -1,0 +1,464 @@
+:root {
+    --accent: #2F6FED;
+    --accent-soft: #E6EFFE;
+    --hover: #E7EDF5;
+    --ink: #1B2430;
+    --muted: #5C6B7C;
+    --paper: #FFFFFF;
+    --chrome: #F7F9FC;
+    --canvas: #E6EBF2;
+    --line: #D5DCE6;
+    --focus-line: 1px solid var(--accent);
+    --focus-background: #E6EFFE;
+    --focus-color: #1B2430;
+}
+
+#Root {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: "Arial";
+    font-size: 13pt;
+}
+.red {
+    background-color: #FF0000;
+}
+
+.green {
+    background-color: #00FF00;
+}
+
+.blue {
+    background-color: #0000FF;
+}
+
+.yellow {
+    background-color: #FFFF00;
+}
+
+.purple {
+    background-color: #800080;
+}
+
+.orange {
+    background-color: #FFA500;
+}
+
+.brown {
+    background-color: #A52A2A;
+}
+
+.gray {
+    background-color: #808080;
+}
+
+.pink {
+    background-color: #FFC0CB;
+}
+
+.lime {
+    background-color: #00FF00;
+}
+
+.teal {
+    background-color: #008080;
+}
+
+.indigo {
+    background-color: #4B0082;
+}
+
+.pane {
+    background-color: var(--paper);
+    padding: 0px;
+}
+
+.pane_title {
+    color: var(--ink);
+    font-size: 12pt;
+    font-weight: bold;
+    text-align: left;
+    vertical-align: middle;
+    padding-left: 14px;
+    background-color: var(--chrome);
+    border-bottom: 1px solid var(--line);
+}
+
+/* Title sitting in a toolbar. The bar paints the background. */
+.bar_title {
+    color: var(--muted);
+    font-size: 12pt;
+    text-align: left;
+    vertical-align: middle;
+    padding-left: 6px;
+    background-color: var(--chrome);
+}
+
+.splitter { background-color: var(--canvas); padding: 0px; }
+.splitter:hover { background-color: #B7C3D4; }
+.splitter:active { background-color: var(--accent); }
+
+/* The tabs of the side pane: Widgets, Pages and XML. :active stays on the selected header. */
+.side_tabs { padding: 0px; background-color: var(--paper); }
+.side_page { padding: 0px; background-color: var(--paper); }
+.tabbar { padding: 6px; background-color: var(--chrome); border-bottom: 1px solid var(--line); }
+.tab {
+    color: var(--muted);
+    background-color: var(--chrome);
+    text-align: center;
+    vertical-align: middle;
+    padding-top: 4px;
+    padding-right: 14px;
+    padding-bottom: 4px;
+    padding-left: 14px;
+    border: 1px solid var(--chrome);
+    cursor: pointer;
+    border-radius: 6px;
+}
+.tab:hover { background-color: var(--hover); color: var(--ink); border: 1px solid var(--hover); }
+.tab:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+.tab:active { color: var(--ink); background-color: var(--paper); border: 1px solid var(--line); }
+
+.palette {
+    background-color: var(--paper);
+    padding: 8px;
+    border: 0px;
+}
+
+.inspector {
+    background-color: var(--paper);
+    padding: 10px;
+    border: 0px;
+}
+
+.prop_row {
+    background-color: var(--paper);
+    padding: 0px;
+}
+
+.prop_label {
+    color: var(--muted);
+    font-size: 12pt;
+    text-align: left;
+    vertical-align: middle;
+    padding-left: 4px;
+}
+
+.prop_group {
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0px;
+}
+
+.prop_gap {
+    background-color: transparent;
+    border: 0px;
+    padding: 0px;
+}
+
+.prop_head {
+    background-color: var(--chrome);
+    padding: 0px;
+}
+
+.prop_body {
+    background-color: var(--paper);
+    border: 0px;
+    padding: 0px;
+}
+
+.prop_fold {
+    background-color: var(--chrome);
+    color: var(--muted);
+    border: 0px;
+    font-size: 13pt;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0px;
+}
+
+.prop_grid {
+    background-color: var(--chrome);
+    color: var(--muted);
+    border: 0px;
+    font-size: 12pt;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0px;
+}
+
+.prop_grid:hover { background-color: var(--hover); color: var(--ink); }
+.prop_grid:active { background-color: var(--accent-soft); color: var(--ink); }
+
+.prop_fold:hover { background-color: var(--hover); color: var(--ink); }
+.prop_fold:active { background-color: var(--accent-soft); color: var(--ink); }
+.prop_fold:focus { background-color: var(--chrome); color: var(--ink); border: 0px; }
+
+.prop_family {
+    color: var(--muted);
+    font-size: 11pt;
+    font-weight: bold;
+    text-align: left;
+    vertical-align: middle;
+    padding-left: 8px;
+    background-color: var(--chrome);
+}
+
+.prop_field {
+    background-color: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    font-size: 12pt;
+    padding: 1px;
+    padding-left: 8px;
+    vertical-align: middle;
+}
+
+.prop_field:focus {
+    border: var(--focus-line);
+    background-color: var(--focus-background);
+}
+
+/* The square next to a color value: the color is painted inside the border. */
+.color_swatch {
+    background-color: var(--paper);
+    margin: 3px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+}
+
+.color_swatch:hover { background-color: var(--paper); border: 1px solid var(--accent); }
+.color_swatch:active { background-color: var(--paper); border: 1px solid var(--accent); }
+
+/* Color picker of the rule editor, anchored under its square. */
+.popup {
+    background-color: var(--paper);
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.25);
+}
+
+.color_picker {
+    padding: 4px;
+    border: 0px;
+}
+
+.menu {
+    color: var(--ink);
+    background-color: var(--paper);
+    padding: 4px;
+    border: 1px solid var(--line);
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.18);
+}
+
+.menu.item { padding: 4px; }
+
+.menu.item:hover { background-color: var(--hover); }
+.menu.item:active {
+    color: var(--ink);
+    background-color: var(--accent-soft);
+}
+
+/* Rows of the font drop-down of the rule editor (font-name). The popup supplies the frame. */
+.fontlist.item { padding: 3px; }
+
+.fontlist.item:hover { background-color: var(--hover); }
+.fontlist.item:active {
+    color: var(--ink);
+    background-color: var(--accent-soft);
+}
+
+.palette.item { padding: 7px; padding-left: 8px; border-radius: 6px; }
+
+.palette.item:hover { background-color: var(--hover); }
+.palette.item:active {
+    color: var(--ink);
+    background-color: var(--accent-soft);
+}
+
+.surface { background-color: var(--canvas); padding: 0px; }
+
+.hint {
+    color: var(--muted);
+    font-size: 12pt;
+    text-align: left;
+    vertical-align: middle;
+    padding-left: 10px;
+    background-color: var(--chrome);
+}
+
+.tool {
+    background-color: var(--paper);
+    padding: 8px;
+    border: 1px solid var(--line);
+}
+
+.menubar {
+    background-color: var(--chrome);
+    padding: 0px;
+    border-bottom: 1px solid var(--line);
+}
+
+.menutitle {
+    color: var(--ink);
+    background-color: var(--chrome);
+    text-align: center;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+.menutitle:hover { background-color: var(--hover); }
+.menutitle:active { color: var(--ink); background-color: var(--accent-soft); }
+
+/* Icon and text buttons of the tool bars. Icons keep their own dark fill,
+   so hover and the checked state stay light. :active is the pressed button
+   and, on a toggle, the checked state. */
+.button_tool {
+    background-color: var(--paper);
+    color: var(--ink);
+    width: 24px;
+    height: 24px;
+    margin: 0px;
+    padding: 0px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.button_tool:hover {
+    background-color: var(--hover);
+    color: var(--ink);
+    border: 1px solid #C5D0DE;
+}
+
+.button_tool:focus {
+    background-color: var(--paper);
+    color: var(--ink);
+    border: var(--focus-line);
+}
+
+.button_tool:active {
+    background-color: var(--accent-soft);
+    color: var(--ink);
+    border: 1px solid var(--accent);
+}
+
+/* Thin rule between groups of tool buttons. */
+.tool_sep {
+    background-color: var(--line);
+    margin-left: 6px;
+    margin-right: 6px;
+}
+
+.toolbar {
+    background-color: var(--chrome);
+    padding-top: 4px;
+    padding-right: 8px;
+    padding-bottom: 4px;
+    padding-left: 8px;
+}
+
+.style_editor {
+    background-color: #FBFCFE;
+    color: var(--ink);
+    border: 0px;
+    font-family: "Courier New";
+    font-size: 12pt;
+    padding: 12px;
+}
+
+.style_editor:focus {
+    border: 1px solid var(--accent);
+    background-color: var(--paper);
+}
+
+/* The XML tab pads this view, so it reads as a sheet. */
+#XmlView {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+/* The title grows so Apply, Rules and Page stay on the right of the bar. */
+#StyleTitle { flex-grow: 1; }
+
+/* The code view sits inside the XML tab with a margin of its own. */
+#XmlTab { padding: 8px; background-color: var(--paper); }
+
+/* The document tree fills its tab. A padding here would leave a gap before the splitter. */
+#TreeTab { padding: 0px; background-color: var(--paper); }
+
+.treeview {
+    background-color: var(--paper);
+    margin: 0px;
+    padding: 0px;
+    border: 0px;
+}
+
+.treeview.item { padding: 4px; padding-left: 2px; border-radius: 6px; }
+
+.treeview.item:hover { background-color: var(--hover); }
+
+.treeview.item:active {
+    color: var(--ink);
+    background-color: var(--accent-soft);
+}
+
+/* Box model and computed properties under the document tree. */
+.boxpane { background-color: var(--paper); padding: 0px; border-top: 1px solid var(--line); }
+
+.boxbar { background-color: var(--paper); padding: 6px 8px; }
+
+.boxprops {
+    background-color: var(--paper);
+    padding: 0px;
+    border: 0px;
+    font-size: 12pt;
+}
+
+.boxprops.item { padding: 3px; padding-left: 8px; padding-right: 8px; }
+
+.boxprops.item:hover { background-color: var(--hover); }
+
+.boxprops.item:active {
+    color: var(--ink);
+    background-color: var(--accent-soft);
+}
+
+/* Name of the current page, inset above the page list. */
+.inset { padding: 8px; background-color: var(--paper); }
+
+.design {
+    background-color: var(--paper);
+    margin: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0px 10px 28px 0px rgba(27, 36, 48, 0.10);
+}
+
+.pick {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+}
+
+.selection {
+    border: 2px dotted var(--accent);
+    border-radius: 4px;
+}
+
+.status {
+    color: var(--muted);
+    background-color: var(--chrome);
+    font-size: 12pt;
+    border-top: 1px solid var(--line);
+    padding-top: 7px;
+    padding-left: 16px;
+}

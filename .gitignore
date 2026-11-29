@@ -1,0 +1,12 @@
+.DS_Store
+
+# CMake build trees and the libraries they produce.
+**/xcode/
+**/wasm/
+**/wasm64/
+**/windows/
+**/unix/
+**/build/
+
+# Skia is cloned locally. See README.md. Do not publish the checkout.
+third-party/skia/

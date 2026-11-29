@@ -1,0 +1,2967 @@
+State 0:
+    (237) main ::= *
+          main ::= * classes F_END
+          class ::= * beginClass endClass
+          classes ::= * class
+          classes ::= * classes class
+          beginClass ::= * className F_LEFTCURLY
+          beginClass ::= * className pseudoClasses F_LEFTCURLY
+          className ::= * F_ID
+          className ::= * F_DOT F_ID
+          className ::= * F_HASH F_ID
+
+                             $ reduce       237    main ::=
+                          F_ID shift-reduce 4      className ::= F_ID
+                         F_DOT shift        84     
+                        F_HASH shift        83     
+                          main accept
+                       classes shift        15     
+                         class shift        15       /* because class==classes */
+                    beginClass shift        23     
+                     className shift        42     
+
+State 1:
+          endClass ::= cssList * F_RIGHTCURLY
+          cssList ::= cssList * css F_SEMICOLON
+          css ::= * widthheight F_COLON unit
+          css ::= * widthheight F_COLON F_AUTO
+          css ::= * widthheight F_COLON F_NONE
+          widthheight ::= * F_WIDTH
+          widthheight ::= * F_HEIGHT
+          widthheight ::= * F_MINWIDTH
+          widthheight ::= * F_MAXWIDTH
+          widthheight ::= * F_MINHEIGHT
+          widthheight ::= * F_MAXHEIGHT
+          css ::= * marginAll F_COLON unitValues
+          css ::= * marginElem F_COLON unit
+          marginAll ::= * F_MARGIN
+          marginElem ::= * F_MARGIN_LEFT
+          marginElem ::= * F_MARGIN_TOP
+          marginElem ::= * F_MARGIN_RIGHT
+          marginElem ::= * F_MARGIN_BOTTOM
+          css ::= * paddingAll F_COLON unitValues
+          css ::= * paddingElem F_COLON unit
+          paddingAll ::= * F_PADDING
+          paddingElem ::= * F_PADDING_LEFT
+          paddingElem ::= * F_PADDING_TOP
+          paddingElem ::= * F_PADDING_RIGHT
+          paddingElem ::= * F_PADDING_BOTTOM
+          css ::= * colorElem F_COLON color
+          colorElem ::= * F_COLOR
+          colorElem ::= * F_BACKGROUNDCOLOR
+          colorElem ::= * F_ACCENTCOLOR
+          colorElem ::= * F_ACCENTOFF
+          css ::= * F_OPACITY F_COLON F_FLOAT
+          css ::= * F_OPACITY F_COLON F_INTEGER
+          css ::= * F_CURSOR F_COLON F_ID
+          css ::= * F_CURSOR F_COLON F_NONE
+          css ::= * F_CURSOR F_COLON F_AUTO
+          css ::= * F_ZINDEX F_COLON F_INTEGER
+          css ::= * F_ZINDEX F_COLON F_AUTO
+          css ::= * F_DISPLAY F_COLON layoutWord
+          css ::= * F_POSITION F_COLON layoutWord
+          css ::= * insetSide F_COLON unit
+          css ::= * insetSide F_COLON F_AUTO
+          insetSide ::= * F_LEFT
+          insetSide ::= * F_TOP
+          insetSide ::= * F_RIGHT
+          insetSide ::= * F_BOTTOM
+          css ::= * F_FLEX_DIRECTION F_COLON layoutWord
+          css ::= * F_FLEX_WRAP F_COLON layoutWord
+          css ::= * F_JUSTIFY_CONTENT F_COLON layoutWord
+          css ::= * F_ALIGN_ITEMS F_COLON layoutWord
+          css ::= * F_JUSTIFY_ITEMS F_COLON layoutWord
+          css ::= * F_ALIGN_CONTENT F_COLON layoutWord
+          css ::= * F_FLEX_GROW F_COLON number
+          css ::= * F_FLEX_SHRINK F_COLON number
+          css ::= * flexBasis F_COLON unit
+          css ::= * flexBasis F_COLON F_AUTO
+          flexBasis ::= * F_FLEX_BASIS
+          css ::= * flexAll F_COLON flexValue
+          flexAll ::= * F_FLEX
+          css ::= * gapAll F_COLON unit
+          css ::= * gapAll F_COLON unit unit
+          css ::= * gapElem F_COLON unit
+          gapAll ::= * F_GAP
+          gapElem ::= * F_ROW_GAP
+          gapElem ::= * F_COLUMN_GAP
+          css ::= * gridTemplate F_COLON trackList
+          gridTemplate ::= * F_GRID_TEMPLATE_COLUMNS
+          gridTemplate ::= * F_GRID_TEMPLATE_ROWS
+          css ::= * gridLine F_COLON gridPlacement
+          css ::= * gridLine F_COLON gridPlacement gridSlash gridPlacement
+          gridLine ::= * F_GRID_COLUMN
+          gridLine ::= * F_GRID_ROW
+          css ::= * F_FONT_NAME F_COLON fontName
+          css ::= * F_FONT_FAMILY F_COLON fontName family
+          css ::= * fontBegin decFont
+          fontBegin ::= * F_FONT
+          css ::= * fontsize F_COLON unit
+          fontsize ::= * F_FONT_SIZE
+          css ::= * F_FONT_STYLE F_COLON fontStyle
+          css ::= * F_FONT_STYLE F_COLON F_NONE
+          css ::= * F_FONT_STYLE F_COLON F_OBLIQUE F_INTEGER F_DEG
+          css ::= * F_WEIGHT F_COLON fontWeight
+          css ::= * F_WEIGHT F_COLON F_NORMAL
+          css ::= * F_WEIGHT F_COLON F_NONE
+          css ::= * F_FONT_VARIANT F_COLON fontVariant
+          css ::= * F_FONT_VARIANT F_COLON F_NORMAL
+          css ::= * F_FONT_STRETCH F_COLON fontStretch
+          css ::= * F_FONT_STRETCH F_COLON F_NORMAL
+          css ::= * F_FONT_STRETCH F_COLON F_INTEGER F_PERCENT
+          css ::= * F_FONT_STRETCH F_COLON F_FLOAT F_PERCENT
+          css ::= * F_LINE_HEIGHT F_COLON number
+          css ::= * F_TEXT_ALIGN F_COLON F_NONE
+          css ::= * F_TEXT_ALIGN F_COLON F_LEFT
+          css ::= * F_TEXT_ALIGN F_COLON F_RIGHT
+          css ::= * F_TEXT_ALIGN F_COLON F_CENTER
+          css ::= * F_TEXT_ALIGN F_COLON F_JUSTIFY
+          css ::= * F_VERTICAL_ALIGN F_COLON F_NONE
+          css ::= * F_VERTICAL_ALIGN F_COLON F_BASELINE
+          css ::= * F_VERTICAL_ALIGN F_COLON F_SUB
+          css ::= * F_VERTICAL_ALIGN F_COLON F_SUPER
+          css ::= * F_VERTICAL_ALIGN F_COLON F_TEXT_TOP
+          css ::= * F_VERTICAL_ALIGN F_COLON F_TEXT_BOTTOM
+          css ::= * F_VERTICAL_ALIGN F_COLON F_MIDDLE
+          css ::= * F_VERTICAL_ALIGN F_COLON F_TOP
+          css ::= * F_VERTICAL_ALIGN F_COLON F_BOTTOM
+          css ::= * F_DECORATION_LINE F_COLON F_NONE
+          css ::= * F_DECORATION_LINE F_COLON F_UNDERLINE
+          css ::= * F_DECORATION_LINE F_COLON F_OVERLINE
+          css ::= * F_DECORATION_LINE F_COLON F_LINE_THROUGH
+          css ::= * F_TEXT_WRAP F_COLON F_WRAP
+          css ::= * F_TEXT_WRAP F_COLON F_NO_WRAP
+          css ::= * F_TEXT_ROTATE F_COLON F_FLOAT
+          css ::= * F_TEXT_ROTATE F_COLON F_INTEGER
+          css ::= * border F_COLON borderComponents
+          border ::= * F_BORDER
+          border ::= * F_BORDER_LEFT
+          border ::= * F_BORDER_TOP
+          border ::= * F_BORDER_RIGHT
+          border ::= * F_BORDER_BOTTOM
+          css ::= * borderRadius
+          borderRadius ::= * borderRadiusAll F_COLON unitValues
+          borderRadius ::= * borderRadiusElem F_COLON unit
+          borderRadiusAll ::= * F_BORDER_RADIUS
+          borderRadiusElem ::= * F_BORDER_TOP_LEFT_RADIUS
+          borderRadiusElem ::= * F_BORDER_TOP_RIGHT_RADIUS
+          borderRadiusElem ::= * F_BORDER_BOTTOM_LEFT_RADIUS
+          borderRadiusElem ::= * F_BORDER_BOTTOM_RIGHT_RADIUS
+          css ::= * boxShadow F_COLON boxShadowValue
+          boxShadow ::= * F_BOX_SHADOW
+          css ::= * F_FORMATSTRING F_COLON F_LABELDQ
+          css ::= * F_FORMATSTRING F_COLON F_LABELDQ F_INTEGER
+          css ::= * F_FORMATSTRING F_COLON F_LABELSQ
+          css ::= * F_FORMATSTRING F_COLON F_LABELSQ F_INTEGER
+          css ::= * F_FORMATSTRING F_COLON F_LABELDQ F_LABELDQ
+          css ::= * F_FORMATSTRING F_COLON F_LABELDQ F_LABELDQ F_INTEGER
+          css ::= * F_FORMATSTRING F_COLON F_LABELSQ F_LABELSQ
+          css ::= * F_FORMATSTRING F_COLON F_LABELSQ F_LABELSQ F_INTEGER
+
+                       F_WIDTH shift-reduce 17     widthheight ::= F_WIDTH
+                      F_HEIGHT shift-reduce 18     widthheight ::= F_HEIGHT
+                    F_MINWIDTH shift-reduce 19     widthheight ::= F_MINWIDTH
+                    F_MAXWIDTH shift-reduce 20     widthheight ::= F_MAXWIDTH
+                   F_MINHEIGHT shift-reduce 21     widthheight ::= F_MINHEIGHT
+                   F_MAXHEIGHT shift-reduce 22     widthheight ::= F_MAXHEIGHT
+             F_BACKGROUNDCOLOR shift-reduce 39     colorElem ::= F_BACKGROUNDCOLOR
+                       F_COLOR shift-reduce 38     colorElem ::= F_COLOR
+                 F_ACCENTCOLOR shift-reduce 40     colorElem ::= F_ACCENTCOLOR
+                   F_ACCENTOFF shift-reduce 41     colorElem ::= F_ACCENTOFF
+                     F_OPACITY shift        133    
+                  F_TEXT_ALIGN shift        97     
+                        F_LEFT shift-reduce 61     insetSide ::= F_LEFT
+                       F_RIGHT shift-reduce 63     insetSide ::= F_RIGHT
+              F_VERTICAL_ALIGN shift        96     
+                         F_TOP shift-reduce 62     insetSide ::= F_TOP
+                      F_BOTTOM shift-reduce 64     insetSide ::= F_BOTTOM
+             F_DECORATION_LINE shift        95     
+                   F_TEXT_WRAP shift        94     
+                 F_TEXT_ROTATE shift        93     
+                        F_FONT shift-reduce 120    fontBegin ::= F_FONT
+                   F_FONT_NAME shift        111    
+                 F_FONT_FAMILY shift        110    
+                   F_FONT_SIZE shift-reduce 138    fontsize ::= F_FONT_SIZE
+                  F_FONT_STYLE shift        106    
+                F_FONT_VARIANT shift        102    
+                F_FONT_STRETCH shift        101    
+                 F_LINE_HEIGHT shift        98     
+                      F_WEIGHT shift        103    
+                      F_BORDER shift-reduce 188    border ::= F_BORDER
+                 F_BORDER_LEFT shift-reduce 189    border ::= F_BORDER_LEFT
+                  F_BORDER_TOP shift-reduce 190    border ::= F_BORDER_TOP
+                F_BORDER_RIGHT shift-reduce 191    border ::= F_BORDER_RIGHT
+               F_BORDER_BOTTOM shift-reduce 192    border ::= F_BORDER_BOTTOM
+               F_BORDER_RADIUS shift-reduce 205    borderRadiusAll ::= F_BORDER_RADIUS
+      F_BORDER_TOP_LEFT_RADIUS shift-reduce 206    borderRadiusElem ::= F_BORDER_TOP_LEFT_RADIUS
+     F_BORDER_TOP_RIGHT_RADIUS shift-reduce 207    borderRadiusElem ::= F_BORDER_TOP_RIGHT_RADIUS
+   F_BORDER_BOTTOM_LEFT_RADIUS shift-reduce 208    borderRadiusElem ::= F_BORDER_BOTTOM_LEFT_RADIUS
+  F_BORDER_BOTTOM_RIGHT_RADIUS shift-reduce 209    borderRadiusElem ::= F_BORDER_BOTTOM_RIGHT_RADIUS
+                  F_BOX_SHADOW shift-reduce 211    boxShadow ::= F_BOX_SHADOW
+                      F_CURSOR shift        132    
+                      F_ZINDEX shift        131    
+                     F_DISPLAY shift        130    
+                    F_POSITION shift        129    
+              F_FLEX_DIRECTION shift        127    
+                   F_FLEX_WRAP shift        126    
+                        F_FLEX shift-reduce 77     flexAll ::= F_FLEX
+                   F_FLEX_GROW shift        121    
+                 F_FLEX_SHRINK shift        120    
+                  F_FLEX_BASIS shift-reduce 75     flexBasis ::= F_FLEX_BASIS
+             F_JUSTIFY_CONTENT shift        125    
+                 F_ALIGN_ITEMS shift        124    
+               F_JUSTIFY_ITEMS shift        123    
+               F_ALIGN_CONTENT shift        122    
+                         F_GAP shift-reduce 91     gapAll ::= F_GAP
+                     F_ROW_GAP shift-reduce 92     gapElem ::= F_ROW_GAP
+                  F_COLUMN_GAP shift-reduce 93     gapElem ::= F_COLUMN_GAP
+       F_GRID_TEMPLATE_COLUMNS shift-reduce 95     gridTemplate ::= F_GRID_TEMPLATE_COLUMNS
+          F_GRID_TEMPLATE_ROWS shift-reduce 96     gridTemplate ::= F_GRID_TEMPLATE_ROWS
+                 F_GRID_COLUMN shift-reduce 106    gridLine ::= F_GRID_COLUMN
+                    F_GRID_ROW shift-reduce 107    gridLine ::= F_GRID_ROW
+                F_FORMATSTRING shift        88     
+                      F_MARGIN shift-reduce 25     marginAll ::= F_MARGIN
+                 F_MARGIN_LEFT shift-reduce 26     marginElem ::= F_MARGIN_LEFT
+                  F_MARGIN_TOP shift-reduce 27     marginElem ::= F_MARGIN_TOP
+                F_MARGIN_RIGHT shift-reduce 28     marginElem ::= F_MARGIN_RIGHT
+               F_MARGIN_BOTTOM shift-reduce 29     marginElem ::= F_MARGIN_BOTTOM
+                     F_PADDING shift-reduce 32     paddingAll ::= F_PADDING
+                F_PADDING_LEFT shift-reduce 33     paddingElem ::= F_PADDING_LEFT
+                 F_PADDING_TOP shift-reduce 34     paddingElem ::= F_PADDING_TOP
+               F_PADDING_RIGHT shift-reduce 35     paddingElem ::= F_PADDING_RIGHT
+              F_PADDING_BOTTOM shift-reduce 36     paddingElem ::= F_PADDING_BOTTOM
+                  F_RIGHTCURLY shift-reduce 3      endClass ::= cssList F_RIGHTCURLY
+                           css shift        156    
+                   widthheight shift        155    
+                     marginAll shift        154    
+                    marginElem shift        153    
+                    paddingAll shift        152    
+                   paddingElem shift        151    
+                     colorElem shift        150    
+                     insetSide shift        128    
+                     flexBasis shift        119    
+                       flexAll shift        118    
+                        gapAll shift        117    
+                       gapElem shift        116    
+                  gridTemplate shift        115    
+                      gridLine shift        113    
+                     fontBegin shift        22     
+                      fontsize shift        107    
+                        border shift        92     
+                  borderRadius shift        156      /* because borderRadius==css */
+               borderRadiusAll shift        91     
+              borderRadiusElem shift        90     
+                     boxShadow shift        89     
+
+State 2:
+    (251) fonts_opt ::= *
+          fonts_opt ::= * font fonts_opt
+          fonts_opt ::= font * fonts_opt
+          font ::= * unit
+          font ::= * unitEm
+          font ::= * fontWeight
+          font ::= * fontStyle
+          font ::= * fontVariant
+          font ::= * fontStretch
+          font ::= * F_OBLIQUE F_INTEGER F_DEG
+          fontStyle ::= * F_NORMAL
+          fontStyle ::= * F_ITALIC
+          fontWeight ::= * F_BOLD
+          fontWeight ::= * F_LIGHTER
+          fontWeight ::= * F_BOLDER
+          fontWeight ::= * F_INTEGER
+          fontWeight ::= * F_FLOAT
+          fontVariant ::= * F_SMALL_CAPS
+          fontStretch ::= * F_ULTRA_CONDENSED
+          fontStretch ::= * F_CONDENSED
+          fontStretch ::= * F_SEMI_CONDENSED
+          fontStretch ::= * F_SEMI_EXPANDED
+          fontStretch ::= * F_EXPANDED
+          fontStretch ::= * F_EXTRA_EXPANDED
+          fontStretch ::= * F_ULTRA_EXPANDED
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+          unitEm ::= * F_INTEGER F_EM
+          unitEm ::= * F_FLOAT F_EM
+
+                      F_NORMAL shift-reduce 142    fontStyle ::= F_NORMAL
+                      F_ITALIC shift-reduce 143    fontStyle ::= F_ITALIC
+                     F_OBLIQUE shift        109    
+                  F_SMALL_CAPS shift-reduce 153    fontVariant ::= F_SMALL_CAPS
+             F_ULTRA_CONDENSED shift-reduce 157    fontStretch ::= F_ULTRA_CONDENSED
+                   F_CONDENSED shift-reduce 158    fontStretch ::= F_CONDENSED
+              F_SEMI_CONDENSED shift-reduce 159    fontStretch ::= F_SEMI_CONDENSED
+               F_SEMI_EXPANDED shift-reduce 160    fontStretch ::= F_SEMI_EXPANDED
+                    F_EXPANDED shift-reduce 161    fontStretch ::= F_EXPANDED
+              F_EXTRA_EXPANDED shift-reduce 162    fontStretch ::= F_EXTRA_EXPANDED
+              F_ULTRA_EXPANDED shift-reduce 163    fontStretch ::= F_ULTRA_EXPANDED
+                        F_BOLD shift-reduce 147    fontWeight ::= F_BOLD
+                     F_LIGHTER shift-reduce 148    fontWeight ::= F_LIGHTER
+                      F_BOLDER shift-reduce 149    fontWeight ::= F_BOLDER
+                     F_INTEGER shift        63     
+                       F_FLOAT shift        62     
+                          unit shift        2        /* because unit==font */
+                          font shift        2      
+                     fonts_opt shift-reduce 252    fonts_opt ::= font fonts_opt
+                        unitEm shift        2        /* because unitEm==font */
+                    fontWeight shift-reduce 134    font ::= fontWeight
+                     fontStyle shift-reduce 135    font ::= fontStyle
+                   fontVariant shift        2        /* because fontVariant==font */
+                   fontStretch shift        2        /* because fontStretch==font */
+                     {default} reduce       251    fonts_opt ::=
+
+State 3:
+          decFont ::= decFontHead family font * fonts_opt
+    (251) fonts_opt ::= *
+          fonts_opt ::= * font fonts_opt
+          font ::= * unit
+          font ::= * unitEm
+          font ::= * fontWeight
+          font ::= * fontStyle
+          font ::= * fontVariant
+          font ::= * fontStretch
+          font ::= * F_OBLIQUE F_INTEGER F_DEG
+          fontStyle ::= * F_NORMAL
+          fontStyle ::= * F_ITALIC
+          fontWeight ::= * F_BOLD
+          fontWeight ::= * F_LIGHTER
+          fontWeight ::= * F_BOLDER
+          fontWeight ::= * F_INTEGER
+          fontWeight ::= * F_FLOAT
+          fontVariant ::= * F_SMALL_CAPS
+          fontStretch ::= * F_ULTRA_CONDENSED
+          fontStretch ::= * F_CONDENSED
+          fontStretch ::= * F_SEMI_CONDENSED
+          fontStretch ::= * F_SEMI_EXPANDED
+          fontStretch ::= * F_EXPANDED
+          fontStretch ::= * F_EXTRA_EXPANDED
+          fontStretch ::= * F_ULTRA_EXPANDED
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+          unitEm ::= * F_INTEGER F_EM
+          unitEm ::= * F_FLOAT F_EM
+
+                      F_NORMAL shift-reduce 142    fontStyle ::= F_NORMAL
+                      F_ITALIC shift-reduce 143    fontStyle ::= F_ITALIC
+                     F_OBLIQUE shift        109    
+                  F_SMALL_CAPS shift-reduce 153    fontVariant ::= F_SMALL_CAPS
+             F_ULTRA_CONDENSED shift-reduce 157    fontStretch ::= F_ULTRA_CONDENSED
+                   F_CONDENSED shift-reduce 158    fontStretch ::= F_CONDENSED
+              F_SEMI_CONDENSED shift-reduce 159    fontStretch ::= F_SEMI_CONDENSED
+               F_SEMI_EXPANDED shift-reduce 160    fontStretch ::= F_SEMI_EXPANDED
+                    F_EXPANDED shift-reduce 161    fontStretch ::= F_EXPANDED
+              F_EXTRA_EXPANDED shift-reduce 162    fontStretch ::= F_EXTRA_EXPANDED
+              F_ULTRA_EXPANDED shift-reduce 163    fontStretch ::= F_ULTRA_EXPANDED
+                        F_BOLD shift-reduce 147    fontWeight ::= F_BOLD
+                     F_LIGHTER shift-reduce 148    fontWeight ::= F_LIGHTER
+                      F_BOLDER shift-reduce 149    fontWeight ::= F_BOLDER
+                     F_INTEGER shift        63     
+                       F_FLOAT shift        62     
+                          unit shift        2        /* because unit==font */
+                          font shift        2      
+                     fonts_opt shift-reduce 250    decFont ::= decFontHead family font fonts_opt
+                        unitEm shift        2        /* because unitEm==font */
+                    fontWeight shift-reduce 134    font ::= fontWeight
+                     fontStyle shift-reduce 135    font ::= fontStyle
+                   fontVariant shift        2        /* because fontVariant==font */
+                   fontStretch shift        2        /* because fontStretch==font */
+                     {default} reduce       251    fonts_opt ::=
+
+State 4:
+    (249) decFont ::= decFontHead family *
+          decFont ::= decFontHead family * font fonts_opt
+          font ::= * unit
+          font ::= * unitEm
+          font ::= * fontWeight
+          font ::= * fontStyle
+          font ::= * fontVariant
+          font ::= * fontStretch
+          font ::= * F_OBLIQUE F_INTEGER F_DEG
+          fontStyle ::= * F_NORMAL
+          fontStyle ::= * F_ITALIC
+          fontWeight ::= * F_BOLD
+          fontWeight ::= * F_LIGHTER
+          fontWeight ::= * F_BOLDER
+          fontWeight ::= * F_INTEGER
+          fontWeight ::= * F_FLOAT
+          fontVariant ::= * F_SMALL_CAPS
+          fontStretch ::= * F_ULTRA_CONDENSED
+          fontStretch ::= * F_CONDENSED
+          fontStretch ::= * F_SEMI_CONDENSED
+          fontStretch ::= * F_SEMI_EXPANDED
+          fontStretch ::= * F_EXPANDED
+          fontStretch ::= * F_EXTRA_EXPANDED
+          fontStretch ::= * F_ULTRA_EXPANDED
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+          unitEm ::= * F_INTEGER F_EM
+          unitEm ::= * F_FLOAT F_EM
+
+                      F_NORMAL shift-reduce 142    fontStyle ::= F_NORMAL
+                      F_ITALIC shift-reduce 143    fontStyle ::= F_ITALIC
+                     F_OBLIQUE shift        109    
+                  F_SMALL_CAPS shift-reduce 153    fontVariant ::= F_SMALL_CAPS
+             F_ULTRA_CONDENSED shift-reduce 157    fontStretch ::= F_ULTRA_CONDENSED
+                   F_CONDENSED shift-reduce 158    fontStretch ::= F_CONDENSED
+              F_SEMI_CONDENSED shift-reduce 159    fontStretch ::= F_SEMI_CONDENSED
+               F_SEMI_EXPANDED shift-reduce 160    fontStretch ::= F_SEMI_EXPANDED
+                    F_EXPANDED shift-reduce 161    fontStretch ::= F_EXPANDED
+              F_EXTRA_EXPANDED shift-reduce 162    fontStretch ::= F_EXTRA_EXPANDED
+              F_ULTRA_EXPANDED shift-reduce 163    fontStretch ::= F_ULTRA_EXPANDED
+                        F_BOLD shift-reduce 147    fontWeight ::= F_BOLD
+                     F_LIGHTER shift-reduce 148    fontWeight ::= F_LIGHTER
+                      F_BOLDER shift-reduce 149    fontWeight ::= F_BOLDER
+                     F_INTEGER shift        63     
+                       F_FLOAT shift        62     
+                          unit shift        3        /* because unit==font */
+                          font shift        3      
+                        unitEm shift        3        /* because unitEm==font */
+                    fontWeight shift-reduce 134    font ::= fontWeight
+                     fontStyle shift-reduce 135    font ::= fontStyle
+                   fontVariant shift        3        /* because fontVariant==font */
+                   fontStretch shift        3        /* because fontStretch==font */
+                     {default} reduce       249    decFont ::= decFontHead family
+
+State 5:
+          trackList ::= * track
+          trackList ::= * trackList track
+          track ::= * unit
+          track ::= * F_INTEGER F_ID
+          track ::= * F_FLOAT F_ID
+          track ::= * F_AUTO
+          track ::= * trackFunction trackArgs F_RIGHTPARENT
+          track ::= trackFunction * trackArgs F_RIGHTPARENT
+          trackFunction ::= * F_ID F_LEFTPARENT
+          trackArgs ::= * trackArg
+          trackArgs ::= * trackArgs trackComma trackArg
+          trackArg ::= * trackList
+          trackArg ::= * F_INTEGER
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                          F_ID shift        114    
+                        F_AUTO shift-reduce 99     track ::= F_AUTO
+                     F_INTEGER shift        64     
+                       F_FLOAT shift        65     
+                          unit shift        12       /* because unit==trackList */
+                     trackList shift        12     
+                         track shift        12       /* because track==trackList */
+                 trackFunction shift        5      
+                     trackArgs shift        50     
+                      trackArg shift        50       /* because trackArg==trackArgs */
+
+State 6:
+          color ::= * F_COLORSTR
+          color ::= * F_COLORHASH
+          color ::= * F_RGB F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= * F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= * F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+          borderComponent ::= * unit
+          borderComponent ::= * color
+          borderComponent ::= * borderStyle
+    (263) borderComponents ::= *
+          borderComponents ::= * borderComponent borderComponents
+          borderComponents ::= borderComponent * borderComponents
+          borderStyle ::= * F_NONE
+          borderStyle ::= * F_HIDDEN
+          borderStyle ::= * F_DOTTED
+          borderStyle ::= * F_DASHED
+          borderStyle ::= * F_SOLID
+          borderStyle ::= * F_DOUBLE
+          borderStyle ::= * F_GROOVE
+          borderStyle ::= * F_RIDGE
+          borderStyle ::= * F_INSET
+          borderStyle ::= * F_OUTSET
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                    F_COLORSTR shift-reduce 112    color ::= F_COLORSTR
+                   F_COLORHASH shift-reduce 113    color ::= F_COLORHASH
+                         F_RGB shift        149    
+                        F_RGBA shift        142    
+                        F_NONE shift-reduce 193    borderStyle ::= F_NONE
+                      F_HIDDEN shift-reduce 194    borderStyle ::= F_HIDDEN
+                      F_DOTTED shift-reduce 195    borderStyle ::= F_DOTTED
+                      F_DASHED shift-reduce 196    borderStyle ::= F_DASHED
+                       F_SOLID shift-reduce 197    borderStyle ::= F_SOLID
+                      F_DOUBLE shift-reduce 198    borderStyle ::= F_DOUBLE
+                      F_GROOVE shift-reduce 199    borderStyle ::= F_GROOVE
+                       F_RIDGE shift-reduce 200    borderStyle ::= F_RIDGE
+                       F_INSET shift-reduce 201    borderStyle ::= F_INSET
+                      F_OUTSET shift-reduce 202    borderStyle ::= F_OUTSET
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift        6        /* because unit==borderComponent */
+                         color shift        6        /* because color==borderComponent */
+              borderComponents shift-reduce 264    borderComponents ::= borderComponent borderComponents
+               borderComponent shift        6      
+                   borderStyle shift        6        /* because borderStyle==borderComponent */
+                     {default} reduce       263    borderComponents ::=
+
+State 7:
+          color ::= * F_COLORSTR
+          color ::= * F_COLORHASH
+          color ::= * F_RGB F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= * F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= * F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+          css ::= border F_COLON * borderComponents
+          borderComponent ::= * unit
+          borderComponent ::= * color
+          borderComponent ::= * borderStyle
+    (263) borderComponents ::= *
+          borderComponents ::= * borderComponent borderComponents
+          borderStyle ::= * F_NONE
+          borderStyle ::= * F_HIDDEN
+          borderStyle ::= * F_DOTTED
+          borderStyle ::= * F_DASHED
+          borderStyle ::= * F_SOLID
+          borderStyle ::= * F_DOUBLE
+          borderStyle ::= * F_GROOVE
+          borderStyle ::= * F_RIDGE
+          borderStyle ::= * F_INSET
+          borderStyle ::= * F_OUTSET
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                    F_COLORSTR shift-reduce 112    color ::= F_COLORSTR
+                   F_COLORHASH shift-reduce 113    color ::= F_COLORHASH
+                         F_RGB shift        149    
+                        F_RGBA shift        142    
+                        F_NONE shift-reduce 193    borderStyle ::= F_NONE
+                      F_HIDDEN shift-reduce 194    borderStyle ::= F_HIDDEN
+                      F_DOTTED shift-reduce 195    borderStyle ::= F_DOTTED
+                      F_DASHED shift-reduce 196    borderStyle ::= F_DASHED
+                       F_SOLID shift-reduce 197    borderStyle ::= F_SOLID
+                      F_DOUBLE shift-reduce 198    borderStyle ::= F_DOUBLE
+                      F_GROOVE shift-reduce 199    borderStyle ::= F_GROOVE
+                       F_RIDGE shift-reduce 200    borderStyle ::= F_RIDGE
+                       F_INSET shift-reduce 201    borderStyle ::= F_INSET
+                      F_OUTSET shift-reduce 202    borderStyle ::= F_OUTSET
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift        6        /* because unit==borderComponent */
+                         color shift        6        /* because color==borderComponent */
+              borderComponents shift-reduce 187    css ::= border F_COLON borderComponents
+               borderComponent shift        6      
+                   borderStyle shift        6        /* because borderStyle==borderComponent */
+                     {default} reduce       263    borderComponents ::=
+
+State 8:
+          color ::= * F_COLORSTR
+          color ::= * F_COLORHASH
+          color ::= * F_RGB F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= * F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= * F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+          css ::= boxShadow F_COLON * boxShadowValue
+          boxShadowValue ::= * F_NONE
+          boxShadowValue ::= * boxShadowParts
+          boxShadowPart ::= * unit
+          boxShadowPart ::= * color
+          boxShadowPart ::= * F_INSET
+          boxShadowParts ::= * boxShadowPart
+          boxShadowParts ::= * boxShadowPart boxShadowParts
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                    F_COLORSTR shift-reduce 112    color ::= F_COLORSTR
+                   F_COLORHASH shift-reduce 113    color ::= F_COLORHASH
+                         F_RGB shift        149    
+                        F_RGBA shift        142    
+                        F_NONE shift-reduce 266    boxShadowValue ::= F_NONE
+                       F_INSET shift-reduce 212    boxShadowPart ::= F_INSET
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift        10       /* because unit==boxShadowPart */
+                         color shift        10       /* because color==boxShadowPart */
+                boxShadowValue shift-reduce 210    css ::= boxShadow F_COLON boxShadowValue
+                boxShadowParts shift-reduce 210    css ::= boxShadow F_COLON boxShadowValue  /* because boxShadowParts==boxShadowValue */
+                 boxShadowPart shift        10     
+
+State 9:
+          trackList ::= * track
+          trackList ::= * trackList track
+          track ::= * unit
+          track ::= * F_INTEGER F_ID
+          track ::= * F_FLOAT F_ID
+          track ::= * F_AUTO
+          track ::= * trackFunction trackArgs F_RIGHTPARENT
+          trackFunction ::= * F_ID F_LEFTPARENT
+          trackArgs ::= trackArgs trackComma * trackArg
+          trackArg ::= * trackList
+          trackArg ::= * F_INTEGER
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                          F_ID shift        114    
+                        F_AUTO shift-reduce 99     track ::= F_AUTO
+                     F_INTEGER shift        64     
+                       F_FLOAT shift        65     
+                          unit shift        12       /* because unit==trackList */
+                     trackList shift        12     
+                         track shift        12       /* because track==trackList */
+                 trackFunction shift        5      
+                      trackArg shift-reduce 247    trackArgs ::= trackArgs trackComma trackArg
+
+State 10:
+          color ::= * F_COLORSTR
+          color ::= * F_COLORHASH
+          color ::= * F_RGB F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= * F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= * F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+          boxShadowPart ::= * unit
+          boxShadowPart ::= * color
+          boxShadowPart ::= * F_INSET
+          boxShadowParts ::= * boxShadowPart
+    (270) boxShadowParts ::= boxShadowPart *
+          boxShadowParts ::= * boxShadowPart boxShadowParts
+          boxShadowParts ::= boxShadowPart * boxShadowParts
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                    F_COLORSTR shift-reduce 112    color ::= F_COLORSTR
+                   F_COLORHASH shift-reduce 113    color ::= F_COLORHASH
+                         F_RGB shift        149    
+                        F_RGBA shift        142    
+                       F_INSET shift-reduce 212    boxShadowPart ::= F_INSET
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift        10       /* because unit==boxShadowPart */
+                         color shift        10       /* because color==boxShadowPart */
+                boxShadowParts shift-reduce 271    boxShadowParts ::= boxShadowPart boxShadowParts
+                 boxShadowPart shift        10     
+                     {default} reduce       270    boxShadowParts ::= boxShadowPart
+
+State 11:
+          css ::= gridTemplate F_COLON * trackList
+          trackList ::= * track
+          trackList ::= * trackList track
+          track ::= * unit
+          track ::= * F_INTEGER F_ID
+          track ::= * F_FLOAT F_ID
+          track ::= * F_AUTO
+          track ::= * trackFunction trackArgs F_RIGHTPARENT
+          trackFunction ::= * F_ID F_LEFTPARENT
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                          F_ID shift        114    
+                        F_AUTO shift-reduce 99     track ::= F_AUTO
+                     F_INTEGER shift        66     
+                       F_FLOAT shift        65     
+                          unit shift        13       /* because unit==trackList */
+                     trackList shift        13     
+                         track shift        13       /* because track==trackList */
+                 trackFunction shift        5      
+
+State 12:
+          trackList ::= trackList * track
+          track ::= * unit
+          track ::= * F_INTEGER F_ID
+          track ::= * F_FLOAT F_ID
+          track ::= * F_AUTO
+          track ::= * trackFunction trackArgs F_RIGHTPARENT
+          trackFunction ::= * F_ID F_LEFTPARENT
+    (248) trackArg ::= trackList *
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                          F_ID shift        114    
+                        F_AUTO shift-reduce 99     track ::= F_AUTO
+                     F_INTEGER shift        66     
+                       F_FLOAT shift        65     
+                          unit shift-reduce 244    trackList ::= trackList track  /* because unit==track */
+                         track shift-reduce 244    trackList ::= trackList track
+                 trackFunction shift        5      
+                     {default} reduce       248    trackArg ::= trackList
+
+State 13:
+     (94) css ::= gridTemplate F_COLON trackList *
+          trackList ::= trackList * track
+          track ::= * unit
+          track ::= * F_INTEGER F_ID
+          track ::= * F_FLOAT F_ID
+          track ::= * F_AUTO
+          track ::= * trackFunction trackArgs F_RIGHTPARENT
+          trackFunction ::= * F_ID F_LEFTPARENT
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                          F_ID shift        114    
+                        F_AUTO shift-reduce 99     track ::= F_AUTO
+                     F_INTEGER shift        66     
+                       F_FLOAT shift        65     
+                          unit shift-reduce 244    trackList ::= trackList track  /* because unit==track */
+                         track shift-reduce 244    trackList ::= trackList track
+                 trackFunction shift        5      
+                     {default} reduce       94     css ::= gridTemplate F_COLON trackList
+
+State 14:
+          number ::= * F_INTEGER
+          number ::= * F_FLOAT
+          css ::= flexAll F_COLON * flexValue
+          flexValue ::= * F_NONE
+          flexValue ::= * F_AUTO
+          flexValue ::= * unit
+          flexValue ::= * number
+          flexValue ::= * number number
+          flexValue ::= * number unit
+          flexValue ::= * number F_AUTO
+          flexValue ::= * number number unit
+          flexValue ::= * number number F_AUTO
+          flexValue ::= * number number number
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                        F_NONE shift-reduce 78     flexValue ::= F_NONE
+                        F_AUTO shift-reduce 79     flexValue ::= F_AUTO
+                     F_INTEGER shift        68     
+                       F_FLOAT shift        67     
+                        number shift        21     
+                          unit shift-reduce 80     flexValue ::= unit
+                     flexValue shift-reduce 76     css ::= flexAll F_COLON flexValue
+
+State 15:
+          main ::= classes * F_END
+          class ::= * beginClass endClass
+          classes ::= classes * class
+          beginClass ::= * className F_LEFTCURLY
+          beginClass ::= * className pseudoClasses F_LEFTCURLY
+          className ::= * F_ID
+          className ::= * F_DOT F_ID
+          className ::= * F_HASH F_ID
+
+                          F_ID shift-reduce 4      className ::= F_ID
+                         F_DOT shift        84     
+                         F_END shift        157    
+                        F_HASH shift        83     
+                         class shift-reduce 240    classes ::= classes class
+                    beginClass shift        23     
+                     className shift        42     
+
+State 16:
+          borderRadius ::= borderRadiusAll F_COLON * unitValues
+          unitValue ::= * unit
+    (273) unitValues ::= *
+          unitValues ::= * unitValue unitValues
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift        18       /* because unit==unitValue */
+                    unitValues shift-reduce 203    borderRadius ::= borderRadiusAll F_COLON unitValues
+                     unitValue shift        18     
+                     {default} reduce       273    unitValues ::=
+
+State 17:
+          css ::= paddingAll F_COLON * unitValues
+          unitValue ::= * unit
+    (273) unitValues ::= *
+          unitValues ::= * unitValue unitValues
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift        18       /* because unit==unitValue */
+                    unitValues shift-reduce 30     css ::= paddingAll F_COLON unitValues
+                     unitValue shift        18     
+                     {default} reduce       273    unitValues ::=
+
+State 18:
+          unitValue ::= * unit
+    (273) unitValues ::= *
+          unitValues ::= * unitValue unitValues
+          unitValues ::= unitValue * unitValues
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift        18       /* because unit==unitValue */
+                    unitValues shift-reduce 274    unitValues ::= unitValue unitValues
+                     unitValue shift        18     
+                     {default} reduce       273    unitValues ::=
+
+State 19:
+          css ::= marginAll F_COLON * unitValues
+          unitValue ::= * unit
+    (273) unitValues ::= *
+          unitValues ::= * unitValue unitValues
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift        18       /* because unit==unitValue */
+                    unitValues shift-reduce 23     css ::= marginAll F_COLON unitValues
+                     unitValue shift        18     
+                     {default} reduce       273    unitValues ::=
+
+State 20:
+          number ::= * F_INTEGER
+          number ::= * F_FLOAT
+     (82) flexValue ::= number number *
+          flexValue ::= number number * unit
+          flexValue ::= number number * F_AUTO
+          flexValue ::= number number * number
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                        F_AUTO shift-reduce 86     flexValue ::= number number F_AUTO
+                     F_INTEGER shift        68     
+                       F_FLOAT shift        67     
+                        number shift-reduce 87     flexValue ::= number number number
+                          unit shift-reduce 85     flexValue ::= number number unit
+                     {default} reduce       82     flexValue ::= number number
+
+State 21:
+          number ::= * F_INTEGER
+          number ::= * F_FLOAT
+     (81) flexValue ::= number *
+          flexValue ::= number * number
+          flexValue ::= number * unit
+          flexValue ::= number * F_AUTO
+          flexValue ::= number * number unit
+          flexValue ::= number * number F_AUTO
+          flexValue ::= number * number number
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                        F_AUTO shift-reduce 84     flexValue ::= number F_AUTO
+                     F_INTEGER shift        68     
+                       F_FLOAT shift        67     
+                        number shift        20     
+                          unit shift-reduce 83     flexValue ::= number unit
+                     {default} reduce       81     flexValue ::= number
+
+State 22:
+          css ::= fontBegin * decFont
+          decFontHead ::= * F_COLON fontName
+          decFont ::= * decFontHead family
+          decFont ::= * decFontHead family font fonts_opt
+
+                       F_COLON shift        47     
+                       decFont shift-reduce 119    css ::= fontBegin decFont
+                   decFontHead shift        58     
+
+State 23:
+          class ::= beginClass * endClass
+          endClass ::= * cssList F_RIGHTCURLY
+    (241) cssList ::= *
+          cssList ::= * cssList css F_SEMICOLON
+
+                      endClass shift-reduce 238    class ::= beginClass endClass
+                       cssList shift        1      
+                     {default} reduce       241    cssList ::=
+
+State 24:
+          css ::= F_FONT_STRETCH F_COLON * fontStretch
+          css ::= F_FONT_STRETCH F_COLON * F_NORMAL
+          css ::= F_FONT_STRETCH F_COLON * F_INTEGER F_PERCENT
+          css ::= F_FONT_STRETCH F_COLON * F_FLOAT F_PERCENT
+          fontStretch ::= * F_ULTRA_CONDENSED
+          fontStretch ::= * F_CONDENSED
+          fontStretch ::= * F_SEMI_CONDENSED
+          fontStretch ::= * F_SEMI_EXPANDED
+          fontStretch ::= * F_EXPANDED
+          fontStretch ::= * F_EXTRA_EXPANDED
+          fontStretch ::= * F_ULTRA_EXPANDED
+
+                      F_NORMAL shift-reduce 154    css ::= F_FONT_STRETCH F_COLON F_NORMAL
+             F_ULTRA_CONDENSED shift-reduce 157    fontStretch ::= F_ULTRA_CONDENSED
+                   F_CONDENSED shift-reduce 158    fontStretch ::= F_CONDENSED
+              F_SEMI_CONDENSED shift-reduce 159    fontStretch ::= F_SEMI_CONDENSED
+               F_SEMI_EXPANDED shift-reduce 160    fontStretch ::= F_SEMI_EXPANDED
+                    F_EXPANDED shift-reduce 161    fontStretch ::= F_EXPANDED
+              F_EXTRA_EXPANDED shift-reduce 162    fontStretch ::= F_EXTRA_EXPANDED
+              F_ULTRA_EXPANDED shift-reduce 163    fontStretch ::= F_ULTRA_EXPANDED
+                     F_INTEGER shift        100    
+                       F_FLOAT shift        99     
+                   fontStretch shift-reduce 259    css ::= F_FONT_STRETCH F_COLON fontStretch
+
+State 25:
+          fontFamily ::= * F_SERIF
+          fontFamily ::= * F_SANS_SERIF
+          fontFamily ::= * F_MONOSPACE
+          fontFamily ::= * F_CURSIVE
+          fontFamily ::= * F_FANTASY
+          fontFamily ::= * F_SYSTEM_UI
+          fontFamily ::= * F_EMOJI
+          fontFamily ::= * F_MATH
+          fontFamily ::= * F_FANGSONG
+          family ::= F_COMMA * fontFamily
+
+                       F_SERIF shift-reduce 124    fontFamily ::= F_SERIF
+                  F_SANS_SERIF shift-reduce 125    fontFamily ::= F_SANS_SERIF
+                   F_MONOSPACE shift-reduce 126    fontFamily ::= F_MONOSPACE
+                     F_CURSIVE shift-reduce 127    fontFamily ::= F_CURSIVE
+                     F_FANTASY shift-reduce 128    fontFamily ::= F_FANTASY
+                   F_SYSTEM_UI shift-reduce 129    fontFamily ::= F_SYSTEM_UI
+                       F_EMOJI shift-reduce 130    fontFamily ::= F_EMOJI
+                        F_MATH shift-reduce 131    fontFamily ::= F_MATH
+                    F_FANGSONG shift-reduce 132    fontFamily ::= F_FANGSONG
+                    fontFamily shift-reduce 133    family ::= F_COMMA fontFamily
+
+State 26:
+          layoutWord ::= * F_ID
+          layoutWord ::= * F_CENTER
+          layoutWord ::= * F_WRAP
+          layoutWord ::= * F_NO_WRAP
+          layoutWord ::= * F_NORMAL
+          layoutWord ::= * F_AUTO
+          layoutWord ::= * F_NONE
+          layoutWord ::= * F_FLEX
+          css ::= F_ALIGN_CONTENT F_COLON * layoutWord
+
+                          F_ID shift-reduce 49     layoutWord ::= F_ID
+                      F_CENTER shift-reduce 50     layoutWord ::= F_CENTER
+                        F_WRAP shift-reduce 51     layoutWord ::= F_WRAP
+                     F_NO_WRAP shift-reduce 52     layoutWord ::= F_NO_WRAP
+                      F_NORMAL shift-reduce 53     layoutWord ::= F_NORMAL
+                        F_FLEX shift-reduce 56     layoutWord ::= F_FLEX
+                        F_NONE shift-reduce 55     layoutWord ::= F_NONE
+                        F_AUTO shift-reduce 54     layoutWord ::= F_AUTO
+                    layoutWord shift-reduce 70     css ::= F_ALIGN_CONTENT F_COLON layoutWord
+
+State 27:
+          layoutWord ::= * F_ID
+          layoutWord ::= * F_CENTER
+          layoutWord ::= * F_WRAP
+          layoutWord ::= * F_NO_WRAP
+          layoutWord ::= * F_NORMAL
+          layoutWord ::= * F_AUTO
+          layoutWord ::= * F_NONE
+          layoutWord ::= * F_FLEX
+          css ::= F_JUSTIFY_ITEMS F_COLON * layoutWord
+
+                          F_ID shift-reduce 49     layoutWord ::= F_ID
+                      F_CENTER shift-reduce 50     layoutWord ::= F_CENTER
+                        F_WRAP shift-reduce 51     layoutWord ::= F_WRAP
+                     F_NO_WRAP shift-reduce 52     layoutWord ::= F_NO_WRAP
+                      F_NORMAL shift-reduce 53     layoutWord ::= F_NORMAL
+                        F_FLEX shift-reduce 56     layoutWord ::= F_FLEX
+                        F_NONE shift-reduce 55     layoutWord ::= F_NONE
+                        F_AUTO shift-reduce 54     layoutWord ::= F_AUTO
+                    layoutWord shift-reduce 69     css ::= F_JUSTIFY_ITEMS F_COLON layoutWord
+
+State 28:
+          layoutWord ::= * F_ID
+          layoutWord ::= * F_CENTER
+          layoutWord ::= * F_WRAP
+          layoutWord ::= * F_NO_WRAP
+          layoutWord ::= * F_NORMAL
+          layoutWord ::= * F_AUTO
+          layoutWord ::= * F_NONE
+          layoutWord ::= * F_FLEX
+          css ::= F_ALIGN_ITEMS F_COLON * layoutWord
+
+                          F_ID shift-reduce 49     layoutWord ::= F_ID
+                      F_CENTER shift-reduce 50     layoutWord ::= F_CENTER
+                        F_WRAP shift-reduce 51     layoutWord ::= F_WRAP
+                     F_NO_WRAP shift-reduce 52     layoutWord ::= F_NO_WRAP
+                      F_NORMAL shift-reduce 53     layoutWord ::= F_NORMAL
+                        F_FLEX shift-reduce 56     layoutWord ::= F_FLEX
+                        F_NONE shift-reduce 55     layoutWord ::= F_NONE
+                        F_AUTO shift-reduce 54     layoutWord ::= F_AUTO
+                    layoutWord shift-reduce 68     css ::= F_ALIGN_ITEMS F_COLON layoutWord
+
+State 29:
+          layoutWord ::= * F_ID
+          layoutWord ::= * F_CENTER
+          layoutWord ::= * F_WRAP
+          layoutWord ::= * F_NO_WRAP
+          layoutWord ::= * F_NORMAL
+          layoutWord ::= * F_AUTO
+          layoutWord ::= * F_NONE
+          layoutWord ::= * F_FLEX
+          css ::= F_JUSTIFY_CONTENT F_COLON * layoutWord
+
+                          F_ID shift-reduce 49     layoutWord ::= F_ID
+                      F_CENTER shift-reduce 50     layoutWord ::= F_CENTER
+                        F_WRAP shift-reduce 51     layoutWord ::= F_WRAP
+                     F_NO_WRAP shift-reduce 52     layoutWord ::= F_NO_WRAP
+                      F_NORMAL shift-reduce 53     layoutWord ::= F_NORMAL
+                        F_FLEX shift-reduce 56     layoutWord ::= F_FLEX
+                        F_NONE shift-reduce 55     layoutWord ::= F_NONE
+                        F_AUTO shift-reduce 54     layoutWord ::= F_AUTO
+                    layoutWord shift-reduce 67     css ::= F_JUSTIFY_CONTENT F_COLON layoutWord
+
+State 30:
+          layoutWord ::= * F_ID
+          layoutWord ::= * F_CENTER
+          layoutWord ::= * F_WRAP
+          layoutWord ::= * F_NO_WRAP
+          layoutWord ::= * F_NORMAL
+          layoutWord ::= * F_AUTO
+          layoutWord ::= * F_NONE
+          layoutWord ::= * F_FLEX
+          css ::= F_FLEX_WRAP F_COLON * layoutWord
+
+                          F_ID shift-reduce 49     layoutWord ::= F_ID
+                      F_CENTER shift-reduce 50     layoutWord ::= F_CENTER
+                        F_WRAP shift-reduce 51     layoutWord ::= F_WRAP
+                     F_NO_WRAP shift-reduce 52     layoutWord ::= F_NO_WRAP
+                      F_NORMAL shift-reduce 53     layoutWord ::= F_NORMAL
+                        F_FLEX shift-reduce 56     layoutWord ::= F_FLEX
+                        F_NONE shift-reduce 55     layoutWord ::= F_NONE
+                        F_AUTO shift-reduce 54     layoutWord ::= F_AUTO
+                    layoutWord shift-reduce 66     css ::= F_FLEX_WRAP F_COLON layoutWord
+
+State 31:
+          layoutWord ::= * F_ID
+          layoutWord ::= * F_CENTER
+          layoutWord ::= * F_WRAP
+          layoutWord ::= * F_NO_WRAP
+          layoutWord ::= * F_NORMAL
+          layoutWord ::= * F_AUTO
+          layoutWord ::= * F_NONE
+          layoutWord ::= * F_FLEX
+          css ::= F_FLEX_DIRECTION F_COLON * layoutWord
+
+                          F_ID shift-reduce 49     layoutWord ::= F_ID
+                      F_CENTER shift-reduce 50     layoutWord ::= F_CENTER
+                        F_WRAP shift-reduce 51     layoutWord ::= F_WRAP
+                     F_NO_WRAP shift-reduce 52     layoutWord ::= F_NO_WRAP
+                      F_NORMAL shift-reduce 53     layoutWord ::= F_NORMAL
+                        F_FLEX shift-reduce 56     layoutWord ::= F_FLEX
+                        F_NONE shift-reduce 55     layoutWord ::= F_NONE
+                        F_AUTO shift-reduce 54     layoutWord ::= F_AUTO
+                    layoutWord shift-reduce 65     css ::= F_FLEX_DIRECTION F_COLON layoutWord
+
+State 32:
+          layoutWord ::= * F_ID
+          layoutWord ::= * F_CENTER
+          layoutWord ::= * F_WRAP
+          layoutWord ::= * F_NO_WRAP
+          layoutWord ::= * F_NORMAL
+          layoutWord ::= * F_AUTO
+          layoutWord ::= * F_NONE
+          layoutWord ::= * F_FLEX
+          css ::= F_POSITION F_COLON * layoutWord
+
+                          F_ID shift-reduce 49     layoutWord ::= F_ID
+                      F_CENTER shift-reduce 50     layoutWord ::= F_CENTER
+                        F_WRAP shift-reduce 51     layoutWord ::= F_WRAP
+                     F_NO_WRAP shift-reduce 52     layoutWord ::= F_NO_WRAP
+                      F_NORMAL shift-reduce 53     layoutWord ::= F_NORMAL
+                        F_FLEX shift-reduce 56     layoutWord ::= F_FLEX
+                        F_NONE shift-reduce 55     layoutWord ::= F_NONE
+                        F_AUTO shift-reduce 54     layoutWord ::= F_AUTO
+                    layoutWord shift-reduce 58     css ::= F_POSITION F_COLON layoutWord
+
+State 33:
+          layoutWord ::= * F_ID
+          layoutWord ::= * F_CENTER
+          layoutWord ::= * F_WRAP
+          layoutWord ::= * F_NO_WRAP
+          layoutWord ::= * F_NORMAL
+          layoutWord ::= * F_AUTO
+          layoutWord ::= * F_NONE
+          layoutWord ::= * F_FLEX
+          css ::= F_DISPLAY F_COLON * layoutWord
+
+                          F_ID shift-reduce 49     layoutWord ::= F_ID
+                      F_CENTER shift-reduce 50     layoutWord ::= F_CENTER
+                        F_WRAP shift-reduce 51     layoutWord ::= F_WRAP
+                     F_NO_WRAP shift-reduce 52     layoutWord ::= F_NO_WRAP
+                      F_NORMAL shift-reduce 53     layoutWord ::= F_NORMAL
+                        F_FLEX shift-reduce 56     layoutWord ::= F_FLEX
+                        F_NONE shift-reduce 55     layoutWord ::= F_NONE
+                        F_AUTO shift-reduce 54     layoutWord ::= F_AUTO
+                    layoutWord shift-reduce 57     css ::= F_DISPLAY F_COLON layoutWord
+
+State 34:
+          css ::= F_WEIGHT F_COLON * fontWeight
+          css ::= F_WEIGHT F_COLON * F_NORMAL
+          css ::= F_WEIGHT F_COLON * F_NONE
+          fontWeight ::= * F_BOLD
+          fontWeight ::= * F_LIGHTER
+          fontWeight ::= * F_BOLDER
+          fontWeight ::= * F_INTEGER
+          fontWeight ::= * F_FLOAT
+
+                      F_NORMAL shift-reduce 145    css ::= F_WEIGHT F_COLON F_NORMAL
+                        F_BOLD shift-reduce 147    fontWeight ::= F_BOLD
+                     F_LIGHTER shift-reduce 148    fontWeight ::= F_LIGHTER
+                      F_BOLDER shift-reduce 149    fontWeight ::= F_BOLDER
+                        F_NONE shift-reduce 146    css ::= F_WEIGHT F_COLON F_NONE
+                     F_INTEGER shift-reduce 150    fontWeight ::= F_INTEGER
+                       F_FLOAT shift-reduce 151    fontWeight ::= F_FLOAT
+                    fontWeight shift-reduce 144    css ::= F_WEIGHT F_COLON fontWeight
+
+State 35:
+          css ::= F_FONT_STYLE F_COLON * fontStyle
+          css ::= F_FONT_STYLE F_COLON * F_NONE
+          css ::= F_FONT_STYLE F_COLON * F_OBLIQUE F_INTEGER F_DEG
+          fontStyle ::= * F_NORMAL
+          fontStyle ::= * F_ITALIC
+
+                      F_NORMAL shift-reduce 142    fontStyle ::= F_NORMAL
+                      F_ITALIC shift-reduce 143    fontStyle ::= F_ITALIC
+                     F_OBLIQUE shift        105    
+                        F_NONE shift-reduce 140    css ::= F_FONT_STYLE F_COLON F_NONE
+                     fontStyle shift-reduce 139    css ::= F_FONT_STYLE F_COLON fontStyle
+
+State 36:
+          css ::= colorElem F_COLON * color
+          color ::= * F_COLORSTR
+          color ::= * F_COLORHASH
+          color ::= * F_RGB F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= * F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= * F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+
+                    F_COLORSTR shift-reduce 112    color ::= F_COLORSTR
+                   F_COLORHASH shift-reduce 113    color ::= F_COLORHASH
+                         F_RGB shift        149    
+                        F_RGBA shift        142    
+                         color shift-reduce 37     css ::= colorElem F_COLON color
+
+State 37:
+          css ::= widthheight F_COLON * unit
+          css ::= widthheight F_COLON * F_AUTO
+          css ::= widthheight F_COLON * F_NONE
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                        F_NONE shift-reduce 16     css ::= widthheight F_COLON F_NONE
+                        F_AUTO shift-reduce 15     css ::= widthheight F_COLON F_AUTO
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift-reduce 14     css ::= widthheight F_COLON unit
+
+State 38:
+          css ::= gridLine F_COLON gridPlacement gridSlash * gridPlacement
+          gridPlacement ::= * F_INTEGER
+          gridPlacement ::= * F_AUTO
+          gridPlacement ::= * F_ID F_INTEGER
+
+                          F_ID shift        112    
+                        F_AUTO shift-reduce 110    gridPlacement ::= F_AUTO
+                     F_INTEGER shift-reduce 109    gridPlacement ::= F_INTEGER
+                 gridPlacement shift-reduce 105    css ::= gridLine F_COLON gridPlacement gridSlash gridPlacement
+
+State 39:
+          css ::= gridLine F_COLON * gridPlacement
+          css ::= gridLine F_COLON * gridPlacement gridSlash gridPlacement
+          gridPlacement ::= * F_INTEGER
+          gridPlacement ::= * F_AUTO
+          gridPlacement ::= * F_ID F_INTEGER
+
+                          F_ID shift        112    
+                        F_AUTO shift-reduce 110    gridPlacement ::= F_AUTO
+                     F_INTEGER shift-reduce 109    gridPlacement ::= F_INTEGER
+                 gridPlacement shift        60     
+
+State 40:
+          css ::= flexBasis F_COLON * unit
+          css ::= flexBasis F_COLON * F_AUTO
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                        F_AUTO shift-reduce 74     css ::= flexBasis F_COLON F_AUTO
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift-reduce 73     css ::= flexBasis F_COLON unit
+
+State 41:
+          css ::= insetSide F_COLON * unit
+          css ::= insetSide F_COLON * F_AUTO
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                        F_AUTO shift-reduce 60     css ::= insetSide F_COLON F_AUTO
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift-reduce 59     css ::= insetSide F_COLON unit
+
+State 42:
+          beginClass ::= className * F_LEFTCURLY
+          beginClass ::= className * pseudoClasses F_LEFTCURLY
+          pseudoClasses ::= * F_COLON F_HOVER
+          pseudoClasses ::= * F_COLON F_FOCUS
+          pseudoClasses ::= * F_COLON F_ACTIVE
+          pseudoClasses ::= * F_COLON F_DISABLED
+          pseudoClasses ::= * F_COLON F_ENABLED
+
+                       F_COLON shift        71     
+                   F_LEFTCURLY shift-reduce 1      beginClass ::= className F_LEFTCURLY
+                 pseudoClasses shift        85     
+
+State 43:
+          borderRadius ::= borderRadiusElem F_COLON * unit
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift-reduce 204    borderRadius ::= borderRadiusElem F_COLON unit
+
+State 44:
+          number ::= * F_INTEGER
+          number ::= * F_FLOAT
+          css ::= F_LINE_HEIGHT F_COLON * number
+
+                     F_INTEGER shift-reduce 12     number ::= F_INTEGER
+                       F_FLOAT shift-reduce 13     number ::= F_FLOAT
+                        number shift-reduce 164    css ::= F_LINE_HEIGHT F_COLON number
+
+State 45:
+          css ::= F_FONT_VARIANT F_COLON * fontVariant
+          css ::= F_FONT_VARIANT F_COLON * F_NORMAL
+          fontVariant ::= * F_SMALL_CAPS
+
+                      F_NORMAL shift-reduce 152    css ::= F_FONT_VARIANT F_COLON F_NORMAL
+                  F_SMALL_CAPS shift-reduce 153    fontVariant ::= F_SMALL_CAPS
+                   fontVariant shift-reduce 258    css ::= F_FONT_VARIANT F_COLON fontVariant
+
+State 46:
+          css ::= fontsize F_COLON * unit
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift-reduce 137    css ::= fontsize F_COLON unit
+
+State 47:
+          decFontHead ::= F_COLON * fontName
+          fontName ::= * F_LABELDQ
+          fontName ::= * F_LABELSQ
+
+                     F_LABELDQ shift-reduce 122    fontName ::= F_LABELDQ
+                     F_LABELSQ shift-reduce 123    fontName ::= F_LABELSQ
+                      fontName shift-reduce 121    decFontHead ::= F_COLON fontName
+
+State 48:
+          css ::= F_FONT_FAMILY F_COLON * fontName family
+          fontName ::= * F_LABELDQ
+          fontName ::= * F_LABELSQ
+
+                     F_LABELDQ shift-reduce 122    fontName ::= F_LABELDQ
+                     F_LABELSQ shift-reduce 123    fontName ::= F_LABELSQ
+                      fontName shift        59     
+
+State 49:
+          css ::= F_FONT_NAME F_COLON * fontName
+          fontName ::= * F_LABELDQ
+          fontName ::= * F_LABELSQ
+
+                     F_LABELDQ shift-reduce 122    fontName ::= F_LABELDQ
+                     F_LABELSQ shift-reduce 123    fontName ::= F_LABELSQ
+                      fontName shift-reduce 117    css ::= F_FONT_NAME F_COLON fontName
+
+State 50:
+          track ::= trackFunction trackArgs * F_RIGHTPARENT
+          trackArgs ::= trackArgs * trackComma trackArg
+          trackComma ::= * F_COMMA
+
+                       F_COMMA shift-reduce 102    trackComma ::= F_COMMA
+                 F_RIGHTPARENT shift-reduce 100    track ::= trackFunction trackArgs F_RIGHTPARENT
+                    trackComma shift        9      
+
+State 51:
+          css ::= gapElem F_COLON * unit
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift-reduce 90     css ::= gapElem F_COLON unit
+
+State 52:
+     (88) css ::= gapAll F_COLON unit *
+          css ::= gapAll F_COLON unit * unit
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift-reduce 89     css ::= gapAll F_COLON unit unit
+                     {default} reduce       88     css ::= gapAll F_COLON unit
+
+State 53:
+          css ::= gapAll F_COLON * unit
+          css ::= gapAll F_COLON * unit unit
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift        52     
+
+State 54:
+          number ::= * F_INTEGER
+          number ::= * F_FLOAT
+          css ::= F_FLEX_SHRINK F_COLON * number
+
+                     F_INTEGER shift-reduce 12     number ::= F_INTEGER
+                       F_FLOAT shift-reduce 13     number ::= F_FLOAT
+                        number shift-reduce 72     css ::= F_FLEX_SHRINK F_COLON number
+
+State 55:
+          number ::= * F_INTEGER
+          number ::= * F_FLOAT
+          css ::= F_FLEX_GROW F_COLON * number
+
+                     F_INTEGER shift-reduce 12     number ::= F_INTEGER
+                       F_FLOAT shift-reduce 13     number ::= F_FLOAT
+                        number shift-reduce 71     css ::= F_FLEX_GROW F_COLON number
+
+State 56:
+          css ::= paddingElem F_COLON * unit
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift-reduce 31     css ::= paddingElem F_COLON unit
+
+State 57:
+          css ::= marginElem F_COLON * unit
+          unit ::= * F_INTEGER F_PX
+          unit ::= * F_INTEGER F_IN
+          unit ::= * F_INTEGER F_PT
+          unit ::= * F_INTEGER F_PC
+          unit ::= * F_INTEGER F_CM
+          unit ::= * F_INTEGER F_MM
+          unit ::= * F_INTEGER F_PERCENT
+          unit ::= * F_FLOAT F_PX
+          unit ::= * F_FLOAT F_IN
+          unit ::= * F_FLOAT F_PT
+          unit ::= * F_FLOAT F_PC
+          unit ::= * F_FLOAT F_CM
+          unit ::= * F_FLOAT F_MM
+          unit ::= * F_FLOAT F_PERCENT
+
+                     F_INTEGER shift        70     
+                       F_FLOAT shift        69     
+                          unit shift-reduce 24     css ::= marginElem F_COLON unit
+
+State 58:
+          decFont ::= decFontHead * family
+          decFont ::= decFontHead * family font fonts_opt
+    (253) family ::= *
+          family ::= * F_COMMA fontFamily
+
+                       F_COMMA shift        25     
+                        family shift        4      
+                     {default} reduce       253    family ::=
+
+State 59:
+          css ::= F_FONT_FAMILY F_COLON fontName * family
+    (253) family ::= *
+          family ::= * F_COMMA fontFamily
+
+                       F_COMMA shift        25     
+                        family shift-reduce 118    css ::= F_FONT_FAMILY F_COLON fontName family
+                     {default} reduce       253    family ::=
+
+State 60:
+    (104) css ::= gridLine F_COLON gridPlacement *
+          css ::= gridLine F_COLON gridPlacement * gridSlash gridPlacement
+          gridSlash ::= * F_DIVIDE
+
+                      F_DIVIDE shift-reduce 108    gridSlash ::= F_DIVIDE
+                     gridSlash shift        38     
+                     {default} reduce       104    css ::= gridLine F_COLON gridPlacement
+
+State 61:
+          css ::= F_VERTICAL_ALIGN F_COLON * F_NONE
+          css ::= F_VERTICAL_ALIGN F_COLON * F_BASELINE
+          css ::= F_VERTICAL_ALIGN F_COLON * F_SUB
+          css ::= F_VERTICAL_ALIGN F_COLON * F_SUPER
+          css ::= F_VERTICAL_ALIGN F_COLON * F_TEXT_TOP
+          css ::= F_VERTICAL_ALIGN F_COLON * F_TEXT_BOTTOM
+          css ::= F_VERTICAL_ALIGN F_COLON * F_MIDDLE
+          css ::= F_VERTICAL_ALIGN F_COLON * F_TOP
+          css ::= F_VERTICAL_ALIGN F_COLON * F_BOTTOM
+
+                    F_BASELINE shift-reduce 171    css ::= F_VERTICAL_ALIGN F_COLON F_BASELINE
+                         F_SUB shift-reduce 172    css ::= F_VERTICAL_ALIGN F_COLON F_SUB
+                       F_SUPER shift-reduce 173    css ::= F_VERTICAL_ALIGN F_COLON F_SUPER
+                    F_TEXT_TOP shift-reduce 174    css ::= F_VERTICAL_ALIGN F_COLON F_TEXT_TOP
+                 F_TEXT_BOTTOM shift-reduce 175    css ::= F_VERTICAL_ALIGN F_COLON F_TEXT_BOTTOM
+                         F_TOP shift-reduce 177    css ::= F_VERTICAL_ALIGN F_COLON F_TOP
+                      F_BOTTOM shift-reduce 178    css ::= F_VERTICAL_ALIGN F_COLON F_BOTTOM
+                      F_MIDDLE shift-reduce 176    css ::= F_VERTICAL_ALIGN F_COLON F_MIDDLE
+                        F_NONE shift-reduce 170    css ::= F_VERTICAL_ALIGN F_COLON F_NONE
+
+State 62:
+    (151) fontWeight ::= F_FLOAT *
+          unit ::= F_FLOAT * F_PX
+          unit ::= F_FLOAT * F_IN
+          unit ::= F_FLOAT * F_PT
+          unit ::= F_FLOAT * F_PC
+          unit ::= F_FLOAT * F_CM
+          unit ::= F_FLOAT * F_MM
+          unit ::= F_FLOAT * F_PERCENT
+          unitEm ::= F_FLOAT * F_EM
+
+                     F_PERCENT shift-reduce 234    unit ::= F_FLOAT F_PERCENT
+                          F_PX shift-reduce 228    unit ::= F_FLOAT F_PX
+                          F_IN shift-reduce 229    unit ::= F_FLOAT F_IN
+                          F_PT shift-reduce 230    unit ::= F_FLOAT F_PT
+                          F_PC shift-reduce 231    unit ::= F_FLOAT F_PC
+                          F_CM shift-reduce 232    unit ::= F_FLOAT F_CM
+                          F_MM shift-reduce 233    unit ::= F_FLOAT F_MM
+                          F_EM shift-reduce 236    unitEm ::= F_FLOAT F_EM
+                     {default} reduce       151    fontWeight ::= F_FLOAT
+
+State 63:
+    (150) fontWeight ::= F_INTEGER *
+          unit ::= F_INTEGER * F_PX
+          unit ::= F_INTEGER * F_IN
+          unit ::= F_INTEGER * F_PT
+          unit ::= F_INTEGER * F_PC
+          unit ::= F_INTEGER * F_CM
+          unit ::= F_INTEGER * F_MM
+          unit ::= F_INTEGER * F_PERCENT
+          unitEm ::= F_INTEGER * F_EM
+
+                     F_PERCENT shift-reduce 227    unit ::= F_INTEGER F_PERCENT
+                          F_PX shift-reduce 221    unit ::= F_INTEGER F_PX
+                          F_IN shift-reduce 222    unit ::= F_INTEGER F_IN
+                          F_PT shift-reduce 223    unit ::= F_INTEGER F_PT
+                          F_PC shift-reduce 224    unit ::= F_INTEGER F_PC
+                          F_CM shift-reduce 225    unit ::= F_INTEGER F_CM
+                          F_MM shift-reduce 226    unit ::= F_INTEGER F_MM
+                          F_EM shift-reduce 235    unitEm ::= F_INTEGER F_EM
+                     {default} reduce       150    fontWeight ::= F_INTEGER
+
+State 64:
+          track ::= F_INTEGER * F_ID
+    (103) trackArg ::= F_INTEGER *
+          unit ::= F_INTEGER * F_PX
+          unit ::= F_INTEGER * F_IN
+          unit ::= F_INTEGER * F_PT
+          unit ::= F_INTEGER * F_PC
+          unit ::= F_INTEGER * F_CM
+          unit ::= F_INTEGER * F_MM
+          unit ::= F_INTEGER * F_PERCENT
+
+                          F_ID shift-reduce 97     track ::= F_INTEGER F_ID
+                     F_PERCENT shift-reduce 227    unit ::= F_INTEGER F_PERCENT
+                          F_PX shift-reduce 221    unit ::= F_INTEGER F_PX
+                          F_IN shift-reduce 222    unit ::= F_INTEGER F_IN
+                          F_PT shift-reduce 223    unit ::= F_INTEGER F_PT
+                          F_PC shift-reduce 224    unit ::= F_INTEGER F_PC
+                          F_CM shift-reduce 225    unit ::= F_INTEGER F_CM
+                          F_MM shift-reduce 226    unit ::= F_INTEGER F_MM
+                     {default} reduce       103    trackArg ::= F_INTEGER
+
+State 65:
+          track ::= F_FLOAT * F_ID
+          unit ::= F_FLOAT * F_PX
+          unit ::= F_FLOAT * F_IN
+          unit ::= F_FLOAT * F_PT
+          unit ::= F_FLOAT * F_PC
+          unit ::= F_FLOAT * F_CM
+          unit ::= F_FLOAT * F_MM
+          unit ::= F_FLOAT * F_PERCENT
+
+                          F_ID shift-reduce 98     track ::= F_FLOAT F_ID
+                     F_PERCENT shift-reduce 234    unit ::= F_FLOAT F_PERCENT
+                          F_PX shift-reduce 228    unit ::= F_FLOAT F_PX
+                          F_IN shift-reduce 229    unit ::= F_FLOAT F_IN
+                          F_PT shift-reduce 230    unit ::= F_FLOAT F_PT
+                          F_PC shift-reduce 231    unit ::= F_FLOAT F_PC
+                          F_CM shift-reduce 232    unit ::= F_FLOAT F_CM
+                          F_MM shift-reduce 233    unit ::= F_FLOAT F_MM
+
+State 66:
+          track ::= F_INTEGER * F_ID
+          unit ::= F_INTEGER * F_PX
+          unit ::= F_INTEGER * F_IN
+          unit ::= F_INTEGER * F_PT
+          unit ::= F_INTEGER * F_PC
+          unit ::= F_INTEGER * F_CM
+          unit ::= F_INTEGER * F_MM
+          unit ::= F_INTEGER * F_PERCENT
+
+                          F_ID shift-reduce 97     track ::= F_INTEGER F_ID
+                     F_PERCENT shift-reduce 227    unit ::= F_INTEGER F_PERCENT
+                          F_PX shift-reduce 221    unit ::= F_INTEGER F_PX
+                          F_IN shift-reduce 222    unit ::= F_INTEGER F_IN
+                          F_PT shift-reduce 223    unit ::= F_INTEGER F_PT
+                          F_PC shift-reduce 224    unit ::= F_INTEGER F_PC
+                          F_CM shift-reduce 225    unit ::= F_INTEGER F_CM
+                          F_MM shift-reduce 226    unit ::= F_INTEGER F_MM
+
+State 67:
+     (13) number ::= F_FLOAT *
+          unit ::= F_FLOAT * F_PX
+          unit ::= F_FLOAT * F_IN
+          unit ::= F_FLOAT * F_PT
+          unit ::= F_FLOAT * F_PC
+          unit ::= F_FLOAT * F_CM
+          unit ::= F_FLOAT * F_MM
+          unit ::= F_FLOAT * F_PERCENT
+
+                     F_PERCENT shift-reduce 234    unit ::= F_FLOAT F_PERCENT
+                          F_PX shift-reduce 228    unit ::= F_FLOAT F_PX
+                          F_IN shift-reduce 229    unit ::= F_FLOAT F_IN
+                          F_PT shift-reduce 230    unit ::= F_FLOAT F_PT
+                          F_PC shift-reduce 231    unit ::= F_FLOAT F_PC
+                          F_CM shift-reduce 232    unit ::= F_FLOAT F_CM
+                          F_MM shift-reduce 233    unit ::= F_FLOAT F_MM
+                     {default} reduce       13     number ::= F_FLOAT
+
+State 68:
+     (12) number ::= F_INTEGER *
+          unit ::= F_INTEGER * F_PX
+          unit ::= F_INTEGER * F_IN
+          unit ::= F_INTEGER * F_PT
+          unit ::= F_INTEGER * F_PC
+          unit ::= F_INTEGER * F_CM
+          unit ::= F_INTEGER * F_MM
+          unit ::= F_INTEGER * F_PERCENT
+
+                     F_PERCENT shift-reduce 227    unit ::= F_INTEGER F_PERCENT
+                          F_PX shift-reduce 221    unit ::= F_INTEGER F_PX
+                          F_IN shift-reduce 222    unit ::= F_INTEGER F_IN
+                          F_PT shift-reduce 223    unit ::= F_INTEGER F_PT
+                          F_PC shift-reduce 224    unit ::= F_INTEGER F_PC
+                          F_CM shift-reduce 225    unit ::= F_INTEGER F_CM
+                          F_MM shift-reduce 226    unit ::= F_INTEGER F_MM
+                     {default} reduce       12     number ::= F_INTEGER
+
+State 69:
+          unit ::= F_FLOAT * F_PX
+          unit ::= F_FLOAT * F_IN
+          unit ::= F_FLOAT * F_PT
+          unit ::= F_FLOAT * F_PC
+          unit ::= F_FLOAT * F_CM
+          unit ::= F_FLOAT * F_MM
+          unit ::= F_FLOAT * F_PERCENT
+
+                     F_PERCENT shift-reduce 234    unit ::= F_FLOAT F_PERCENT
+                          F_PX shift-reduce 228    unit ::= F_FLOAT F_PX
+                          F_IN shift-reduce 229    unit ::= F_FLOAT F_IN
+                          F_PT shift-reduce 230    unit ::= F_FLOAT F_PT
+                          F_PC shift-reduce 231    unit ::= F_FLOAT F_PC
+                          F_CM shift-reduce 232    unit ::= F_FLOAT F_CM
+                          F_MM shift-reduce 233    unit ::= F_FLOAT F_MM
+
+State 70:
+          unit ::= F_INTEGER * F_PX
+          unit ::= F_INTEGER * F_IN
+          unit ::= F_INTEGER * F_PT
+          unit ::= F_INTEGER * F_PC
+          unit ::= F_INTEGER * F_CM
+          unit ::= F_INTEGER * F_MM
+          unit ::= F_INTEGER * F_PERCENT
+
+                     F_PERCENT shift-reduce 227    unit ::= F_INTEGER F_PERCENT
+                          F_PX shift-reduce 221    unit ::= F_INTEGER F_PX
+                          F_IN shift-reduce 222    unit ::= F_INTEGER F_IN
+                          F_PT shift-reduce 223    unit ::= F_INTEGER F_PT
+                          F_PC shift-reduce 224    unit ::= F_INTEGER F_PC
+                          F_CM shift-reduce 225    unit ::= F_INTEGER F_CM
+                          F_MM shift-reduce 226    unit ::= F_INTEGER F_MM
+
+State 71:
+          pseudoClasses ::= F_COLON * F_HOVER
+          pseudoClasses ::= F_COLON * F_FOCUS
+          pseudoClasses ::= F_COLON * F_ACTIVE
+          pseudoClasses ::= F_COLON * F_DISABLED
+          pseudoClasses ::= F_COLON * F_ENABLED
+
+                       F_HOVER shift-reduce 7      pseudoClasses ::= F_COLON F_HOVER
+                       F_FOCUS shift-reduce 8      pseudoClasses ::= F_COLON F_FOCUS
+                      F_ACTIVE shift-reduce 9      pseudoClasses ::= F_COLON F_ACTIVE
+                    F_DISABLED shift-reduce 10     pseudoClasses ::= F_COLON F_DISABLED
+                     F_ENABLED shift-reduce 11     pseudoClasses ::= F_COLON F_ENABLED
+
+State 72:
+          css ::= F_TEXT_ALIGN F_COLON * F_NONE
+          css ::= F_TEXT_ALIGN F_COLON * F_LEFT
+          css ::= F_TEXT_ALIGN F_COLON * F_RIGHT
+          css ::= F_TEXT_ALIGN F_COLON * F_CENTER
+          css ::= F_TEXT_ALIGN F_COLON * F_JUSTIFY
+
+                        F_LEFT shift-reduce 166    css ::= F_TEXT_ALIGN F_COLON F_LEFT
+                       F_RIGHT shift-reduce 167    css ::= F_TEXT_ALIGN F_COLON F_RIGHT
+                      F_CENTER shift-reduce 168    css ::= F_TEXT_ALIGN F_COLON F_CENTER
+                     F_JUSTIFY shift-reduce 169    css ::= F_TEXT_ALIGN F_COLON F_JUSTIFY
+                        F_NONE shift-reduce 165    css ::= F_TEXT_ALIGN F_COLON F_NONE
+
+State 73:
+          css ::= F_DECORATION_LINE F_COLON * F_NONE
+          css ::= F_DECORATION_LINE F_COLON * F_UNDERLINE
+          css ::= F_DECORATION_LINE F_COLON * F_OVERLINE
+          css ::= F_DECORATION_LINE F_COLON * F_LINE_THROUGH
+
+                   F_UNDERLINE shift-reduce 180    css ::= F_DECORATION_LINE F_COLON F_UNDERLINE
+                    F_OVERLINE shift-reduce 181    css ::= F_DECORATION_LINE F_COLON F_OVERLINE
+                F_LINE_THROUGH shift-reduce 182    css ::= F_DECORATION_LINE F_COLON F_LINE_THROUGH
+                        F_NONE shift-reduce 179    css ::= F_DECORATION_LINE F_COLON F_NONE
+
+State 74:
+          css ::= F_CURSOR F_COLON * F_ID
+          css ::= F_CURSOR F_COLON * F_NONE
+          css ::= F_CURSOR F_COLON * F_AUTO
+
+                          F_ID shift-reduce 44     css ::= F_CURSOR F_COLON F_ID
+                        F_NONE shift-reduce 45     css ::= F_CURSOR F_COLON F_NONE
+                        F_AUTO shift-reduce 46     css ::= F_CURSOR F_COLON F_AUTO
+
+State 75:
+    (215) css ::= F_FORMATSTRING F_COLON F_LABELSQ *
+          css ::= F_FORMATSTRING F_COLON F_LABELSQ * F_INTEGER
+          css ::= F_FORMATSTRING F_COLON F_LABELSQ * F_LABELSQ
+          css ::= F_FORMATSTRING F_COLON F_LABELSQ * F_LABELSQ F_INTEGER
+
+                     F_LABELSQ shift        86     
+                     F_INTEGER shift-reduce 216    css ::= F_FORMATSTRING F_COLON F_LABELSQ F_INTEGER
+                     {default} reduce       215    css ::= F_FORMATSTRING F_COLON F_LABELSQ
+
+State 76:
+    (213) css ::= F_FORMATSTRING F_COLON F_LABELDQ *
+          css ::= F_FORMATSTRING F_COLON F_LABELDQ * F_INTEGER
+          css ::= F_FORMATSTRING F_COLON F_LABELDQ * F_LABELDQ
+          css ::= F_FORMATSTRING F_COLON F_LABELDQ * F_LABELDQ F_INTEGER
+
+                     F_LABELDQ shift        87     
+                     F_INTEGER shift-reduce 214    css ::= F_FORMATSTRING F_COLON F_LABELDQ F_INTEGER
+                     {default} reduce       213    css ::= F_FORMATSTRING F_COLON F_LABELDQ
+
+State 77:
+          css ::= F_FORMATSTRING F_COLON * F_LABELDQ
+          css ::= F_FORMATSTRING F_COLON * F_LABELDQ F_INTEGER
+          css ::= F_FORMATSTRING F_COLON * F_LABELSQ
+          css ::= F_FORMATSTRING F_COLON * F_LABELSQ F_INTEGER
+          css ::= F_FORMATSTRING F_COLON * F_LABELDQ F_LABELDQ
+          css ::= F_FORMATSTRING F_COLON * F_LABELDQ F_LABELDQ F_INTEGER
+          css ::= F_FORMATSTRING F_COLON * F_LABELSQ F_LABELSQ
+          css ::= F_FORMATSTRING F_COLON * F_LABELSQ F_LABELSQ F_INTEGER
+
+                     F_LABELDQ shift        76     
+                     F_LABELSQ shift        75     
+
+State 78:
+          css ::= F_TEXT_ROTATE F_COLON * F_FLOAT
+          css ::= F_TEXT_ROTATE F_COLON * F_INTEGER
+
+                     F_INTEGER shift-reduce 186    css ::= F_TEXT_ROTATE F_COLON F_INTEGER
+                       F_FLOAT shift-reduce 185    css ::= F_TEXT_ROTATE F_COLON F_FLOAT
+
+State 79:
+          css ::= F_TEXT_WRAP F_COLON * F_WRAP
+          css ::= F_TEXT_WRAP F_COLON * F_NO_WRAP
+
+                        F_WRAP shift-reduce 183    css ::= F_TEXT_WRAP F_COLON F_WRAP
+                     F_NO_WRAP shift-reduce 184    css ::= F_TEXT_WRAP F_COLON F_NO_WRAP
+
+State 80:
+          css ::= F_ZINDEX F_COLON * F_INTEGER
+          css ::= F_ZINDEX F_COLON * F_AUTO
+
+                        F_AUTO shift-reduce 48     css ::= F_ZINDEX F_COLON F_AUTO
+                     F_INTEGER shift-reduce 47     css ::= F_ZINDEX F_COLON F_INTEGER
+
+State 81:
+          css ::= F_OPACITY F_COLON * F_FLOAT
+          css ::= F_OPACITY F_COLON * F_INTEGER
+
+                     F_INTEGER shift-reduce 43     css ::= F_OPACITY F_COLON F_INTEGER
+                       F_FLOAT shift-reduce 42     css ::= F_OPACITY F_COLON F_FLOAT
+
+State 82:
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA * F_INTEGER F_RIGHTPARENT
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA * F_FLOAT F_RIGHTPARENT
+
+                     F_INTEGER shift        135    
+                       F_FLOAT shift        134    
+
+State 83:
+          className ::= F_HASH * F_ID
+
+                          F_ID shift-reduce 6      className ::= F_HASH F_ID
+
+State 84:
+          className ::= F_DOT * F_ID
+
+                          F_ID shift-reduce 5      className ::= F_DOT F_ID
+
+State 85:
+          beginClass ::= className pseudoClasses * F_LEFTCURLY
+
+                   F_LEFTCURLY shift-reduce 2      beginClass ::= className pseudoClasses F_LEFTCURLY
+
+State 86:
+    (219) css ::= F_FORMATSTRING F_COLON F_LABELSQ F_LABELSQ *
+          css ::= F_FORMATSTRING F_COLON F_LABELSQ F_LABELSQ * F_INTEGER
+
+                     F_INTEGER shift-reduce 220    css ::= F_FORMATSTRING F_COLON F_LABELSQ F_LABELSQ F_INTEGER
+                     {default} reduce       219    css ::= F_FORMATSTRING F_COLON F_LABELSQ F_LABELSQ
+
+State 87:
+    (217) css ::= F_FORMATSTRING F_COLON F_LABELDQ F_LABELDQ *
+          css ::= F_FORMATSTRING F_COLON F_LABELDQ F_LABELDQ * F_INTEGER
+
+                     F_INTEGER shift-reduce 218    css ::= F_FORMATSTRING F_COLON F_LABELDQ F_LABELDQ F_INTEGER
+                     {default} reduce       217    css ::= F_FORMATSTRING F_COLON F_LABELDQ F_LABELDQ
+
+State 88:
+          css ::= F_FORMATSTRING * F_COLON F_LABELDQ
+          css ::= F_FORMATSTRING * F_COLON F_LABELDQ F_INTEGER
+          css ::= F_FORMATSTRING * F_COLON F_LABELSQ
+          css ::= F_FORMATSTRING * F_COLON F_LABELSQ F_INTEGER
+          css ::= F_FORMATSTRING * F_COLON F_LABELDQ F_LABELDQ
+          css ::= F_FORMATSTRING * F_COLON F_LABELDQ F_LABELDQ F_INTEGER
+          css ::= F_FORMATSTRING * F_COLON F_LABELSQ F_LABELSQ
+          css ::= F_FORMATSTRING * F_COLON F_LABELSQ F_LABELSQ F_INTEGER
+
+                       F_COLON shift        77     
+
+State 89:
+          css ::= boxShadow * F_COLON boxShadowValue
+
+                       F_COLON shift        8      
+
+State 90:
+          borderRadius ::= borderRadiusElem * F_COLON unit
+
+                       F_COLON shift        43     
+
+State 91:
+          borderRadius ::= borderRadiusAll * F_COLON unitValues
+
+                       F_COLON shift        16     
+
+State 92:
+          css ::= border * F_COLON borderComponents
+
+                       F_COLON shift        7      
+
+State 93:
+          css ::= F_TEXT_ROTATE * F_COLON F_FLOAT
+          css ::= F_TEXT_ROTATE * F_COLON F_INTEGER
+
+                       F_COLON shift        78     
+
+State 94:
+          css ::= F_TEXT_WRAP * F_COLON F_WRAP
+          css ::= F_TEXT_WRAP * F_COLON F_NO_WRAP
+
+                       F_COLON shift        79     
+
+State 95:
+          css ::= F_DECORATION_LINE * F_COLON F_NONE
+          css ::= F_DECORATION_LINE * F_COLON F_UNDERLINE
+          css ::= F_DECORATION_LINE * F_COLON F_OVERLINE
+          css ::= F_DECORATION_LINE * F_COLON F_LINE_THROUGH
+
+                       F_COLON shift        73     
+
+State 96:
+          css ::= F_VERTICAL_ALIGN * F_COLON F_NONE
+          css ::= F_VERTICAL_ALIGN * F_COLON F_BASELINE
+          css ::= F_VERTICAL_ALIGN * F_COLON F_SUB
+          css ::= F_VERTICAL_ALIGN * F_COLON F_SUPER
+          css ::= F_VERTICAL_ALIGN * F_COLON F_TEXT_TOP
+          css ::= F_VERTICAL_ALIGN * F_COLON F_TEXT_BOTTOM
+          css ::= F_VERTICAL_ALIGN * F_COLON F_MIDDLE
+          css ::= F_VERTICAL_ALIGN * F_COLON F_TOP
+          css ::= F_VERTICAL_ALIGN * F_COLON F_BOTTOM
+
+                       F_COLON shift        61     
+
+State 97:
+          css ::= F_TEXT_ALIGN * F_COLON F_NONE
+          css ::= F_TEXT_ALIGN * F_COLON F_LEFT
+          css ::= F_TEXT_ALIGN * F_COLON F_RIGHT
+          css ::= F_TEXT_ALIGN * F_COLON F_CENTER
+          css ::= F_TEXT_ALIGN * F_COLON F_JUSTIFY
+
+                       F_COLON shift        72     
+
+State 98:
+          css ::= F_LINE_HEIGHT * F_COLON number
+
+                       F_COLON shift        44     
+
+State 99:
+          css ::= F_FONT_STRETCH F_COLON F_FLOAT * F_PERCENT
+
+                     F_PERCENT shift-reduce 156    css ::= F_FONT_STRETCH F_COLON F_FLOAT F_PERCENT
+
+State 100:
+          css ::= F_FONT_STRETCH F_COLON F_INTEGER * F_PERCENT
+
+                     F_PERCENT shift-reduce 155    css ::= F_FONT_STRETCH F_COLON F_INTEGER F_PERCENT
+
+State 101:
+          css ::= F_FONT_STRETCH * F_COLON fontStretch
+          css ::= F_FONT_STRETCH * F_COLON F_NORMAL
+          css ::= F_FONT_STRETCH * F_COLON F_INTEGER F_PERCENT
+          css ::= F_FONT_STRETCH * F_COLON F_FLOAT F_PERCENT
+
+                       F_COLON shift        24     
+
+State 102:
+          css ::= F_FONT_VARIANT * F_COLON fontVariant
+          css ::= F_FONT_VARIANT * F_COLON F_NORMAL
+
+                       F_COLON shift        45     
+
+State 103:
+          css ::= F_WEIGHT * F_COLON fontWeight
+          css ::= F_WEIGHT * F_COLON F_NORMAL
+          css ::= F_WEIGHT * F_COLON F_NONE
+
+                       F_COLON shift        34     
+
+State 104:
+          css ::= F_FONT_STYLE F_COLON F_OBLIQUE F_INTEGER * F_DEG
+
+                         F_DEG shift-reduce 141    css ::= F_FONT_STYLE F_COLON F_OBLIQUE F_INTEGER F_DEG
+
+State 105:
+          css ::= F_FONT_STYLE F_COLON F_OBLIQUE * F_INTEGER F_DEG
+
+                     F_INTEGER shift        104    
+
+State 106:
+          css ::= F_FONT_STYLE * F_COLON fontStyle
+          css ::= F_FONT_STYLE * F_COLON F_NONE
+          css ::= F_FONT_STYLE * F_COLON F_OBLIQUE F_INTEGER F_DEG
+
+                       F_COLON shift        35     
+
+State 107:
+          css ::= fontsize * F_COLON unit
+
+                       F_COLON shift        46     
+
+State 108:
+          font ::= F_OBLIQUE F_INTEGER * F_DEG
+
+                         F_DEG shift-reduce 136    font ::= F_OBLIQUE F_INTEGER F_DEG
+
+State 109:
+          font ::= F_OBLIQUE * F_INTEGER F_DEG
+
+                     F_INTEGER shift        108    
+
+State 110:
+          css ::= F_FONT_FAMILY * F_COLON fontName family
+
+                       F_COLON shift        48     
+
+State 111:
+          css ::= F_FONT_NAME * F_COLON fontName
+
+                       F_COLON shift        49     
+
+State 112:
+          gridPlacement ::= F_ID * F_INTEGER
+
+                     F_INTEGER shift-reduce 111    gridPlacement ::= F_ID F_INTEGER
+
+State 113:
+          css ::= gridLine * F_COLON gridPlacement
+          css ::= gridLine * F_COLON gridPlacement gridSlash gridPlacement
+
+                       F_COLON shift        39     
+
+State 114:
+          trackFunction ::= F_ID * F_LEFTPARENT
+
+                  F_LEFTPARENT shift-reduce 101    trackFunction ::= F_ID F_LEFTPARENT
+
+State 115:
+          css ::= gridTemplate * F_COLON trackList
+
+                       F_COLON shift        11     
+
+State 116:
+          css ::= gapElem * F_COLON unit
+
+                       F_COLON shift        51     
+
+State 117:
+          css ::= gapAll * F_COLON unit
+          css ::= gapAll * F_COLON unit unit
+
+                       F_COLON shift        53     
+
+State 118:
+          css ::= flexAll * F_COLON flexValue
+
+                       F_COLON shift        14     
+
+State 119:
+          css ::= flexBasis * F_COLON unit
+          css ::= flexBasis * F_COLON F_AUTO
+
+                       F_COLON shift        40     
+
+State 120:
+          css ::= F_FLEX_SHRINK * F_COLON number
+
+                       F_COLON shift        54     
+
+State 121:
+          css ::= F_FLEX_GROW * F_COLON number
+
+                       F_COLON shift        55     
+
+State 122:
+          css ::= F_ALIGN_CONTENT * F_COLON layoutWord
+
+                       F_COLON shift        26     
+
+State 123:
+          css ::= F_JUSTIFY_ITEMS * F_COLON layoutWord
+
+                       F_COLON shift        27     
+
+State 124:
+          css ::= F_ALIGN_ITEMS * F_COLON layoutWord
+
+                       F_COLON shift        28     
+
+State 125:
+          css ::= F_JUSTIFY_CONTENT * F_COLON layoutWord
+
+                       F_COLON shift        29     
+
+State 126:
+          css ::= F_FLEX_WRAP * F_COLON layoutWord
+
+                       F_COLON shift        30     
+
+State 127:
+          css ::= F_FLEX_DIRECTION * F_COLON layoutWord
+
+                       F_COLON shift        31     
+
+State 128:
+          css ::= insetSide * F_COLON unit
+          css ::= insetSide * F_COLON F_AUTO
+
+                       F_COLON shift        41     
+
+State 129:
+          css ::= F_POSITION * F_COLON layoutWord
+
+                       F_COLON shift        32     
+
+State 130:
+          css ::= F_DISPLAY * F_COLON layoutWord
+
+                       F_COLON shift        33     
+
+State 131:
+          css ::= F_ZINDEX * F_COLON F_INTEGER
+          css ::= F_ZINDEX * F_COLON F_AUTO
+
+                       F_COLON shift        80     
+
+State 132:
+          css ::= F_CURSOR * F_COLON F_ID
+          css ::= F_CURSOR * F_COLON F_NONE
+          css ::= F_CURSOR * F_COLON F_AUTO
+
+                       F_COLON shift        74     
+
+State 133:
+          css ::= F_OPACITY * F_COLON F_FLOAT
+          css ::= F_OPACITY * F_COLON F_INTEGER
+
+                       F_COLON shift        81     
+
+State 134:
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT * F_RIGHTPARENT
+
+                 F_RIGHTPARENT shift-reduce 116    color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+
+State 135:
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER * F_RIGHTPARENT
+
+                 F_RIGHTPARENT shift-reduce 115    color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+
+State 136:
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER * F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER * F_COMMA F_FLOAT F_RIGHTPARENT
+
+                       F_COMMA shift        82     
+
+State 137:
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA * F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA * F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+
+                     F_INTEGER shift        136    
+
+State 138:
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER * F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER * F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+
+                       F_COMMA shift        137    
+
+State 139:
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA * F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA * F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+
+                     F_INTEGER shift        138    
+
+State 140:
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER * F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= F_RGBA F_LEFTPARENT F_INTEGER * F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+
+                       F_COMMA shift        139    
+
+State 141:
+          color ::= F_RGBA F_LEFTPARENT * F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= F_RGBA F_LEFTPARENT * F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+
+                     F_INTEGER shift        140    
+
+State 142:
+          color ::= F_RGBA * F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+          color ::= F_RGBA * F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT
+
+                  F_LEFTPARENT shift        141    
+
+State 143:
+          color ::= F_RGB F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER * F_RIGHTPARENT
+
+                 F_RIGHTPARENT shift-reduce 114    color ::= F_RGB F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+
+State 144:
+          color ::= F_RGB F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA * F_INTEGER F_RIGHTPARENT
+
+                     F_INTEGER shift        143    
+
+State 145:
+          color ::= F_RGB F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER * F_COMMA F_INTEGER F_RIGHTPARENT
+
+                       F_COMMA shift        144    
+
+State 146:
+          color ::= F_RGB F_LEFTPARENT F_INTEGER F_COMMA * F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+
+                     F_INTEGER shift        145    
+
+State 147:
+          color ::= F_RGB F_LEFTPARENT F_INTEGER * F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+
+                       F_COMMA shift        146    
+
+State 148:
+          color ::= F_RGB F_LEFTPARENT * F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+
+                     F_INTEGER shift        147    
+
+State 149:
+          color ::= F_RGB * F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT
+
+                  F_LEFTPARENT shift        148    
+
+State 150:
+          css ::= colorElem * F_COLON color
+
+                       F_COLON shift        36     
+
+State 151:
+          css ::= paddingElem * F_COLON unit
+
+                       F_COLON shift        56     
+
+State 152:
+          css ::= paddingAll * F_COLON unitValues
+
+                       F_COLON shift        17     
+
+State 153:
+          css ::= marginElem * F_COLON unit
+
+                       F_COLON shift        57     
+
+State 154:
+          css ::= marginAll * F_COLON unitValues
+
+                       F_COLON shift        19     
+
+State 155:
+          css ::= widthheight * F_COLON unit
+          css ::= widthheight * F_COLON F_AUTO
+          css ::= widthheight * F_COLON F_NONE
+
+                       F_COLON shift        37     
+
+State 156:
+          cssList ::= cssList css * F_SEMICOLON
+
+                   F_SEMICOLON shift-reduce 242    cssList ::= cssList css F_SEMICOLON
+
+State 157:
+      (0) main ::= classes F_END *
+
+                             $ reduce       0      main ::= classes F_END
+
+----------------------------------------------------
+Symbols:
+The first-set of non-terminals is shown after the name.
+
+    0: $:
+    1: F_ID
+    2: F_LABELDQ
+    3: F_LABELSQ
+    4: F_DOT
+    5: F_COMMA
+    6: F_COLON
+    7: F_EXCLAMATION
+    8: F_NEWLINE
+    9: F_COMMENT
+   10: F_WIDTH
+   11: F_HEIGHT
+   12: F_MINWIDTH
+   13: F_MAXWIDTH
+   14: F_MINHEIGHT
+   15: F_MAXHEIGHT
+   16: F_BACKGROUNDCOLOR
+   17: F_COLOR
+   18: F_ACCENTCOLOR
+   19: F_ACCENTOFF
+   20: F_OPACITY
+   21: F_COLORSTR
+   22: F_COLORHASH
+   23: F_RGB
+   24: F_RGBA
+   25: F_TEXT_ALIGN
+   26: F_LEFT
+   27: F_RIGHT
+   28: F_CENTER
+   29: F_JUSTIFY
+   30: F_VERTICAL_ALIGN
+   31: F_BASELINE
+   32: F_SUB
+   33: F_SUPER
+   34: F_TEXT_TOP
+   35: F_TEXT_BOTTOM
+   36: F_TOP
+   37: F_BOTTOM
+   38: F_MIDDLE
+   39: F_DECORATION_LINE
+   40: F_UNDERLINE
+   41: F_OVERLINE
+   42: F_LINE_THROUGH
+   43: F_TEXT_WRAP
+   44: F_WRAP
+   45: F_NO_WRAP
+   46: F_TEXT_ROTATE
+   47: F_FONT
+   48: F_FONT_NAME
+   49: F_FONT_FAMILY
+   50: F_SERIF
+   51: F_SANS_SERIF
+   52: F_MONOSPACE
+   53: F_CURSIVE
+   54: F_FANTASY
+   55: F_SYSTEM_UI
+   56: F_EMOJI
+   57: F_MATH
+   58: F_FANGSONG
+   59: F_FONT_SIZE
+   60: F_FONT_STYLE
+   61: F_NORMAL
+   62: F_ITALIC
+   63: F_OBLIQUE
+   64: F_PERCENT
+   65: F_FONT_VARIANT
+   66: F_SMALL_CAPS
+   67: F_FONT_STRETCH
+   68: F_ULTRA_CONDENSED
+   69: F_CONDENSED
+   70: F_SEMI_CONDENSED
+   71: F_SEMI_EXPANDED
+   72: F_EXPANDED
+   73: F_EXTRA_EXPANDED
+   74: F_ULTRA_EXPANDED
+   75: F_LINE_HEIGHT
+   76: F_WEIGHT
+   77: F_BOLD
+   78: F_LIGHTER
+   79: F_BOLDER
+   80: F_BORDER
+   81: F_BORDER_LEFT
+   82: F_BORDER_TOP
+   83: F_BORDER_RIGHT
+   84: F_BORDER_BOTTOM
+   85: F_BORDER_RADIUS
+   86: F_BORDER_TOP_LEFT_RADIUS
+   87: F_BORDER_TOP_RIGHT_RADIUS
+   88: F_BORDER_BOTTOM_LEFT_RADIUS
+   89: F_BORDER_BOTTOM_RIGHT_RADIUS
+   90: F_BOX_SHADOW
+   91: F_CURSOR
+   92: F_ZINDEX
+   93: F_DISPLAY
+   94: F_POSITION
+   95: F_FLEX_DIRECTION
+   96: F_FLEX_WRAP
+   97: F_FLEX
+   98: F_FLEX_GROW
+   99: F_FLEX_SHRINK
+  100: F_FLEX_BASIS
+  101: F_JUSTIFY_CONTENT
+  102: F_ALIGN_ITEMS
+  103: F_JUSTIFY_ITEMS
+  104: F_ALIGN_CONTENT
+  105: F_GAP
+  106: F_ROW_GAP
+  107: F_COLUMN_GAP
+  108: F_GRID_TEMPLATE_COLUMNS
+  109: F_GRID_TEMPLATE_ROWS
+  110: F_GRID_COLUMN
+  111: F_GRID_ROW
+  112: F_DIVIDE
+  113: F_NONE
+  114: F_AUTO
+  115: F_HIDDEN
+  116: F_DOTTED
+  117: F_DASHED
+  118: F_SOLID
+  119: F_DOUBLE
+  120: F_GROOVE
+  121: F_RIDGE
+  122: F_INSET
+  123: F_OUTSET
+  124: F_FORMATSTRING
+  125: F_MARGIN
+  126: F_MARGIN_LEFT
+  127: F_MARGIN_TOP
+  128: F_MARGIN_RIGHT
+  129: F_MARGIN_BOTTOM
+  130: F_PADDING
+  131: F_PADDING_LEFT
+  132: F_PADDING_TOP
+  133: F_PADDING_RIGHT
+  134: F_PADDING_BOTTOM
+  135: F_PX
+  136: F_IN
+  137: F_PT
+  138: F_PC
+  139: F_CM
+  140: F_MM
+  141: F_EM
+  142: F_DEG
+  143: F_HOVER
+  144: F_FOCUS
+  145: F_ACTIVE
+  146: F_DISABLED
+  147: F_ENABLED
+  148: F_SEMICOLON (precedence=1)
+  149: F_RIGHTCURLY (precedence=2)
+  150: F_LEFTCURLY (precedence=3)
+  151: F_RIGHTPARENT (precedence=4)
+  152: F_RIGHTSQUARE (precedence=5)
+  153: F_AMPERSAND (precedence=6)
+  154: F_LEFTPARENT (precedence=7)
+  155: F_LEFTSQUARE (precedence=8)
+  156: F_EXP (precedence=9)
+  157: F_NOT (precedence=9)
+  158: F_END
+  159: F_HASH
+  160: F_INTEGER
+  161: F_FLOAT
+  162: expr:
+  163: layoutWord: F_ID F_CENTER F_WRAP F_NO_WRAP F_NORMAL F_FLEX F_NONE F_AUTO
+  164: main: <lambda> F_ID F_DOT F_HASH
+  165: classes: F_ID F_DOT F_HASH
+  166: class: F_ID F_DOT F_HASH
+  167: beginClass: F_ID F_DOT F_HASH
+  168: endClass: F_WIDTH F_HEIGHT F_MINWIDTH F_MAXWIDTH F_MINHEIGHT F_MAXHEIGHT F_BACKGROUNDCOLOR F_COLOR F_ACCENTCOLOR F_ACCENTOFF F_OPACITY F_TEXT_ALIGN F_LEFT F_RIGHT F_VERTICAL_ALIGN F_TOP F_BOTTOM F_DECORATION_LINE F_TEXT_WRAP F_TEXT_ROTATE F_FONT F_FONT_NAME F_FONT_FAMILY F_FONT_SIZE F_FONT_STYLE F_FONT_VARIANT F_FONT_STRETCH F_LINE_HEIGHT F_WEIGHT F_BORDER F_BORDER_LEFT F_BORDER_TOP F_BORDER_RIGHT F_BORDER_BOTTOM F_BORDER_RADIUS F_BORDER_TOP_LEFT_RADIUS F_BORDER_TOP_RIGHT_RADIUS F_BORDER_BOTTOM_LEFT_RADIUS F_BORDER_BOTTOM_RIGHT_RADIUS F_BOX_SHADOW F_CURSOR F_ZINDEX F_DISPLAY F_POSITION F_FLEX_DIRECTION F_FLEX_WRAP F_FLEX F_FLEX_GROW F_FLEX_SHRINK F_FLEX_BASIS F_JUSTIFY_CONTENT F_ALIGN_ITEMS F_JUSTIFY_ITEMS F_ALIGN_CONTENT F_GAP F_ROW_GAP F_COLUMN_GAP F_GRID_TEMPLATE_COLUMNS F_GRID_TEMPLATE_ROWS F_GRID_COLUMN F_GRID_ROW F_FORMATSTRING F_MARGIN F_MARGIN_LEFT F_MARGIN_TOP F_MARGIN_RIGHT F_MARGIN_BOTTOM F_PADDING F_PADDING_LEFT F_PADDING_TOP F_PADDING_RIGHT F_PADDING_BOTTOM F_RIGHTCURLY
+  169: className: F_ID F_DOT F_HASH
+  170: pseudoClasses: F_COLON
+  171: cssList: <lambda> F_WIDTH F_HEIGHT F_MINWIDTH F_MAXWIDTH F_MINHEIGHT F_MAXHEIGHT F_BACKGROUNDCOLOR F_COLOR F_ACCENTCOLOR F_ACCENTOFF F_OPACITY F_TEXT_ALIGN F_LEFT F_RIGHT F_VERTICAL_ALIGN F_TOP F_BOTTOM F_DECORATION_LINE F_TEXT_WRAP F_TEXT_ROTATE F_FONT F_FONT_NAME F_FONT_FAMILY F_FONT_SIZE F_FONT_STYLE F_FONT_VARIANT F_FONT_STRETCH F_LINE_HEIGHT F_WEIGHT F_BORDER F_BORDER_LEFT F_BORDER_TOP F_BORDER_RIGHT F_BORDER_BOTTOM F_BORDER_RADIUS F_BORDER_TOP_LEFT_RADIUS F_BORDER_TOP_RIGHT_RADIUS F_BORDER_BOTTOM_LEFT_RADIUS F_BORDER_BOTTOM_RIGHT_RADIUS F_BOX_SHADOW F_CURSOR F_ZINDEX F_DISPLAY F_POSITION F_FLEX_DIRECTION F_FLEX_WRAP F_FLEX F_FLEX_GROW F_FLEX_SHRINK F_FLEX_BASIS F_JUSTIFY_CONTENT F_ALIGN_ITEMS F_JUSTIFY_ITEMS F_ALIGN_CONTENT F_GAP F_ROW_GAP F_COLUMN_GAP F_GRID_TEMPLATE_COLUMNS F_GRID_TEMPLATE_ROWS F_GRID_COLUMN F_GRID_ROW F_FORMATSTRING F_MARGIN F_MARGIN_LEFT F_MARGIN_TOP F_MARGIN_RIGHT F_MARGIN_BOTTOM F_PADDING F_PADDING_LEFT F_PADDING_TOP F_PADDING_RIGHT F_PADDING_BOTTOM
+  172: css: F_WIDTH F_HEIGHT F_MINWIDTH F_MAXWIDTH F_MINHEIGHT F_MAXHEIGHT F_BACKGROUNDCOLOR F_COLOR F_ACCENTCOLOR F_ACCENTOFF F_OPACITY F_TEXT_ALIGN F_LEFT F_RIGHT F_VERTICAL_ALIGN F_TOP F_BOTTOM F_DECORATION_LINE F_TEXT_WRAP F_TEXT_ROTATE F_FONT F_FONT_NAME F_FONT_FAMILY F_FONT_SIZE F_FONT_STYLE F_FONT_VARIANT F_FONT_STRETCH F_LINE_HEIGHT F_WEIGHT F_BORDER F_BORDER_LEFT F_BORDER_TOP F_BORDER_RIGHT F_BORDER_BOTTOM F_BORDER_RADIUS F_BORDER_TOP_LEFT_RADIUS F_BORDER_TOP_RIGHT_RADIUS F_BORDER_BOTTOM_LEFT_RADIUS F_BORDER_BOTTOM_RIGHT_RADIUS F_BOX_SHADOW F_CURSOR F_ZINDEX F_DISPLAY F_POSITION F_FLEX_DIRECTION F_FLEX_WRAP F_FLEX F_FLEX_GROW F_FLEX_SHRINK F_FLEX_BASIS F_JUSTIFY_CONTENT F_ALIGN_ITEMS F_JUSTIFY_ITEMS F_ALIGN_CONTENT F_GAP F_ROW_GAP F_COLUMN_GAP F_GRID_TEMPLATE_COLUMNS F_GRID_TEMPLATE_ROWS F_GRID_COLUMN F_GRID_ROW F_FORMATSTRING F_MARGIN F_MARGIN_LEFT F_MARGIN_TOP F_MARGIN_RIGHT F_MARGIN_BOTTOM F_PADDING F_PADDING_LEFT F_PADDING_TOP F_PADDING_RIGHT F_PADDING_BOTTOM
+  173: number: F_INTEGER F_FLOAT
+  174: widthheight: F_WIDTH F_HEIGHT F_MINWIDTH F_MAXWIDTH F_MINHEIGHT F_MAXHEIGHT
+  175: unit: F_INTEGER F_FLOAT
+  176: marginAll: F_MARGIN
+  177: unitValues: <lambda> F_INTEGER F_FLOAT
+  178: marginElem: F_MARGIN_LEFT F_MARGIN_TOP F_MARGIN_RIGHT F_MARGIN_BOTTOM
+  179: paddingAll: F_PADDING
+  180: paddingElem: F_PADDING_LEFT F_PADDING_TOP F_PADDING_RIGHT F_PADDING_BOTTOM
+  181: colorElem: F_BACKGROUNDCOLOR F_COLOR F_ACCENTCOLOR F_ACCENTOFF
+  182: color: F_COLORSTR F_COLORHASH F_RGB F_RGBA
+  183: insetSide: F_LEFT F_RIGHT F_TOP F_BOTTOM
+  184: flexBasis: F_FLEX_BASIS
+  185: flexAll: F_FLEX
+  186: flexValue: F_NONE F_AUTO F_INTEGER F_FLOAT
+  187: gapAll: F_GAP
+  188: gapElem: F_ROW_GAP F_COLUMN_GAP
+  189: gridTemplate: F_GRID_TEMPLATE_COLUMNS F_GRID_TEMPLATE_ROWS
+  190: trackList: F_ID F_AUTO F_INTEGER F_FLOAT
+  191: track: F_ID F_AUTO F_INTEGER F_FLOAT
+  192: trackFunction: F_ID
+  193: trackArgs: F_ID F_AUTO F_INTEGER F_FLOAT
+  194: trackArg: F_ID F_AUTO F_INTEGER F_FLOAT
+  195: trackComma: F_COMMA
+  196: gridLine: F_GRID_COLUMN F_GRID_ROW
+  197: gridPlacement: F_ID F_AUTO F_INTEGER
+  198: gridSlash: F_DIVIDE
+  199: fontName: F_LABELDQ F_LABELSQ
+  200: family: <lambda> F_COMMA
+  201: fontBegin: F_FONT
+  202: decFont: F_COLON
+  203: decFontHead: F_COLON
+  204: font: F_NORMAL F_ITALIC F_OBLIQUE F_SMALL_CAPS F_ULTRA_CONDENSED F_CONDENSED F_SEMI_CONDENSED F_SEMI_EXPANDED F_EXPANDED F_EXTRA_EXPANDED F_ULTRA_EXPANDED F_BOLD F_LIGHTER F_BOLDER F_INTEGER F_FLOAT
+  205: fonts_opt: <lambda> F_NORMAL F_ITALIC F_OBLIQUE F_SMALL_CAPS F_ULTRA_CONDENSED F_CONDENSED F_SEMI_CONDENSED F_SEMI_EXPANDED F_EXPANDED F_EXTRA_EXPANDED F_ULTRA_EXPANDED F_BOLD F_LIGHTER F_BOLDER F_INTEGER F_FLOAT
+  206: fontFamily: F_SERIF F_SANS_SERIF F_MONOSPACE F_CURSIVE F_FANTASY F_SYSTEM_UI F_EMOJI F_MATH F_FANGSONG
+  207: unitEm: F_INTEGER F_FLOAT
+  208: fontWeight: F_BOLD F_LIGHTER F_BOLDER F_INTEGER F_FLOAT
+  209: fontStyle: F_NORMAL F_ITALIC
+  210: fontVariant: F_SMALL_CAPS
+  211: fontStretch: F_ULTRA_CONDENSED F_CONDENSED F_SEMI_CONDENSED F_SEMI_EXPANDED F_EXPANDED F_EXTRA_EXPANDED F_ULTRA_EXPANDED
+  212: fontsize: F_FONT_SIZE
+  213: border: F_BORDER F_BORDER_LEFT F_BORDER_TOP F_BORDER_RIGHT F_BORDER_BOTTOM
+  214: borderComponents: <lambda> F_COLORSTR F_COLORHASH F_RGB F_RGBA F_NONE F_HIDDEN F_DOTTED F_DASHED F_SOLID F_DOUBLE F_GROOVE F_RIDGE F_INSET F_OUTSET F_INTEGER F_FLOAT
+  215: borderComponent: F_COLORSTR F_COLORHASH F_RGB F_RGBA F_NONE F_HIDDEN F_DOTTED F_DASHED F_SOLID F_DOUBLE F_GROOVE F_RIDGE F_INSET F_OUTSET F_INTEGER F_FLOAT
+  216: borderStyle: F_NONE F_HIDDEN F_DOTTED F_DASHED F_SOLID F_DOUBLE F_GROOVE F_RIDGE F_INSET F_OUTSET
+  217: borderRadius: F_BORDER_RADIUS F_BORDER_TOP_LEFT_RADIUS F_BORDER_TOP_RIGHT_RADIUS F_BORDER_BOTTOM_LEFT_RADIUS F_BORDER_BOTTOM_RIGHT_RADIUS
+  218: borderRadiusAll: F_BORDER_RADIUS
+  219: borderRadiusElem: F_BORDER_TOP_LEFT_RADIUS F_BORDER_TOP_RIGHT_RADIUS F_BORDER_BOTTOM_LEFT_RADIUS F_BORDER_BOTTOM_RIGHT_RADIUS
+  220: boxShadow: F_BOX_SHADOW
+  221: boxShadowValue: F_COLORSTR F_COLORHASH F_RGB F_RGBA F_NONE F_INSET F_INTEGER F_FLOAT
+  222: boxShadowParts: F_COLORSTR F_COLORHASH F_RGB F_RGBA F_INSET F_INTEGER F_FLOAT
+  223: boxShadowPart: F_COLORSTR F_COLORHASH F_RGB F_RGBA F_INSET F_INTEGER F_FLOAT
+  224: unitValue: F_INTEGER F_FLOAT
+----------------------------------------------------
+Syntax-only Symbols:
+The following symbols never carry semantic content.
+
+$ F_DOT F_COMMA F_COLON F_EXCLAMATION F_NEWLINE F_COMMENT F_OPACITY F_RGB
+F_RGBA F_TEXT_ALIGN F_VERTICAL_ALIGN F_DECORATION_LINE F_TEXT_WRAP
+F_TEXT_ROTATE F_FONT_NAME F_FONT_FAMILY F_FONT_STYLE F_OBLIQUE F_PERCENT
+F_FONT_VARIANT F_FONT_STRETCH F_LINE_HEIGHT F_WEIGHT F_CURSOR F_ZINDEX
+F_DISPLAY F_POSITION F_FLEX_DIRECTION F_FLEX_WRAP F_FLEX_GROW F_FLEX_SHRINK
+F_JUSTIFY_CONTENT F_ALIGN_ITEMS F_JUSTIFY_ITEMS F_ALIGN_CONTENT F_DIVIDE
+F_FORMATSTRING F_PX F_IN F_PT F_PC F_CM F_MM F_EM F_DEG F_SEMICOLON
+F_RIGHTCURLY F_LEFTCURLY F_RIGHTPARENT F_RIGHTSQUARE F_AMPERSAND
+F_LEFTPARENT F_LEFTSQUARE F_EXP F_NOT F_END F_HASH expr main classes class
+beginClass endClass cssList css widthheight unit marginAll unitValues
+marginElem paddingAll paddingElem colorElem color insetSide flexBasis
+flexAll flexValue gapAll gapElem gridTemplate trackList track trackFunction
+trackArgs trackArg trackComma gridLine gridPlacement gridSlash family
+fontBegin decFont decFontHead font fonts_opt unitEm fontVariant fontStretch
+fontsize border borderComponents borderComponent borderStyle borderRadius
+borderRadiusAll borderRadiusElem boxShadow boxShadowValue boxShadowParts
+boxShadowPart unitValue
+----------------------------------------------------
+Rules:
+   0: main ::= classes F_END.
+   1: beginClass ::= className F_LEFTCURLY. [F_LEFTCURLY precedence=3]
+   2: beginClass ::= className pseudoClasses F_LEFTCURLY. [F_LEFTCURLY precedence=3]
+   3: endClass ::= cssList F_RIGHTCURLY. [F_RIGHTCURLY precedence=2]
+   4: className ::= F_ID.
+   5: className ::= F_DOT F_ID.
+   6: className ::= F_HASH F_ID.
+   7: pseudoClasses ::= F_COLON F_HOVER.
+   8: pseudoClasses ::= F_COLON F_FOCUS.
+   9: pseudoClasses ::= F_COLON F_ACTIVE.
+  10: pseudoClasses ::= F_COLON F_DISABLED.
+  11: pseudoClasses ::= F_COLON F_ENABLED.
+  12: number ::= F_INTEGER.
+  13: number ::= F_FLOAT.
+  14: css ::= widthheight F_COLON unit.
+  15: css ::= widthheight F_COLON F_AUTO.
+  16: css ::= widthheight F_COLON F_NONE.
+  17: widthheight ::= F_WIDTH.
+  18: widthheight ::= F_HEIGHT.
+  19: widthheight ::= F_MINWIDTH.
+  20: widthheight ::= F_MAXWIDTH.
+  21: widthheight ::= F_MINHEIGHT.
+  22: widthheight ::= F_MAXHEIGHT.
+  23: css ::= marginAll F_COLON unitValues.
+  24: css ::= marginElem F_COLON unit.
+  25: marginAll ::= F_MARGIN.
+  26: marginElem ::= F_MARGIN_LEFT.
+  27: marginElem ::= F_MARGIN_TOP.
+  28: marginElem ::= F_MARGIN_RIGHT.
+  29: marginElem ::= F_MARGIN_BOTTOM.
+  30: css ::= paddingAll F_COLON unitValues.
+  31: css ::= paddingElem F_COLON unit.
+  32: paddingAll ::= F_PADDING.
+  33: paddingElem ::= F_PADDING_LEFT.
+  34: paddingElem ::= F_PADDING_TOP.
+  35: paddingElem ::= F_PADDING_RIGHT.
+  36: paddingElem ::= F_PADDING_BOTTOM.
+  37: css ::= colorElem F_COLON color.
+  38: colorElem ::= F_COLOR.
+  39: colorElem ::= F_BACKGROUNDCOLOR.
+  40: colorElem ::= F_ACCENTCOLOR.
+  41: colorElem ::= F_ACCENTOFF.
+  42: css ::= F_OPACITY F_COLON F_FLOAT.
+  43: css ::= F_OPACITY F_COLON F_INTEGER.
+  44: css ::= F_CURSOR F_COLON F_ID.
+  45: css ::= F_CURSOR F_COLON F_NONE.
+  46: css ::= F_CURSOR F_COLON F_AUTO.
+  47: css ::= F_ZINDEX F_COLON F_INTEGER.
+  48: css ::= F_ZINDEX F_COLON F_AUTO.
+  49: layoutWord ::= F_ID.
+  50: layoutWord ::= F_CENTER.
+  51: layoutWord ::= F_WRAP.
+  52: layoutWord ::= F_NO_WRAP.
+  53: layoutWord ::= F_NORMAL.
+  54: layoutWord ::= F_AUTO.
+  55: layoutWord ::= F_NONE.
+  56: layoutWord ::= F_FLEX.
+  57: css ::= F_DISPLAY F_COLON layoutWord.
+  58: css ::= F_POSITION F_COLON layoutWord.
+  59: css ::= insetSide F_COLON unit.
+  60: css ::= insetSide F_COLON F_AUTO.
+  61: insetSide ::= F_LEFT.
+  62: insetSide ::= F_TOP.
+  63: insetSide ::= F_RIGHT.
+  64: insetSide ::= F_BOTTOM.
+  65: css ::= F_FLEX_DIRECTION F_COLON layoutWord.
+  66: css ::= F_FLEX_WRAP F_COLON layoutWord.
+  67: css ::= F_JUSTIFY_CONTENT F_COLON layoutWord.
+  68: css ::= F_ALIGN_ITEMS F_COLON layoutWord.
+  69: css ::= F_JUSTIFY_ITEMS F_COLON layoutWord.
+  70: css ::= F_ALIGN_CONTENT F_COLON layoutWord.
+  71: css ::= F_FLEX_GROW F_COLON number.
+  72: css ::= F_FLEX_SHRINK F_COLON number.
+  73: css ::= flexBasis F_COLON unit.
+  74: css ::= flexBasis F_COLON F_AUTO.
+  75: flexBasis ::= F_FLEX_BASIS.
+  76: css ::= flexAll F_COLON flexValue.
+  77: flexAll ::= F_FLEX.
+  78: flexValue ::= F_NONE.
+  79: flexValue ::= F_AUTO.
+  80: flexValue ::= unit.
+  81: flexValue ::= number.
+  82: flexValue ::= number number.
+  83: flexValue ::= number unit.
+  84: flexValue ::= number F_AUTO.
+  85: flexValue ::= number number unit.
+  86: flexValue ::= number number F_AUTO.
+  87: flexValue ::= number number number.
+  88: css ::= gapAll F_COLON unit.
+  89: css ::= gapAll F_COLON unit unit.
+  90: css ::= gapElem F_COLON unit.
+  91: gapAll ::= F_GAP.
+  92: gapElem ::= F_ROW_GAP.
+  93: gapElem ::= F_COLUMN_GAP.
+  94: css ::= gridTemplate F_COLON trackList.
+  95: gridTemplate ::= F_GRID_TEMPLATE_COLUMNS.
+  96: gridTemplate ::= F_GRID_TEMPLATE_ROWS.
+  97: track ::= F_INTEGER F_ID.
+  98: track ::= F_FLOAT F_ID.
+  99: track ::= F_AUTO.
+ 100: track ::= trackFunction trackArgs F_RIGHTPARENT. [F_RIGHTPARENT precedence=4]
+ 101: trackFunction ::= F_ID F_LEFTPARENT. [F_LEFTPARENT precedence=7]
+ 102: trackComma ::= F_COMMA.
+ 103: trackArg ::= F_INTEGER.
+ 104: css ::= gridLine F_COLON gridPlacement.
+ 105: css ::= gridLine F_COLON gridPlacement gridSlash gridPlacement.
+ 106: gridLine ::= F_GRID_COLUMN.
+ 107: gridLine ::= F_GRID_ROW.
+ 108: gridSlash ::= F_DIVIDE.
+ 109: gridPlacement ::= F_INTEGER.
+ 110: gridPlacement ::= F_AUTO.
+ 111: gridPlacement ::= F_ID F_INTEGER.
+ 112: color ::= F_COLORSTR.
+ 113: color ::= F_COLORHASH.
+ 114: color ::= F_RGB F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT. [F_LEFTPARENT precedence=7]
+ 115: color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_RIGHTPARENT. [F_LEFTPARENT precedence=7]
+ 116: color ::= F_RGBA F_LEFTPARENT F_INTEGER F_COMMA F_INTEGER F_COMMA F_INTEGER F_COMMA F_FLOAT F_RIGHTPARENT. [F_LEFTPARENT precedence=7]
+ 117: css ::= F_FONT_NAME F_COLON fontName.
+ 118: css ::= F_FONT_FAMILY F_COLON fontName family.
+ 119: css ::= fontBegin decFont.
+ 120: fontBegin ::= F_FONT.
+ 121: decFontHead ::= F_COLON fontName.
+ 122: fontName ::= F_LABELDQ.
+ 123: fontName ::= F_LABELSQ.
+ 124: fontFamily ::= F_SERIF.
+ 125: fontFamily ::= F_SANS_SERIF.
+ 126: fontFamily ::= F_MONOSPACE.
+ 127: fontFamily ::= F_CURSIVE.
+ 128: fontFamily ::= F_FANTASY.
+ 129: fontFamily ::= F_SYSTEM_UI.
+ 130: fontFamily ::= F_EMOJI.
+ 131: fontFamily ::= F_MATH.
+ 132: fontFamily ::= F_FANGSONG.
+ 133: family ::= F_COMMA fontFamily.
+ 134: font ::= fontWeight.
+ 135: font ::= fontStyle.
+ 136: font ::= F_OBLIQUE F_INTEGER F_DEG.
+ 137: css ::= fontsize F_COLON unit.
+ 138: fontsize ::= F_FONT_SIZE.
+ 139: css ::= F_FONT_STYLE F_COLON fontStyle.
+ 140: css ::= F_FONT_STYLE F_COLON F_NONE.
+ 141: css ::= F_FONT_STYLE F_COLON F_OBLIQUE F_INTEGER F_DEG.
+ 142: fontStyle ::= F_NORMAL.
+ 143: fontStyle ::= F_ITALIC.
+ 144: css ::= F_WEIGHT F_COLON fontWeight.
+ 145: css ::= F_WEIGHT F_COLON F_NORMAL.
+ 146: css ::= F_WEIGHT F_COLON F_NONE.
+ 147: fontWeight ::= F_BOLD.
+ 148: fontWeight ::= F_LIGHTER.
+ 149: fontWeight ::= F_BOLDER.
+ 150: fontWeight ::= F_INTEGER.
+ 151: fontWeight ::= F_FLOAT.
+ 152: css ::= F_FONT_VARIANT F_COLON F_NORMAL.
+ 153: fontVariant ::= F_SMALL_CAPS.
+ 154: css ::= F_FONT_STRETCH F_COLON F_NORMAL.
+ 155: css ::= F_FONT_STRETCH F_COLON F_INTEGER F_PERCENT.
+ 156: css ::= F_FONT_STRETCH F_COLON F_FLOAT F_PERCENT.
+ 157: fontStretch ::= F_ULTRA_CONDENSED.
+ 158: fontStretch ::= F_CONDENSED.
+ 159: fontStretch ::= F_SEMI_CONDENSED.
+ 160: fontStretch ::= F_SEMI_EXPANDED.
+ 161: fontStretch ::= F_EXPANDED.
+ 162: fontStretch ::= F_EXTRA_EXPANDED.
+ 163: fontStretch ::= F_ULTRA_EXPANDED.
+ 164: css ::= F_LINE_HEIGHT F_COLON number.
+ 165: css ::= F_TEXT_ALIGN F_COLON F_NONE.
+ 166: css ::= F_TEXT_ALIGN F_COLON F_LEFT.
+ 167: css ::= F_TEXT_ALIGN F_COLON F_RIGHT.
+ 168: css ::= F_TEXT_ALIGN F_COLON F_CENTER.
+ 169: css ::= F_TEXT_ALIGN F_COLON F_JUSTIFY.
+ 170: css ::= F_VERTICAL_ALIGN F_COLON F_NONE.
+ 171: css ::= F_VERTICAL_ALIGN F_COLON F_BASELINE.
+ 172: css ::= F_VERTICAL_ALIGN F_COLON F_SUB.
+ 173: css ::= F_VERTICAL_ALIGN F_COLON F_SUPER.
+ 174: css ::= F_VERTICAL_ALIGN F_COLON F_TEXT_TOP.
+ 175: css ::= F_VERTICAL_ALIGN F_COLON F_TEXT_BOTTOM.
+ 176: css ::= F_VERTICAL_ALIGN F_COLON F_MIDDLE.
+ 177: css ::= F_VERTICAL_ALIGN F_COLON F_TOP.
+ 178: css ::= F_VERTICAL_ALIGN F_COLON F_BOTTOM.
+ 179: css ::= F_DECORATION_LINE F_COLON F_NONE.
+ 180: css ::= F_DECORATION_LINE F_COLON F_UNDERLINE.
+ 181: css ::= F_DECORATION_LINE F_COLON F_OVERLINE.
+ 182: css ::= F_DECORATION_LINE F_COLON F_LINE_THROUGH.
+ 183: css ::= F_TEXT_WRAP F_COLON F_WRAP.
+ 184: css ::= F_TEXT_WRAP F_COLON F_NO_WRAP.
+ 185: css ::= F_TEXT_ROTATE F_COLON F_FLOAT.
+ 186: css ::= F_TEXT_ROTATE F_COLON F_INTEGER.
+ 187: css ::= border F_COLON borderComponents.
+ 188: border ::= F_BORDER.
+ 189: border ::= F_BORDER_LEFT.
+ 190: border ::= F_BORDER_TOP.
+ 191: border ::= F_BORDER_RIGHT.
+ 192: border ::= F_BORDER_BOTTOM.
+ 193: borderStyle ::= F_NONE.
+ 194: borderStyle ::= F_HIDDEN.
+ 195: borderStyle ::= F_DOTTED.
+ 196: borderStyle ::= F_DASHED.
+ 197: borderStyle ::= F_SOLID.
+ 198: borderStyle ::= F_DOUBLE.
+ 199: borderStyle ::= F_GROOVE.
+ 200: borderStyle ::= F_RIDGE.
+ 201: borderStyle ::= F_INSET.
+ 202: borderStyle ::= F_OUTSET.
+ 203: borderRadius ::= borderRadiusAll F_COLON unitValues.
+ 204: borderRadius ::= borderRadiusElem F_COLON unit.
+ 205: borderRadiusAll ::= F_BORDER_RADIUS.
+ 206: borderRadiusElem ::= F_BORDER_TOP_LEFT_RADIUS.
+ 207: borderRadiusElem ::= F_BORDER_TOP_RIGHT_RADIUS.
+ 208: borderRadiusElem ::= F_BORDER_BOTTOM_LEFT_RADIUS.
+ 209: borderRadiusElem ::= F_BORDER_BOTTOM_RIGHT_RADIUS.
+ 210: css ::= boxShadow F_COLON boxShadowValue.
+ 211: boxShadow ::= F_BOX_SHADOW.
+ 212: boxShadowPart ::= F_INSET.
+ 213: css ::= F_FORMATSTRING F_COLON F_LABELDQ.
+ 214: css ::= F_FORMATSTRING F_COLON F_LABELDQ F_INTEGER.
+ 215: css ::= F_FORMATSTRING F_COLON F_LABELSQ.
+ 216: css ::= F_FORMATSTRING F_COLON F_LABELSQ F_INTEGER.
+ 217: css ::= F_FORMATSTRING F_COLON F_LABELDQ F_LABELDQ.
+ 218: css ::= F_FORMATSTRING F_COLON F_LABELDQ F_LABELDQ F_INTEGER.
+ 219: css ::= F_FORMATSTRING F_COLON F_LABELSQ F_LABELSQ.
+ 220: css ::= F_FORMATSTRING F_COLON F_LABELSQ F_LABELSQ F_INTEGER.
+ 221: unit ::= F_INTEGER F_PX.
+ 222: unit ::= F_INTEGER F_IN.
+ 223: unit ::= F_INTEGER F_PT.
+ 224: unit ::= F_INTEGER F_PC.
+ 225: unit ::= F_INTEGER F_CM.
+ 226: unit ::= F_INTEGER F_MM.
+ 227: unit ::= F_INTEGER F_PERCENT.
+ 228: unit ::= F_FLOAT F_PX.
+ 229: unit ::= F_FLOAT F_IN.
+ 230: unit ::= F_FLOAT F_PT.
+ 231: unit ::= F_FLOAT F_PC.
+ 232: unit ::= F_FLOAT F_CM.
+ 233: unit ::= F_FLOAT F_MM.
+ 234: unit ::= F_FLOAT F_PERCENT.
+ 235: unitEm ::= F_INTEGER F_EM.
+ 236: unitEm ::= F_FLOAT F_EM.
+ 237: main ::=.
+ 238: class ::= beginClass endClass.
+ 239: classes ::= class.
+ 240: classes ::= classes class.
+ 241: cssList ::=.
+ 242: cssList ::= cssList css F_SEMICOLON. [F_SEMICOLON precedence=1]
+ 243: trackList ::= track.
+ 244: trackList ::= trackList track.
+ 245: track ::= unit.
+ 246: trackArgs ::= trackArg.
+ 247: trackArgs ::= trackArgs trackComma trackArg.
+ 248: trackArg ::= trackList.
+ 249: decFont ::= decFontHead family.
+ 250: decFont ::= decFontHead family font fonts_opt.
+ 251: fonts_opt ::=.
+ 252: fonts_opt ::= font fonts_opt.
+ 253: family ::=.
+ 254: font ::= unit.
+ 255: font ::= unitEm.
+ 256: font ::= fontVariant.
+ 257: font ::= fontStretch.
+ 258: css ::= F_FONT_VARIANT F_COLON fontVariant.
+ 259: css ::= F_FONT_STRETCH F_COLON fontStretch.
+ 260: borderComponent ::= unit.
+ 261: borderComponent ::= color.
+ 262: borderComponent ::= borderStyle.
+ 263: borderComponents ::=.
+ 264: borderComponents ::= borderComponent borderComponents.
+ 265: css ::= borderRadius.
+ 266: boxShadowValue ::= F_NONE.
+ 267: boxShadowValue ::= boxShadowParts.
+ 268: boxShadowPart ::= unit.
+ 269: boxShadowPart ::= color.
+ 270: boxShadowParts ::= boxShadowPart.
+ 271: boxShadowParts ::= boxShadowPart boxShadowParts.
+ 272: unitValue ::= unit.
+ 273: unitValues ::=.
+ 274: unitValues ::= unitValue unitValues.

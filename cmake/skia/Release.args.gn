@@ -1,0 +1,13 @@
+# Skia native release for Windows: third-party/skia/out/Release/args.gn, the
+# "optimized" .lib of the Visual Studio projects. Installed by
+# cmake/skia/buildSkia.sh Release. Official build, with the tools kept for
+# sk_app and window, and every dependency built from Skia's own sources.
+is_official_build = true
+skia_enable_tools = true
+skia_use_system_libpng = false
+skia_use_system_libjpeg_turbo = false
+skia_use_system_libwebp = false
+skia_use_system_harfbuzz = false
+skia_use_system_expat = false
+skia_use_system_zlib = false
+skia_use_system_icu = false

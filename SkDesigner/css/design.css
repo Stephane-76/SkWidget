@@ -1,0 +1,124 @@
+/* Not applied. A placed widget gets its look from the rule written into the document. */
+
+.widget {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    padding-left: 8px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.label {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.button {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.togglebutton {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.editor {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.check {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.radio {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.switch {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.listbox {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.combobox {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.slider {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.scrollview {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.splitter {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tabcontrol {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.calendar {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    width: 120px;
+    height: 120px;
+    text-align: left;
+    vertical-align: middle;
+}

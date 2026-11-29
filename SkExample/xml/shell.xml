@@ -1,0 +1,806 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window version="1.0">
+    <style>
+:root {
+    --accent: #B3CDF0;
+    --ink: #1A1A1A;
+    --muted: #3C4A59;
+    --paper: #FFFFFF;
+    --line: #C5CED9;
+    --focus-line: 1px solid var(--accent);
+    --focus-background: #cee0f9;
+    --focus-color: #000000;
+    --hover-color: #87c2eb;
+    --tile-radius: 6px; --tile-pad: 12px; --tile-color: #E8EEF6; 
+}
+
+/* Placement of the form items, by id. -1 is the last line of the template. */
+#Address { grid-column: span 3; }
+#FormSave { grid-column: 4; }
+
+
+
+#LayoutEditor1 { background-color: #CECECE; }
+#LayoutEditor1:disabled { background-color: #CECECE; }
+#Notes { grid-column: 2 / -1; }
+
+/* Shared text. A child overrides only what it changes. */
+#Root {
+    background-color: #F4F7FB;
+    color: var(--ink);
+    font-family: "Arial";
+    font-size: 14pt;
+}
+
+
+.PopupAbsolute { 
+    position: absolute;
+    left: 36px;
+    top: 48px;
+    background-color: #e2d88b; 
+    z-index: 10;
+    opacity: 0.5;
+}
+
+.PopupFixed {
+    position: fixed;
+    left: 272px;
+    top: 90px;
+    background-color: #e2d88b; 
+    z-index: 10;
+    opacity: 0.5;
+}
+.PopupRelative {
+    position: relative;
+    left: 336px;
+    top: 130px;
+    background-color: #e2d88b; 
+    z-index: 10;
+    opacity: 0.5;
+}
+
+.button {
+    margin: 4px;
+    color: var(--ink);
+    background-color: var(--paper);
+    text-align: center;
+    padding : 4px;
+    border: 1px solid #95a5b9;
+    border-radius: 4px;
+}
+.button:hover { background-color: var(--hover-color); }
+.button:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+.button:active { color: #FFFFFF; background-color: var(--accent); } 
+.button:disabled {  font-style: italic; }
+
+.buttoncalendar {
+    color: var(--ink);
+    background-color: var(--paper);
+    text-align: center;
+    padding: 2px;
+    border: 1px solid var(--line);
+}
+
+.buttoncalendar:hover { background-color: #E8EEF6; }
+.buttoncalendar:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+
+.calendar {
+    background-color: var(--paper);
+    padding: 4px;
+    border: 1px solid var(--line);
+}
+
+.calendar:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+
+.calendar.item {
+    text-align: center;
+    border-radius: 50%;
+}
+
+.calendar.item:hover {
+    color: var(--ink);
+    background-color: var(--hover-color);
+}
+
+.calendar.item:active {
+    color: var(--focus-color);
+    background-color: var(--accent);
+}
+
+.check {
+    background-color: var(--paper);
+    accent-color: var(--accent);
+    accent-off: #9ac1ee;
+    padding: 8px;
+}
+.check:hover { background-color: var(--hover-color); }
+
+.check:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+
+.clock { border: 1px solid var(--line); }
+
+.clock:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+
+.color_picker {
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+
+.color_picker:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+.combobox {
+    margin: 4px;
+    color: var(--ink);
+    background-color: var(--paper);
+    text-align: left;
+    padding-top: 0px;
+    padding-right: 4px;
+    padding-bottom: 0px;
+    padding-left: 8px;
+    border: 1px solid #95a5b9;
+    border-radius: 4px;
+}
+
+.combobox:hover { background-color: var(--hover-color); }
+.combobox:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+
+.content { padding: 0px; }
+
+.editor {
+    background-color: var(--paper);
+    padding: 8px;
+}
+.editor:hover { background-color: var(--hover-color); }
+
+.editor:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+
+/* Layout from CSS: a label column that hugs its text, a field column that
+   takes the rest, twice. An XML attribute on the widget would win over these. */
+.form {
+    display: grid;
+    grid-template-columns: repeat(2, auto minmax(120px, 1fr));
+    row-gap: 6px;
+    column-gap: 12px;
+    align-items: center;
+}
+        .heading { font-weight: bold; font-size: 20pt; padding: 6px; }
+
+.label {
+    color: var(--muted);
+    font-size: 16pt;
+    font-weight: bold;
+    width: auto;
+    height: 20px;
+    padding: 3px;
+}
+
+.labelcalendar {
+    color: var(--ink);
+    background-color: var(--paper);
+    text-align: center;
+    padding: 4px;
+}
+
+.labelcalendar:hover { background-color: var(--hover-color); }
+.labelcalendar:focus { background-color: var(--focus-background); color: var(--focus-color); }
+
+.listbox {
+    background-color: var(--paper);
+    padding: 4px;
+    border: 1px solid var(--line);
+    min-width: 200px;
+    max-width: 480px;
+    min-height: 120px;
+    max-height: 240px;
+    box-shadow: 0px 12px 18px 0px rgba(0, 0, 0, 0.35);
+}
+
+.listbox:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+
+.listbox.item { padding: 6px; }
+
+.listbox.item:active {
+    color: var(--focus-color);
+    background-color: var(--accent);
+    border: 1px solid #757de2;
+}
+.main { padding: 0px; }
+
+/* Color is set here: this menu can sit inside a button. */
+.menu {
+    color: var(--ink);
+    background-color: var(--paper);
+    padding: 4px;
+    border: 1px solid var(--line);
+    box-shadow: 0px 12px 18px 0px rgba(0, 0, 0, 0.35);
+}
+.menu:hover { background-color: var(--hover-color); }
+
+.menu:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+
+.menu.item { padding: 6px; }
+
+.menu.item:active {
+    color: var(--focus-color);
+    background-color: var(--accent);
+}
+
+/* Shell: drawn menu bar, navigation bar, Content in the middle, Status at the bottom.
+   On macOS the MenuBar is hidden and becomes the system menu. */
+.menubar {
+    background-color: #E8EEF6;
+    padding: 0px;
+}
+
+.menutitle {
+    color: var(--ink);
+    background-color: #E8EEF6;
+    text-align: center;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+.menutitle:hover { background-color: #D5DDE6; }
+.menutitle:active { color: #FFFFFF; background-color: var(--accent); }
+
+/* Modal box (&lt;modal&gt; in the XML): frame, title bar, message, button bar. */
+.modal {
+    background-color: var(--paper);
+    padding: 0px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0px 12px 24px 0px rgba(0, 0, 0, 0.35);
+}
+
+.modal_body { padding: 12px; }
+
+.modal_button {
+    color: var(--ink);
+    background-color: var(--paper);
+    text-align: center;
+    border: 1px solid #95a5b9;
+    border-radius: 4px;
+}
+
+.modal_button:hover { background-color: var(--hover-color); }
+.modal_button:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+.modal_button:active { color: #FFFFFF; background-color: var(--accent); }
+
+.modal_buttons {
+    background-color: #F4F7FB;
+    padding-top: 8px;
+    padding-right: 12px;
+    padding-bottom: 8px;
+    padding-left: 12px;
+}
+
+.modal_message {
+    color: var(--ink);
+    text-align: left;
+    vertical-align: middle;
+    padding: 0px;
+}
+
+.modal_title {
+    color: var(--ink);
+    background-color: #E8EEF6;
+    font-weight: bold;
+    text-align: left;
+    vertical-align: middle;
+    padding-top: 0px;
+    padding-right: 12px;
+    padding-bottom: 0px;
+    padding-left: 12px;
+}
+
+.navbar {
+    background-color: #E8EEF6;
+    padding: 4px;
+}
+
+.navbutton {
+    color: var(--muted);
+    background-color: #E8EEF6;
+    text-align: center;
+    padding: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.navbutton:hover { background-color: #D5DDE6; }
+.navbutton:active { color: #FFFFFF; background-color: var(--accent); }
+
+.pane {
+    background-color: var(--paper);
+    padding: 8px;
+}
+
+.pane_text {
+    color: var(--ink);
+    text-align: left;
+    padding: 4px;
+}
+
+.pane_title {
+    color: var(--muted);
+    font-size: 13pt;
+    font-weight: bold;
+    text-align: left;
+    vertical-align: middle;
+    padding-left: 4px;
+}
+
+.panel {
+    background-color: var(--paper);
+    padding: 8px;
+}
+
+/* Anchored under its button, no title bar: the content fills it. */
+.popup {
+    background-color: var(--paper);
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.25);
+}
+
+.radio {
+    background-color: var(--paper);
+    accent-color: var(--accent);
+    accent-off: #9ac1ee;
+    padding: 8px;
+}
+.radio:hover { background-color: var(--hover-color); }
+
+.radio:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+
+.red { background-color: #0f0fc4; }
+
+/* Container made by tScreen around each screen XML. */
+.screen { padding: 0px; }
+
+.slider {
+    background-color: var(--line);
+    border-radius: 12px;
+}
+
+.slider.main {
+    background-color: var(--accent);
+    border-radius: 12px;
+}
+
+/* The drag bar. :active holds while the mouse is down, even as the bar moves. */
+.splitter { background-color: var(--line); padding: 0px; }
+.splitter:hover { background-color: #95a5b9; }
+.splitter:active { background-color: var(--accent); }
+
+.status {
+    color: #FFFFFF;
+    background-color: var(--muted);
+    font-size: 13pt;
+    padding-top: 6px;
+    padding-right: 16px;
+    padding-bottom: 6px;
+    padding-left: 16px;
+}
+
+.switch {
+    background-color: var(--paper);
+    accent-color: var(--accent);
+    accent-off: #9ac1ee;
+    padding: 8px;
+}
+.switch:hover { background-color: var(--hover-color); }
+
+.switch:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+.tab {
+    color: var(--muted);
+    background-color: #E8EEF6;
+    text-align: center;
+    vertical-align: middle;
+    padding-top: 4px;
+    padding-right: 12px;
+    padding-bottom: 4px;
+    padding-left: 12px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    border-top-right-radius: 20%;
+}
+.tab:hover { background-color: var(--hover-color); color: var(--ink); }
+.tab:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+.tab:active { color: #FFFFFF; background-color: var(--accent); }
+.tabbar { padding: 4px; background-color: #E8EEF6; }
+
+/* Tab strip on top, one page underneath. :active stays on the selected header. */
+.tabcontrol { padding: 0px; background-color: var(--paper); }
+        .tile { background-color: var(--tile-color); padding: var(--tile-pad); border-radius: var(--tile-radius); }
+
+.title {
+    font-weight: bold;
+    background-color: #E8EEF6;
+    padding: 4px;
+}
+
+/* Stays on :active while checked. Hover and focus apply only when it is off. */
+.togglebutton {
+    color: var(--ink);
+    background-color: var(--paper);
+    text-align: center;
+    padding-top: 0px;
+    padding-right: 8px;
+    padding-bottom: 0px;
+    padding-left: 8px;
+    border: 1px solid #95a5b9;
+    border-radius: 4px;
+}
+.togglebutton:hover { background-color: var(--hover-color); }
+.togglebutton:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+.togglebutton:active { color: #FFFFFF; background-color: var(--accent); }
+
+.toolbar {
+    background-color: #c6c9c3;
+    margin: 8px;
+    padding: 8px;
+    border: 1px solid #5d6167;
+    height: auto;
+    box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.35);
+}
+
+.treeview {
+    background-color: var(--paper);
+    padding: 4px;
+    border: 1px solid var(--line);
+    min-width: 200px;
+    max-width: 480px;
+    min-height: 120px;
+    max-height: 240px;
+    box-shadow: 0px 12px 18px 0px rgba(0, 0, 0, 0.35);
+}
+
+.treeview:focus { background-color: var(--focus-background); color: var(--focus-color); border: var(--focus-line); }
+
+.treeview.item { padding: 6px; }
+
+.treeview.item:active {
+    color: var(--focus-color);
+    background-color: var(--accent);
+    border: 1px solid #757de2;
+}
+
+/* Layout screen: docked panes separated by splitters. */
+.workspace { padding: 0px; background-color: #E8EEF6; }
+    </style>
+    <widget id="MenuBar" display="top" height="32px" class="menubar">
+        <menuapp id="MenuApp" width="120px" text="SkExample" class="menutitle">
+            <menu id="MenuAppList" class="menu" width="160px">
+                <item text="About"/>
+            </menu>
+        </menuapp>
+        <button id="MenuFile" display="left" width="72px" text="File" class="menutitle">
+            <menu id="MenuFileList" class="menu" width="160px">
+                <item text="Home"/>
+                <item text="Settings"/>
+                <item text="Layout"/>
+                <item text="Design"/>
+            </menu>
+        </button>
+    </widget>
+    <widget id="NavBar" display="top" height="40px" class="navbar">
+        <label id="Title" display="left" width="200px" text="Small components" class="title"/>
+        <button id="NavHome" display="left" width="110px" text="Home" class="navbutton"/>
+        <button id="NavSettings" display="left" width="110px" text="Settings" class="navbutton"/>
+        <button id="NavLayout" display="left" width="110px" text="Layout" class="navbutton"/>
+        <button id="NavAlpha" display="left" width="80px" text="Alpha" class="navbutton"/>
+        <button id="NavBeta" display="left" width="80px" text="Beta" class="navbutton"/>
+        <button id="NavGamma" display="left" width="80px" text="Gamma" class="navbutton"/>
+    </widget>
+    <label id="Status" display="bottom" height="32px" text="Select a tool, double-click it, or open the Menu." class="status"/>
+    <widget id="Content" display="client" class="content"/>
+    <screen id="Home">
+        <scrollview id="ScrollView" display="client" class="scrollview">
+            <widget id="Gallery" display="client" layout="block" flex-direction="column" gap="10px" row-gap="10px" column-gap="10px">
+                <label id="ButtonsLabel" text="Buttons" class="label"/>
+                <widget id="Buttons" display="client" layout="flex" flex-wrap="true" gap="8px" row-gap="8px" column-gap="8px" class="toolbar">
+                    <button id="Save" width="88px" height="32px" text="Save" svg-icon="arrow-circle-up" class="button"/>
+                    <button id="Open" width="88px" height="32px" text="Open" svg-icon="arrow-circle-down" class="button"/>
+                    <button id="Copy" width="88px" height="32px" text="Copy" svg-icon="copy" class="button"/>
+                    <button id="Cut" width="88px" height="32px" text="Cut" svg-icon="cut" class="button"/>
+                    <button id="Paste" width="88px" height="32px" text="Paste" svg-icon="paste" class="button"/>
+                    <button id="Ping" width="88px" height="32px" text="Ping" svg-icon="ping" class="button"/>
+                    <button id="Locked" disabled="true" width="88px" height="32px" text="Locked" svg-icon="lock" class="button"/>
+                    <button id="Menu" width="88px" height="32px" text="Menu" class="button">
+                        <menu id="ToolMenu" class="menu" width="180px" submenu-svg="chevron_right">
+                            <item text="New"/>
+                            <item text="Open"/>
+                            <item text="Export">
+                                <item text="PNG"/>
+                                <item text="SVG"/>
+                                <item text="PDF"/>
+                            </item>
+                            <item text="Quit"/>
+                        </menu>
+                    </button>
+                    <button id="Date" width="88px" height="32px" text="Date" class="button">
+                        <popup id="DatePopup" width="240px" height="200px" class="popup">
+                            <calendar id="DateCalendar" display="client" class="calendar"/>
+                        </popup>
+                    </button>
+                    <button id="OpenModal" width="88px" height="32px" text="Modal" class="button"/>
+                    <button id="GoSettings" width="88px" height="32px" text="Settings" class="button"/>
+                </widget>
+                <modal id="Confirm" width="360px" height="220px" class="modal">
+                    <label id="ConfirmTitle" display="top" height="36px" text="Confirmation" class="modal_title"/>
+                    <widget id="ConfirmButtons" display="bottom" height="52px" layout="flex" justify-content="flex-end" align-items="center" gap="8px" row-gap="8px" column-gap="8px" class="modal_buttons">
+                        <button id="ConfirmCancel" width="88px" height="32px" text="Cancel" close="cancel" class="modal_button"/>
+                        <button id="ConfirmOk" width="88px" height="32px" text="OK" close="ok" class="modal_button"/>
+                    </widget>
+                    <widget id="ConfirmBody" display="client" layout="flex" flex-direction="column" gap="8px" row-gap="8px" column-gap="8px" class="modal_body">
+                        <label id="ConfirmMessage" height="40px" text="Your name is required to apply the changes." class="modal_message"/>
+                        <editor id="ConfirmName" width="100%" height="32px" multiline="true" class="editor"/>
+                    </widget>
+                </modal>
+                <label id="FieldsLabel" text="Fields" class="label"/>
+                <widget id="Fields" display="client" layout="flex" gap="8px" row-gap="8px" column-gap="8px" class="toolbar">
+                    <editor id="Name" width="140px" height="32px" text="Stéphane Allez" class="editor"/>
+                    <editor id="Qty" width="72px" height="32px" text="12" class="editor"/>
+                    <editor id="City" width="140px" height="32px" text="Paris" class="editor"/>
+                    <combobox id="Country" width="140px" height="32px" text="France" svg-dropdown="chevron_down" menu-class="menu" select="0" class="combobox">
+                        <item text="France"/>
+                        <item text="Germany"/>
+                        <item text="Italy"/>
+                        <item text="Spain"/>
+                        <item text="United Kingdom"/>
+                    </combobox>
+                </widget>
+                <label id="ListLabel" text="List" class="label"/>
+                <widget id="Inter" display="bottom" right="0px" layout="flex" flex-wrap="true" align-items="flex-start" gap="8px" row-gap="8px" column-gap="8px" class="toolbar">
+                    <listbox id="Tools" height="140px" class="listbox">
+                        <item text="Pencil"/>
+                        <item text="Brush"/>
+                        <item text="Eraser"/>
+                        <item text="Fill"/>
+                        <item text="Text"/>
+                        <item text="Crop"/>
+                    </listbox>
+                    <treeview id="Scene" width="200px" height="140px" class="treeview">
+                        <item text="Camera" svg="camera"/>
+                        <item text="Light" svg="lightbulb"/>
+                        <item text="Character" svg="cubes">
+                            <item text="Body" svg="cube"/>
+                            <item text="Head pivot">
+                                <item text="Head" svg="cube"/>
+                                <item text="Ear left" svg="cube"/>
+                                <item text="Ear right" svg="cube"/>
+                            </item>
+                            <item text="Tail pivot" expanded="false">
+                                <item text="Tail" svg="cube"/>
+                            </item>
+                        </item>
+                        <item text="Terrain"/>
+                    </treeview>
+                    <editor id="Editor" width="280px" height="140px" text="Stéphane Allez&#10;Test 1 ligne&#10;Test 2 ligne&#10;Test 3 ligne" multiline="true" class="editor"/>
+                    <group id="CalendarWidget" display="client" width="200px" layout="block">
+                        <widget id="CalendarLabelWidget" width="100%" height="32px">
+                            <button id="left" display="left" width="24px" height="24px" text="&lt;&lt;" class="buttoncalendar"/>
+                            <label id="CalendarLabel" display="client" text="Calendar" class="labelcalendar"/>
+                            <button id="right" display="right" width="24px" height="24px" text="&gt;&gt;" class="buttoncalendar"/>
+                        </widget>
+                        <calendar id="Calendar" width="100%" height="140px" class="calendar"/>
+                    </group>
+                    <menu id="SideMenu" width="160px" submenu-svg="chevron_right" class="menu">
+                        <item text="Undo"/>
+                        <item text="Redo"/>
+                        <item text="View">
+                            <item text="Zoom in"/>
+                            <item text="Zoom out"/>
+                            <item text="Fit"/>
+                        </item>
+                        <item text="Help"/>
+                    </menu>
+                    <widget id="Pickers" display="client" layout="flex" flex-wrap="true" align-items="flex-start" gap="8px" row-gap="8px" column-gap="8px" class="toolbar">
+                        <color_picker id="ColorPicker" width="120px" height="120px" color="#1A73E8" class="color_picker"/>
+                        <clock id="Clock" width="130px" height="130px" class="clock"/>
+                    </widget>
+                </widget>
+            </widget>
+        </scrollview>
+    </screen>
+    <screen id="Settings">
+        <scrollview id="ScrollView" display="client" class="scrollview">
+            <widget id="Gallery" display="client" width="1500px" height="1000px" layout="flex" flex-direction="column" gap="10px" row-gap="10px" column-gap="10px" class="panel">
+                <label id="SliderLabel" text="Slider" class="label"/>
+                <widget id="Volume" width="240px" height="24px" class="slider"/>
+                <label id="ChecksLabel" text="Checks" class="label"/>
+                <widget id="Checks" display="client" layout="flex" flex-wrap="true" gap="8px" row-gap="8px" column-gap="8px" class="toolbar">
+                    <check id="Bold" width="120px" height="32px" text="Bold" class="check"/>
+                    <check id="Italic" width="120px" height="32px" text="Italic" checked="false" class="check"/>
+                    <check id="Underline" width="140px" height="32px" text="Underline" class="check"/>
+                </widget>
+                <label id="RadiosLabel" text="Radios" class="label"/>
+                <widget id="Radios" display="client" layout="flex" flex-direction="column" gap="8px" row-gap="8px" column-gap="8px" class="toolbar">
+                    <radio id="Small" width="120px" height="32px" text="Small" name="Size" checked="true" class="radio"/>
+                    <radio id="Medium" width="130px" height="32px" text="Medium" name="Size" class="radio"/>
+                    <radio id="Large" width="120px" height="32px" text="Large" name="Size" class="radio"/>
+                </widget>
+                <label id="SwitchesLabel" text="Switches" class="label"/>
+                <widget id="Switches" display="client" layout="flex" flex-wrap="true" align-items="center" gap="8px" row-gap="8px" column-gap="8px" class="toolbar">
+                    <switch id="Wifi" width="150px" height="32px" text="Wi-Fi" checked="true" class="switch"/>
+                    <switch id="Bluetooth" width="170px" height="32px" text="Bluetooth" class="switch"/>
+                    <switch id="Night" width="150px" height="32px" text="Night" class="switch"/>
+                </widget>
+                <label id="TogglesLabel" text="Toggles" class="label"/>
+                <widget id="Toggles" display="client" layout="flex" flex-wrap="true" gap="8px" row-gap="8px" column-gap="8px" class="toolbar">
+                    <togglebutton id="BoldToggle" width="120px" height="32px" text="Bold" class="togglebutton"/>
+                    <togglebutton id="ItalicToggle" width="120px" height="32px" text="Italic" class="togglebutton"/>
+                    <togglebutton id="LockToggle" width="120px" height="32px" text="Lock" class="togglebutton"/>
+                </widget>
+                <label id="FormLabel" text="Grid form" class="label"/>
+                <widget id="Form" display="client" width="640px" layout="grid" align-items="center" row-gap="6px" column-gap="12px" grid-template-columns="auto minmax(120px, 1fr) auto minmax(120px, 1fr)" class="toolbar form">
+                    <label id="FirstNameLabel" text="First name" class="label"/>
+                    <editor id="FirstName" height="32px" text="Henry" class="editor"/>
+                    <label id="LastNameLabel" text="Last name" class="label"/>
+                    <editor id="LastName" height="32px" text="d'arc" class="editor"/>
+                    <label id="AddressLabel" text="Address" class="label"/>
+                    <editor id="Address" height="32px" grid-column="span 3" text="1 rue de Paris" class="editor"/>
+                    <label id="NotesLabel" text="Notes" class="label"/>
+                    <editor id="Notes" height="72px" grid-column="2 / -1" text="Three columns wide.&#10;Auto rows take the tallest item." multiline="true" wrap="true" class="editor"/>
+                    <button id="FormSave" height="32px" grid-column="4" text="Save" class="button"/>
+                </widget>
+                <label id="NavigationLabel" text="Navigation" class="label"/>
+                <widget id="Navigation" display="client" layout="flex" flex-wrap="true" gap="8px" row-gap="8px" column-gap="8px" class="toolbar">
+                    <button id="GoHome" width="88px" height="32px" text="Home" class="button"/>
+                </widget>
+            </widget>
+        </scrollview>
+    </screen>
+    <screen id="Layout">
+        <widget id="Workspace" display="client" class="workspace">
+            <widget id="Side" display="left" width="220px" min-width="120px" max-width="320px" layout="flex" flex-direction="column" gap="8px" row-gap="8px" column-gap="8px" class="pane">
+                <label id="SideTitle" height="28px" text="Explorer" class="pane_title"/>
+                <listbox id="Files" width="100%" height="200px" class="listbox">
+                    <item text="main.cpp"/>
+                    <item text="SkSplitter.cpp"/>
+                    <item text="SkSplitter.hpp"/>
+                    <item text="layout.xml"/>
+                    <item text="app.css"/>
+                </listbox>
+            </widget>
+            <splitter id="SideSplitter" width="6px" class="splitter"/>
+            <widget id="Inspector" display="right" width="220px" min-width="120px" max-width="520px" layout="flex" flex-direction="column" gap="8px" row-gap="8px" column-gap="8px" class="pane">
+                <label id="InspectorTitle" height="28px" text="Inspector" class="pane_title"/>
+                <listbox id="Properties" width="100%" height="200px" class="listbox">
+                    <item text="Name"/>
+                    <item text="Width"/>
+                    <item text="Height"/>
+                    <item text="Visible"/>
+                </listbox>
+            </widget>
+            <splitter id="InspectorSplitter" display="right" width="6px" class="splitter"/>
+            <widget id="Main" display="client" class="main">
+                <widget id="Console" display="bottom" height="140px" min-height="60px" max-height="400px" layout="flex" flex-direction="column" gap="8px" row-gap="8px" column-gap="8px" class="pane">
+                    <label id="ConsoleTitle" height="28px" text="Console" class="pane_title"/>
+                    <label id="ConsoleText" height="60px" text="Drag the bars. Sizes are reported here and in the status bar." class="pane_text"/>
+                </widget>
+                <splitter id="ConsoleSplitter" display="bottom" height="6px" class="splitter"/>
+                <tabcontrol id="Editors" class="tabcontrol">
+                    <tabpage id="EditorTab" gap="8px" row-gap="8px" column-gap="8px" text="Editor" selected="true">
+                        <widget id="FontWidget" display="top" width="100%" layout="flex" flex-wrap="true" gap="2px" row-gap="2px" column-gap="2px" class="fontwidget">
+                            <widget id="FontButtons" display="client" layout="inline-block" class="fontbuttons">
+                                <togglebutton id="BoldButton" width="32px" height="32px" svg-icon="bold" class="button"/>
+                                <togglebutton id="ItalicButton" width="32px" height="32px" svg-icon="italic" class="button"/>
+                                <togglebutton id="UnderlineButton" width="32px" height="32px" svg-icon="underline" class="button"/>
+                                <togglebutton id="StrikeThroughButton" width="32px" height="32px" svg-icon="strikethrough" class="button"/>
+                                <togglebutton id="AlignLeftButton" width="32px" height="32px" svg-icon="align-left" class="button"/>
+                                <togglebutton id="AlignCenterButton" width="32px" height="32px" svg-icon="align-center" class="button"/>
+                                <togglebutton id="AlignRightButton" width="32px" height="32px" svg-icon="align-right" class="button"/>
+                            </widget>
+                            <fontcombobox id="FontComboBox" width="180px" height="32px" text="Academy Engraved LET" class="combobox"/>
+                            <combobox id="FontSizeComboBox" width="88px" height="32px" text="14" svg-dropdown="chevron_down" menu-class="menu" select="5" class="combobox">
+                                <item text="8"/>
+                                <item text="9"/>
+                                <item text="10"/>
+                                <item text="11"/>
+                                <item text="12"/>
+                                <item text="14"/>
+                                <item text="16"/>
+                                <item text="18"/>
+                                <item text="20"/>
+                                <item text="24"/>
+                                <item text="28"/>
+                                <item text="36"/>
+                                <item text="48"/>
+                                <item text="72"/>
+                            </combobox>
+                        </widget>
+                        <editor id="LayoutEditor1" display="client" text="A splitter resizes the pane declared just before it.&#10;The client pane takes what is left." multiline="true" class="editor"/>
+                        <label id="PopupAbsolute" right="10px" bottom="10px" width="220px" height="64px" text="position: absolute" class="PopupAbsolute pane_text"/>
+                        <label id="PopupFixed" top="240px" width="220px" height="64px" text="position: fixed" class="PopupFixed pane_text"/>
+                        <label id="PopupRelative" left="10px" top="310px" width="220px" height="64px" text="position: relative" class="PopupRelative pane_text"/>
+                    </tabpage>
+                    <tabpage id="PreviewTab" text="Preview">
+                        <editor id="LayoutEditor2" display="client" text="Preview is the second page. Only one tab is visible." class="editor red"/>
+                    </tabpage>
+                    <tabpage id="NotesTab" text="Notes">
+                        <label id="NotesText" display="top" height="40px" text="Notes stay on their own page." class="pane_text"/>
+                    </tabpage>
+                </tabcontrol>
+            </widget>
+        </widget>
+    </screen>
+    <screen id="Design">
+        <style>
+        #widget1 {
+            background-color: #E8942D;
+            opacity : 0.2;	
+        }
+.button {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+    background-color: #3F7D43;
+}
+
+.calendar {
+    color: #1A1A1A;
+	background-color: var(--tile-color);
+    border: 1px solid #98bff3;
+	padding: 4px;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+	border : 2px solid gray;
+}
+
+.widget {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+</style>
+        <button id="button1" display="top" width="160px" height="32px" text="button"/>
+        <calendar id="calendar1" display="top" width="140px" height="150px"/>
+        <widget id="widget1" left="80px" top="80px" width="200px" height="72px"/>
+    </screen>
+    <screen id="Alpha">
+        <style>
+            /* Own variable, and a shared one used as it is (--tile-radius). */
+            :root { --alpha-ink: #A04000; }
+            .tile { background-color: #F7D9B5; }
+            #Heading { color: var(--alpha-ink); }
+            /* --accent comes from app.css, --tile-radius from the shared style. */
+            #Action { border: 2px solid var(--accent); border-radius: var(--tile-radius); }
+        </style>
+        <widget id="Page" display="client" class="panel">
+            <widget id="Box" display="client" layout="flex" flex-direction="column" gap="10px" row-gap="10px" column-gap="10px" class="tile">
+                <label id="Heading" height="40px" text="Alpha screen" class="heading"/>
+                <button id="Action" width="140px" height="32px" text="Go to Beta" class="button"/>
+            </widget>
+        </widget>
+    </screen>
+    <screen id="Beta">
+        <style>
+            /* The screen replaces a shared variable: only Beta gets round tiles. */
+            :root { --tile-radius: 24px; }
+            .tile { background-color: #C9E7D2; border-radius: var(--tile-radius); }
+            #Heading { color: #1E6B3A; }
+        </style>
+        <widget id="Page" display="client" class="panel">
+            <widget id="Box" display="client" layout="flex" flex-direction="column" gap="10px" row-gap="10px" column-gap="10px" class="tile">
+                <label id="Heading" height="40px" text="Beta screen" class="heading"/>
+                <button id="Action" width="140px" height="32px" text="Go to Alpha" class="button"/>
+            </widget>
+        </widget>
+    </screen>
+    <screen id="Gamma">
+        <widget id="Page" display="client" class="panel">
+            <widget id="Box" display="client" layout="flex" flex-direction="column" gap="10px" row-gap="10px" column-gap="10px" class="tile">
+                <label id="Heading" height="40px" text="Gamma screen" class="heading"/>
+                <button id="Action" width="140px" height="32px" text="Go to Alpha" class="button"/>
+            </widget>
+        </widget>
+    </screen>
+</Window>

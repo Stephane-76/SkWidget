@@ -1,0 +1,4 @@
+# Skia native debug: third-party/skia/out/Debug/args.gn (macOS and Windows).
+# Installed by cmake/skia/buildSkia.sh Debug. The tools (sk_app, window) come
+# with the defaults of a non-official build.
+is_debug = true

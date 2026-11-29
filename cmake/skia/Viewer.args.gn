@@ -1,0 +1,5 @@
+# Skia native release for macOS: third-party/skia/out/Viewer/args.gn, the
+# "optimized" libraries of the Xcode projects. Installed by
+# cmake/skia/buildSkia.sh Viewer. Not official, so the tools (sk_app, window)
+# are built too.
+is_debug = false
