@@ -10,6 +10,8 @@ How to load that file from C++, find a widget, and connect its signals is descri
 
 ![SkExample Home](doc/skexample.jpg)
 
+![SkDesigner](doc/skdesigner.jpg)
+
 The style sheet is CSS inside the same XML. A `<style>` under the window reaches every screen; a `<style>` inside a screen reaches only that screen. Rules select a widget by its id or its class, and `:root` variables are read back with `var()`. `:hover`, `:active`, `:focus`, and `:disabled` change color, background, and the cursor. A child keeps what it inherits and replaces only the properties it sets: colors, type, padding, position, opacity. `SkDesigner` edits this sheet and shows it in the Styles panel. Skia paints the result, so the same rules apply on every platform.
 
 ## Skia

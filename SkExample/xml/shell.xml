@@ -467,9 +467,17 @@
     border: 1px solid #757de2;
 }
 
+.widget {
+    color: #1A1A1A;
+    border: 1px solid #98bff3;
+    margin: 3px;
+    text-align: left;
+    vertical-align: middle;
+}
+
 /* Layout screen: docked panes separated by splitters. */
 .workspace { padding: 0px; background-color: #E8EEF6; }
-    </style>
+</style>
     <widget id="MenuBar" display="top" height="32px" class="menubar">
         <menuapp id="MenuApp" width="120px" text="SkExample" class="menutitle">
             <menu id="MenuAppList" class="menu" width="160px">
@@ -609,7 +617,10 @@
         <scrollview id="ScrollView" display="client" class="scrollview">
             <widget id="Gallery" display="client" width="1500px" height="1000px" layout="flex" flex-direction="column" gap="10px" row-gap="10px" column-gap="10px" class="panel">
                 <label id="SliderLabel" text="Slider" class="label"/>
-                <widget id="Volume" width="240px" height="24px" class="slider"/>
+                <widget id="widget2" display="top" width="100%" height="72px" layout="flex" class="toolbar">
+                    <label id="label1" display="top" width="80px" height="32px" text="Zoom"/>
+                    <slider id="Volume" width="240px" height="24px" class="slider"/>
+                </widget>
                 <label id="ChecksLabel" text="Checks" class="label"/>
                 <widget id="Checks" display="client" layout="flex" flex-wrap="true" gap="8px" row-gap="8px" column-gap="8px" class="toolbar">
                     <check id="Bold" width="120px" height="32px" text="Bold" class="check"/>
@@ -642,8 +653,8 @@
                     <editor id="LastName" height="32px" text="d'arc" class="editor"/>
                     <label id="AddressLabel" text="Address" class="label"/>
                     <editor id="Address" height="32px" grid-column="span 3" text="1 rue de Paris" class="editor"/>
-                    <label id="NotesLabel" text="Notes" class="label"/>
                     <editor id="Notes" height="72px" grid-column="2 / -1" text="Three columns wide.&#10;Auto rows take the tallest item." multiline="true" wrap="true" class="editor"/>
+                    <label id="NotesLabel" text="Notes" class="label"/>
                     <button id="FormSave" height="32px" grid-column="4" text="Save" class="button"/>
                 </widget>
                 <label id="NavigationLabel" text="Navigation" class="label"/>

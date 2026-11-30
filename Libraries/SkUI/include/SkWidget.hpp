@@ -368,8 +368,9 @@ namespace SkUI {
 			// Child count and one child by index, in document order.
 			tInt ChildrenCount();
 			tWidget* ChildrenAt(tInt sIndex);
-			// Moves sWidget into this parent. sIndex is the slot among the other children.
-			// False when sWidget is this parent or one of its ancestors.
+			// Moves sWidget into this parent. sIndex is the slot in document order,
+			// counted after sWidget has been taken out. False when sWidget is this
+			// parent or one of its ancestors.
 			tBool PlaceChild(tWidget* sWidget, tInt sIndex);
 
 			tBool ChangeParent(tWidget* sWidget);

@@ -53,6 +53,8 @@ namespace SkUI {
 
 	tSlider::~tSlider() {}
 
+	tString tSlider::InternalClass() { return("slider"); }
+
 
 	SkScalar tSlider::PixelTrack() {
 		switch (m_SliderOrientation) {

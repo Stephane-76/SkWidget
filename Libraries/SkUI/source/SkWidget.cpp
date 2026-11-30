@@ -786,6 +786,11 @@ namespace SkUI {
 				wRest.push_back(wChild);
 			}
 		}
+		// TopChildren moves the hit child to the end of the vector. m_Order is the
+		// list the file and the layout use, so the slot is counted in that order.
+		std::stable_sort(wRest.begin(), wRest.end(), [](const tWidget* sW1, const tWidget* sW2) {
+			return sW1->m_Order < sW2->m_Order;
+		});
 		if (sIndex < 0) {
 			sIndex = 0;
 		}

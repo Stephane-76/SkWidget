@@ -29,6 +29,8 @@ namespace SkUI {
 	};
 
 class tSlider : public tWidget {
+	protected:
+		virtual tString InternalClass() override;
 	private:
 		//! Receptor Widget of Slider (must have methods onScrollHorizontal or onScrollVertical)
 		tWidget* m_Receptor;

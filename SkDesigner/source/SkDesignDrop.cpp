@@ -84,23 +84,68 @@ namespace {
 
 namespace {
 
-    // Slot among the parent's children. The pointer above a child's center inserts before it.
-    tInt DropIndex(tWidget* sParent, tWidget* sMoved, SkScalar sY) {
-        tInt wIndex = sParent->ChildrenCount();
-        for (tInt wChild = 0; wChild < sParent->ChildrenCount(); wChild++) {
-            tWidget* wWidget = sParent->ChildrenAt(wChild);
-            if ((wWidget == nullptr) || (wWidget == sMoved) || !wWidget->Visible()) {
+    // Drop point of sHit, expressed in sTarget. They differ when the drop is
+    // forwarded from the page frame into the page.
+    void DropPoint(tWidget* sHit, tWidget* sTarget, tDrag* sDrag, SkScalar& sX, SkScalar& sY) {
+        sX = sDrag->DropX();
+        sY = sDrag->DropY();
+        if ((sHit == nullptr) || (sTarget == nullptr) || (sHit == sTarget)) {
+            return;
+        }
+        SkPoint wGlobal;
+        sHit->PointChildToGlobal(sX, sY, wGlobal);
+        SkPoint wLocal;
+        sTarget->PointGlobalToChild(wGlobal.fX, wGlobal.fY, wLocal);
+        sX = wLocal.fX;
+        sY = wLocal.fY;
+    }
+
+    // Slot in document order. The pointer before a child's center inserts before it.
+    // A row of children (wider than it is tall) uses X. A stack uses Y.
+    tInt DropIndex(tWidget* sParent, tWidget* sMoved, SkScalar sX, SkScalar sY) {
+        if (sParent == nullptr) {
+            return 0;
+        }
+        tWidget::tVectorWidget wChildren;
+        sParent->RenumOrder(wChildren);
+        tBool wAny = false;
+        SkScalar wMinX = 0;
+        SkScalar wMaxX = 0;
+        SkScalar wMinY = 0;
+        SkScalar wMaxY = 0;
+        for (tWidget* wWidget : wChildren) {
+            if ((wWidget == nullptr) || (wWidget == sMoved) || !wWidget->Visible() || !wWidget->DragSource()) {
                 continue;
             }
-            SkScalar wMid = wWidget->Y() + wWidget->Height() / 2;
-            if (sY < wMid) {
+            SkScalar wX = wWidget->X() + wWidget->Width() / 2;
+            SkScalar wY = wWidget->Y() + wWidget->Height() / 2;
+            if (!wAny) {
+                wMinX = wMaxX = wX;
+                wMinY = wMaxY = wY;
+                wAny = true;
+            } else {
+                if (wX < wMinX) wMinX = wX;
+                if (wX > wMaxX) wMaxX = wX;
+                if (wY < wMinY) wMinY = wY;
+                if (wY > wMaxY) wMaxY = wY;
+            }
+        }
+        tBool wRow = wAny && ((wMaxX - wMinX) > (wMaxY - wMinY));
+        tInt wIndex = static_cast<tInt>(wChildren.size());
+        for (tInt wChild = 0; wChild < static_cast<tInt>(wChildren.size()); wChild++) {
+            tWidget* wWidget = wChildren[static_cast<tSize>(wChild)];
+            if ((wWidget == nullptr) || (wWidget == sMoved) || !wWidget->Visible() || !wWidget->DragSource()) {
+                continue;
+            }
+            SkScalar wMid = wRow ? (wWidget->X() + wWidget->Width() / 2) : (wWidget->Y() + wWidget->Height() / 2);
+            if ((wRow ? sX : sY) < wMid) {
                 wIndex = wChild;
                 break;
             }
         }
-        if (sMoved->Parent() == sParent) {
+        if ((sMoved != nullptr) && (sMoved->Parent() == sParent)) {
             for (tInt wChild = 0; wChild < wIndex; wChild++) {
-                if (sParent->ChildrenAt(wChild) == sMoved) {
+                if (wChildren[static_cast<tSize>(wChild)] == sMoved) {
                     wIndex -= 1;
                     break;
                 }
@@ -111,13 +156,15 @@ namespace {
 
 } // namespace
 
-    // Index of the child in its parent. PlaceChild puts the widget back at that index.
+    // Index of the child in document order. PlaceChild puts the widget back at that index.
     tInt ChildSlot(tWidget* sParent, tWidget* sChild) {
         if ((sParent == nullptr) || (sChild == nullptr)) {
             return -1;
         }
-        for (tInt wIndex = 0; wIndex < sParent->ChildrenCount(); wIndex++) {
-            if (sParent->ChildrenAt(wIndex) == sChild) {
+        tWidget::tVectorWidget wChildren;
+        sParent->RenumOrder(wChildren);
+        for (tInt wIndex = 0; wIndex < static_cast<tInt>(wChildren.size()); wIndex++) {
+            if (wChildren[static_cast<tSize>(wIndex)] == sChild) {
                 return wIndex;
             }
         }
@@ -153,17 +200,12 @@ namespace {
         if (!wOnPage) {
             return;
         }
-        SkScalar wY = sDrag->DropY();
-        if (sTarget != wHit) {
-            SkPoint wGlobal;
-            wHit->PointChildToGlobal(sDrag->DropX(), sDrag->DropY(), wGlobal);
-            SkPoint wLocal;
-            sTarget->PointGlobalToChild(wGlobal.fX, wGlobal.fY, wLocal);
-            wY = wLocal.fY;
-        }
+        SkScalar wX = 0;
+        SkScalar wY = 0;
+        DropPoint(wHit, sTarget, sDrag, wX, wY);
         tWidget* wOld = wMoved->Parent();
         tInt wOldIndex = ChildSlot(wOld, wMoved);
-        tInt wIndex = DropIndex(sTarget, wMoved, wY);
+        tInt wIndex = DropIndex(sTarget, wMoved, wX, wY);
         // A drop on the same slot is not an edit.
         if ((wOld == sTarget) && (wOldIndex == wIndex)) {
             return;
@@ -237,13 +279,18 @@ namespace {
         // The first widget of a type brings the rule of its type into the table.
         SeedTypeRule(wOwner, wMade->Class());
         // The page frame accepts a drop, but the widget belongs in the page.
+        tWidget* wHit = sTarget;
         if (sTarget->Id() == "Surface") {
             tWidget* wDesign = sTarget->Find("Design");
             if (wDesign != nullptr) {
                 sTarget = wDesign;
             }
         }
-        if (!sTarget->AddChildren(wMade)) {
+        SkScalar wX = 0;
+        SkScalar wY = 0;
+        DropPoint(wHit, sTarget, sDrag, wX, wY);
+        // Same slot as a move: before the child whose center is past the pointer.
+        if (!sTarget->PlaceChild(wMade, DropIndex(sTarget, nullptr, wX, wY))) {
             delete wMade;
             return;
         }
